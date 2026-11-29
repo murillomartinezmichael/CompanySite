@@ -1,0 +1,2 @@
+# This product page rejects automated link checks with HTTP 405.
+^https://www[.]cyberpowersystems[.]com/product/ups/pfc-sinewave/cp1500pfclcd/$

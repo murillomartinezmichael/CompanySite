@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { screenshotPath } from './screenshot-path.mjs';
 import puppeteer from 'puppeteer-core';
 
 const origin = 'http://127.0.0.1:4321';
@@ -151,22 +152,22 @@ try {
     if (width === 375 || width === 1440) {
       for (const [route, name] of [['/', 'home'], ['/roadmap', 'roadmap'], ['/websites', 'websites'], ['/audit', 'audit'], ['/policies', 'policies'], ['/resume', 'resume'], ['/compare/website-options', 'comparison'], ['/start/thanks', 'receipt'], ['/for/outdoor-living', 'trade']]) {
         await page.goto(origin + route, { waitUntil: 'networkidle0' });
-        await page.screenshot({ path: new URL(`${name}-${width}.png`, output).pathname.replace(/^\/(\w:)/, '$1') });
+        await page.screenshot({ path: screenshotPath(output, `${name}-${width}.png`) });
         if (name === 'roadmap') {
           await page.$eval('[data-release-stage]', el => el.scrollIntoView({ behavior: 'instant' }));
-          await page.screenshot({ path: new URL(`roadmap-stage-${width}.png`, output).pathname.replace(/^\/(\w:)/, '$1') });
+          await page.screenshot({ path: screenshotPath(output, `roadmap-stage-${width}.png`) });
         }
         if (name === 'websites') {
           await page.$eval('#proof', el => el.scrollIntoView({ behavior: 'instant' }));
           // Let Chromium settle its native preload=none control UI before visual review.
           await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 2000)));
-          await page.screenshot({ path: new URL(`websites-proof-${width}.png`, output).pathname.replace(/^\/(\w:)/, '$1') });
+          await page.screenshot({ path: screenshotPath(output, `websites-proof-${width}.png`) });
           await page.click('[data-project-open="project-view-big7"]');
-          await page.screenshot({ path: new URL(`project-viewer-${width}.png`, output).pathname.replace(/^\/(\w:)/, '$1') });
+          await page.screenshot({ path: screenshotPath(output, `project-viewer-${width}.png`) });
           await page.keyboard.press('Escape');
         }
         if (['home', 'roadmap', 'websites'].includes(name)) {
-          await page.screenshot({ path: new URL(`${name}-${width}-full.png`, output).pathname.replace(/^\/(\w:)/, '$1'), fullPage: true });
+          await page.screenshot({ path: screenshotPath(output, `${name}-${width}-full.png`), fullPage: true });
         }
       }
     }
