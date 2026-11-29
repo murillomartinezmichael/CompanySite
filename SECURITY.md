@@ -43,7 +43,7 @@ Latest `main` and the most recent tagged release. Older versions are not patched
 
 ## Secret rotation
 
-Per [`docs/SECURITY_STANDARDS.md`](../docs/SECURITY_STANDARDS.md), every secret this project uses is rotated on a schedule. Update the table below at rotation time.
+Per `../docs/SECURITY_STANDARDS.md`, every secret this project uses is rotated on a schedule. Update the table below at rotation time.
 
 | Secret | Cadence | Owner | Last rotated |
 |---|---|---|---|

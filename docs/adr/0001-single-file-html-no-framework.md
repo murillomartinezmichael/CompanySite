@@ -24,7 +24,7 @@ We will ship CompanySite as **`index.html` — a single ~5000-line file with emb
 ## Alternatives considered
 
 ### Astro
-- **Pro:** Component reuse across the sections. Type-safe content collections. Same shape as [`AriesOutdoorLiving-V2/`](../../../AriesOutdoorLiving-V2/) — consistency across the fleet.
+- **Pro:** Component reuse across the sections. Type-safe content collections. Same shape as `../../../AriesOutdoorLiving-V2/` — consistency across the fleet.
 - **Con:** Build step. `dist/` folder. Node dependency. The interactive features (quote builder, scoper) either need Astro Islands (client:load) or vanilla JS islands, at which point most of the "framework benefit" evaporates.
 - **Why not:** The interactive features are the interesting content. Building them as vanilla JS IIFEs demonstrates the craft directly. Astro would hide it behind a framework abstraction.
 
@@ -59,8 +59,8 @@ We will ship CompanySite as **`index.html` — a single ~5000-line file with emb
 ## References
 
 - [`CLAUDE.md`](../../CLAUDE.md) — enforcement rule: "No JS framework, no build step"
-- [`../../index.html`](../../index.html) — the entire site
-- [`../../Dockerfile`](../../Dockerfile) — `FROM nginx:alpine`
-- Related standard: [`../../../docs/CONVERSION_STANDARDS.md`](../../../docs/CONVERSION_STANDARDS.md) — the every-CTA-converts pattern this site is the reference implementation of
-- Sibling: [`../../../Big7Construction/CLAUDE.md`](../../../Big7Construction/CLAUDE.md) — same shape, simpler content
-- Related: [`../../../SiteGuide/CLAUDE.md`](../../../SiteGuide/CLAUDE.md) — SiteGuide is the "framework-required" sibling (FastAPI backend), embedded into CompanySite via one `<script>` tag
+- [archived index.html](../../legacy/2026-cyberpunk-index.html) — the entire site
+- `../../Dockerfile` — `FROM nginx:alpine`
+- Related standard: `../../../docs/CONVERSION_STANDARDS.md` — the every-CTA-converts pattern this site is the reference implementation of
+- Sibling: `../../../Big7Construction/CLAUDE.md` — same shape, simpler content
+- Related: `../../../SiteGuide/CLAUDE.md` — SiteGuide is the "framework-required" sibling (FastAPI backend), embedded into CompanySite via one `<script>` tag
