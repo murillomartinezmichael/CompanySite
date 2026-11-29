@@ -59,6 +59,16 @@ function inquiryPage(status: number, body: string, cors: Record<string, string>,
 
 const EDITABLE: Record<string, string> = { name: 'Name', email: 'Email', businessType: 'Business type',
   currentUrl: 'Current site URL', frustration: 'What is not working', preferredStart: 'Preferred start' };
+/** Same constraints as the main intake form (Intake.astro), so this no-JS
+ * fallback lets the browser catch the same mistakes and offers the same keyboards. */
+const FIELD_ATTRS: Record<string, string> = {
+  name: 'type="text" required autocomplete="name"',
+  email: 'type="email" required autocomplete="email" inputmode="email"',
+  businessType: 'type="text" required',
+  currentUrl: 'type="url" autocomplete="url"',
+  frustration: `required minlength="${LIMITS.frustrationMin}"`,
+  preferredStart: 'type="text"',
+};
 const CARRIED = ['source', 'referredBy', 'intent', ...UTM_FIELDS] as const;
 
 /** A native form POST that the server refused before anything was sent:
@@ -75,13 +85,18 @@ export function inquiryFormProblem(
   const message = status === 429
     ? `Too many submissions from this connection. Wait ${detail.retryAfter ?? 60} seconds, then send again. Nothing was sent.`
     : 'Your inquiry was not sent. Please fix the following and send again:';
-  const errors = (detail.errors ?? []).map(e => `<li>${esc(e.message)}</li>`).join('');
+  const fieldErrors = detail.errors ?? [];
+  // Each message gets an id so its field can point at it (aria-describedby).
+  const errors = fieldErrors.map((e, i) => `<li id="err-${i}">${esc(e.message)}</li>`).join('');
   const visible = Object.entries(EDITABLE).map(([name, label]) => {
     const limit = LIMITS[name as keyof typeof LIMITS] as number;
     const value = esc(name === 'frustration' ? cleanText(raw[name], limit) : cleanLine(raw[name], limit));
+    const ids = fieldErrors.map((e, i) => (e.field === name ? `err-${i}` : '')).filter(Boolean);
+    const aria = ids.length ? ` aria-invalid="true" aria-describedby="${ids.join(' ')}"` : '';
+    const attrs = `${FIELD_ATTRS[name]} maxlength="${limit}"${aria}`;
     return name === 'frustration'
-      ? `<p><label for="f-${name}">${label}</label><br><textarea id="f-${name}" name="${name}" rows="6">${value}</textarea></p>`
-      : `<p><label for="f-${name}">${label}</label><br><input id="f-${name}" name="${name}" value="${value}"></p>`;
+      ? `<p><label for="f-${name}">${label}</label><br><textarea id="f-${name}" name="${name}" rows="6" ${attrs}>${value}</textarea></p>`
+      : `<p><label for="f-${name}">${label}</label><br><input id="f-${name}" name="${name}" ${attrs} value="${value}"></p>`;
   }).join('');
   const hidden = CARRIED.map(name => {
     const value = cleanLine(raw[name], name.startsWith('utm_') ? LIMITS.utm : LIMITS[name as keyof typeof LIMITS] as number);

@@ -78,3 +78,34 @@ describe('native form errors render a page that keeps the visitor text', () => {
     expect(await limited.json()).toMatchObject({ ok: false, error: 'rate_limited' });
   });
 });
+
+describe('the no-JS error form keeps the main form constraints', () => {
+  const tag = (html: string, name: string) =>
+    html.match(new RegExp(`<(?:input|textarea)[^>]*name="${name}"[^>]*>`))?.[0] ?? '';
+
+  it('mirrors Intake.astro types, required flags, autocomplete and limits', async () => {
+    const res = await post({ ...fields, frustration: '            ' });
+    const html = await res.text();
+    expect(tag(html, 'name')).toMatch(/type="text" required autocomplete="name" maxlength="120"/);
+    expect(tag(html, 'email')).toMatch(/type="email" required autocomplete="email" inputmode="email" maxlength="254"/);
+    expect(tag(html, 'businessType')).toMatch(/required maxlength="120"/);
+    expect(tag(html, 'currentUrl')).toMatch(/type="url" autocomplete="url" maxlength="2048"/);
+    expect(tag(html, 'frustration')).toMatch(/required minlength="10" maxlength="4000"/);
+  });
+
+  it('points each invalid field at its error message', async () => {
+    const res = await post({ ...fields, frustration: '            ' });
+    const html = await res.text();
+    const id = html.match(/<li id="(err-\d+)">Frustration is required\.<\/li>/)?.[1];
+    expect(id).toBeDefined();
+    expect(tag(html, 'frustration')).toContain(`aria-invalid="true" aria-describedby="${id}"`);
+    expect(tag(html, 'name')).not.toContain('aria-invalid');
+  });
+
+  it('marks nothing invalid on a 429, where the contents were fine', async () => {
+    for (let i = 0; i < 5; i++) await post(fields);
+    const res = await post(fields);
+    expect(res.status).toBe(429);
+    expect(await res.text()).not.toContain('aria-invalid');
+  });
+});
