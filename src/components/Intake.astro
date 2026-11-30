@@ -13,6 +13,9 @@ interface Props {
   submitLabel?: string;
   successPath?: string;
   showStartWindow?: boolean;
+  /** Four visible fields (name, email, business, frustration). The optional URL and referral
+   *  fields become hidden inputs so ?url= / ?ref= prefill still reaches /api/lead. */
+  compact?: boolean;
 }
 const {
   eyebrow = 'Free site review',
@@ -29,6 +32,7 @@ const {
   submitLabel = 'Send my free review',
   successPath = '/thanks',
   showStartWindow = false,
+  compact = false,
 } = Astro.props;
 
 // One source of truth for the label so the intake, /thanks, and the
@@ -137,7 +141,7 @@ const referralFieldLabel = REFERRAL_FIELD_LABEL;
         </label>
       </div>
 
-      <div class="grid gap-6 sm:grid-cols-2">
+      <div class={compact ? 'grid gap-6' : 'grid gap-6 sm:grid-cols-2'}>
         <label class="flex flex-col gap-2">
           <span class="field-label"><span>Business type</span><span class="text-clay mono" aria-hidden="true">03</span></span>
           <input
@@ -150,6 +154,9 @@ const referralFieldLabel = REFERRAL_FIELD_LABEL;
           />
         </label>
 
+        {compact ? (
+          <input type="hidden" name="currentUrl" value="" />
+        ) : (
         <label class="flex flex-col gap-2">
           <span class="field-label"><span>Current site URL</span><span class="text-bone-muted mono">optional</span></span>
           <input
@@ -161,6 +168,7 @@ const referralFieldLabel = REFERRAL_FIELD_LABEL;
             placeholder="https://"
           />
         </label>
+        )}
       </div>
 
       <label class="flex flex-col gap-2">
@@ -196,6 +204,9 @@ const referralFieldLabel = REFERRAL_FIELD_LABEL;
       )}
 
       <!-- Referral capture. Optional; prefilled from `?ref=<name>`. -->
+      {compact ? (
+        <input type="hidden" name="referredBy" value="" />
+      ) : (
       <label class="flex flex-col gap-2">
         <span class="field-label">
           <span>{referralFieldLabel}</span>
@@ -214,6 +225,7 @@ const referralFieldLabel = REFERRAL_FIELD_LABEL;
           Someone send you here? Put their name down so they get the credit.
         </span>
       </label>
+      )}
 
       <label class="hidden" aria-hidden="true">
         <span>Company website (leave blank)</span>

@@ -87,7 +87,11 @@ describe('Header + Footer thread `path` so intake CTAs never dead-end', () => {
     // hasIntakeOnPage / intakeHref shape so the fallback lands the
     // visitor directly in the form.
     const src = read('src/layouts/Layout.astro');
-    expect(src).toMatch(/const\s+hasIntakeOnPage\s*=\s*path\s*===\s*['"]\/websites['"]\s*\|\|\s*path\s*===\s*['"]\/audit['"]\s*\|\|\s*path\s*===\s*['"]\/start['"]/);
+    const pages = src.match(/const\s+hasIntakeOnPage\s*=([^;]+);/)?.[1] ?? '';
+    for (const p of ['/', '/contact', '/websites', '/audit', '/start']) {
+      expect(pages, p).toMatch(new RegExp(`path\\s*===\\s*['"]${p.replace('/', '\\/')}['"]`));
+    }
+    expect(pages).toMatch(/path\.startsWith\(['"]\/for\/['"]\)/);
     expect(src).toMatch(/const\s+stickyIntakeHref\s*=\s*hasIntakeOnPage\s*\?\s*['"]#intake['"]\s*:\s*['"]\/audit#intake['"]/);
     // The sticky anchor now uses the derived href — the literal bare
     // `/audit` fallback shape must be gone.
@@ -117,5 +121,44 @@ it('sticky mobile CTA is at least 48px tall (Google tap size)', () => {
   const css = readFileSync(root + 'src/styles/global.css', 'utf8');
   const rule = css.match(/\.sticky-cta \{[^}]*\}/)?.[0] ?? '';
   expect(rule).toMatch(/min-height:\s*48px/);
+});
+
+describe('homepage carries the intake form', () => {
+  const home = read('dist/index.html');
+  it('renders the form with homepage attribution', () => {
+    expect(home).toMatch(/<section[^>]*id="intake"/);
+    expect(home).toMatch(/name="source"[^>]*value="homepage"|value="homepage"[^>]*name="source"/);
+    expect(home).toContain('Start with the problem.');
+  });
+  it('sticky button and footer link jump to the on-page form', () => {
+    expect(home.match(/<a[^>]*id="sticky-cta"[^>]*>/)?.[0]).toContain('href="#intake"');
+    expect(home.match(/<a\b[^>]*data-cta="footer-intake"[^>]*>/)?.[0]).toContain('href="#intake"');
+  });
+  it('/contact links its own form, not /audit', () => {
+    const contact = read('dist/contact/index.html');
+    expect(contact.match(/<a[^>]*id="sticky-cta"[^>]*>/)?.[0]).toContain('href="#intake"');
+  });
+});
+
+describe('homepage form is the compact 4-field version', () => {
+  const visible = (html: string) => {
+    const form = html.match(/<form[^>]*id="intake-form"[\s\S]*?<\/form>/)?.[0] ?? '';
+    return [...form.matchAll(/<(input|textarea|select)\b[^>]*>/g)]
+      .map((m) => m[0])
+      .filter((t) => !/type="hidden"/.test(t) && !/name="company_website"/.test(t))
+      .map((t) => t.match(/name="([^"]+)"/)?.[1]);
+  };
+  it('shows name, email, business type and frustration only', () => {
+    expect(visible(read('dist/index.html'))).toEqual(['name', 'email', 'businessType', 'frustration']);
+  });
+  it('keeps currentUrl and referredBy as hidden inputs so ?url= / ?ref= prefill still submits', () => {
+    const home = read('dist/index.html');
+    expect(home).toMatch(/<input type="hidden" name="currentUrl"/);
+    expect(home).toMatch(/<input type="hidden" name="referredBy"/);
+  });
+  it('other pages keep the full form', () => {
+    expect(visible(read('dist/contact/index.html'))).toEqual(
+      ['name', 'email', 'businessType', 'currentUrl', 'frustration', 'referredBy']);
+  });
 });
 
