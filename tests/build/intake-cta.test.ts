@@ -162,3 +162,15 @@ describe('homepage form is the compact 4-field version', () => {
   });
 });
 
+describe('chat widget review link follows the page', () => {
+  const link = (page: string) => read(page).match(/<a[^>]*data-cta="chat-widget-review-link"[^>]*>/)?.[0] ?? '';
+  it('jumps to the on-page form where there is one', () => {
+    for (const page of ['dist/index.html', 'dist/contact/index.html', 'dist/start/index.html', 'dist/for/roofing/index.html'])
+      expect(link(page), page).toContain('href="#intake"');
+  });
+  it('goes to /audit#intake elsewhere', () => {
+    for (const page of ['dist/services/index.html', 'dist/about/index.html'])
+      expect(link(page), page).toContain('href="/audit#intake"');
+  });
+});
+
