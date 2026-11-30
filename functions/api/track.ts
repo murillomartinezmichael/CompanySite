@@ -75,6 +75,7 @@ const trackPost: PagesFunction<Env> = async ({ request, env }) => {
     intent: event.intent,
     path: event.path,
     referrer: event.referrer,
+    utm: event.utm,
     ip,
     ua: ua.slice(0, 200),
     ts: event.ts,

@@ -24,3 +24,20 @@ describe('public/_redirects targets', () => {
     });
   }
 });
+
+// Cloudflare Pages matches a _redirects source exactly: a rule for /review does
+// not catch /review/. Verified live 2026-11-30: all 14 sources 404'd with a
+// trailing slash, the site's own URL style (the old /environment/* pages were
+// served as /environment/hardware/), so the legacy links these rules exist to
+// keep were exactly the ones they missed. Every source needs both forms.
+describe('public/_redirects sources', () => {
+  const sources = new Set(rules.map(([from]) => from));
+  for (const from of sources) {
+    const twin = from.endsWith('/') ? from.slice(0, -1) : from + '/';
+    it(`${from} has its ${twin} twin with the same target`, () => {
+      expect(sources.has(twin), `add: ${twin}`).toBe(true);
+      const target = (src: string) => rules.find(([f]) => f === src)?.[1];
+      expect(target(twin)).toBe(target(from));
+    });
+  }
+});

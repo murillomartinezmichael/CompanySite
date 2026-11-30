@@ -58,6 +58,17 @@ const cases: Array<[string, string, string, string?]> = [
   ['string ts falls back to server time',
     JSON.stringify({ name: 'hero-review', ts: String(NOW - 1000) }),
     `{"event":"cta","cta":"hero-review",${tail},"ts":${NOW}}`],
+  // src/lib/track.ts sends the page's UTM tags in `meta`; only those five keys
+  // reach the log (other meta, non-string values and blanks are dropped).
+  ['UTM tags from meta are logged after referrer',
+    JSON.stringify({ name: 'hero-review', path: '/', meta: { utm_source: ' tiktok ', utm_campaign: 'aries', utm_term: '', utm_medium: 7, plan: 'x', email: 'a@b.c' } }),
+    `{"event":"cta","cta":"hero-review","path":"/","utm":{"utm_source":"tiktok","utm_campaign":"aries"},${tail},"ts":${NOW}}`],
+  ['oversized UTM value is capped like the lead form',
+    JSON.stringify({ name: 'n', meta: { utm_source: 'y'.repeat(300) } }),
+    `{"event":"cta","cta":"n","utm":{"utm_source":"${'y'.repeat(240)}"},${tail},"ts":${NOW}}`],
+  ['meta that is not an object adds nothing',
+    JSON.stringify({ name: 'n', meta: ['utm_source'] }),
+    `{"event":"cta","cta":"n",${tail},"ts":${NOW}}`],
 ];
 
 describe('track handler log line is byte-stable', () => {
