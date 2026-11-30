@@ -27,12 +27,45 @@ export function readUtms(search: string): Record<string, string> {
   return out;
 }
 
+// The landing page's tags, kept for the tab's session. Bio links land on one
+// page; the visitor then clicks to /audit or /roadmap, whose URL carries no
+// tags. Reading only the current URL lost the source on the first click.
+// A newly tagged landing replaces the stored set whole, so two campaigns
+// never mix. sessionStorage ends with the tab and holds only these five
+// campaign tags, never anything the visitor typed.
+const UTM_STORE_KEY = 'm3mm-utm';
+
+function defaultStore(): Storage | null {
+  try { return typeof sessionStorage !== 'undefined' ? sessionStorage : null; } catch { return null; }
+}
+
+export function sessionAttribution(search: string, store: Storage | null = defaultStore()): Record<string, string> {
+  const fresh = readUtms(search);
+  if (Object.keys(fresh).length) {
+    try { store?.setItem(UTM_STORE_KEY, JSON.stringify(fresh)); } catch { /* storage is optional */ }
+    return fresh;
+  }
+  try {
+    const saved: unknown = JSON.parse(store?.getItem(UTM_STORE_KEY) || 'null');
+    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return {};
+    const out: Record<string, string> = {};
+    for (const key of UTM_KEYS) {
+      const raw = (saved as Record<string, unknown>)[key];
+      const v = typeof raw === 'string' ? raw.trim().slice(0, UTM_MAX) : '';
+      if (v) out[key] = v;
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
 // Read once per page-load so history.pushState within an SPA-style flow
 // doesn't rewrite the traffic source out from under the funnel.
 let cachedUtms: Record<string, string> | null = null;
-function utmsForPayload(): Record<string, string> {
+export function utmsForPayload(): Record<string, string> {
   if (cachedUtms !== null) return cachedUtms;
-  cachedUtms = typeof location !== 'undefined' ? readUtms(location.search) : {};
+  cachedUtms = typeof location !== 'undefined' ? sessionAttribution(location.search) : {};
   return cachedUtms;
 }
 
