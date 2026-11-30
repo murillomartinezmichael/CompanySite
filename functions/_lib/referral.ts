@@ -50,7 +50,7 @@ export function referralOffer(program: ReferralProgram = REFERRAL_PROGRAM): Refe
     return {
       amount: null,
       headline: 'Know someone who needs a site?',
-      body: `Send them to m3mm.net and have them put your name in the "${REFERRAL_FIELD_LABEL}" field on the intake. I'll know exactly who sent them.`,
+      body: `Send them to m3mm.net/audit and have them put your name in the "${REFERRAL_FIELD_LABEL}" field on the form. I'll know exactly who sent them.`,
     };
   }
 
