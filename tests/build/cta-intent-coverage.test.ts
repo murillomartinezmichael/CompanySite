@@ -76,7 +76,6 @@ const NAV_ONLY_CTAS: ReadonlySet<string> = new Set([
   'home-services', // Redesign: route/section navigation, not a form submission.
   'home-all-projects', // Redesign: route/section navigation, not a form submission.
   'home-infrastructure', // Redesign: route/section navigation, not a form submission.
-  'home-contact', // Redesign: route/section navigation, not a form submission.
   'infra-project-track', // Redesign: route/section navigation, not a form submission.
   'infra-back-roadmaps', // Redesign: route/section navigation, not a form submission.
   'projects-roadmap', // Redesign: route/section navigation, not a form submission.
