@@ -2,7 +2,7 @@
 // two-format parse (JSON preferred, URLSearchParams fallback for
 // sendBeacon) can be unit-tested without a CF runtime.
 
-import { clean } from './validate';
+import { clean, LIMITS, UTM_FIELDS } from './validate';
 
 export const TRACK_LIMITS = {
   bodyBytes: 4 * 1024,
@@ -24,6 +24,7 @@ export type CTAEventInput = {
   path?: string;
   referrer?: string;
   ts?: unknown;    // typed unknown so we can honour "number or drop"
+  meta?: unknown;  // src/lib/track.ts puts the page's UTM tags here
 };
 
 export type CTAEventCleaned = {
@@ -33,6 +34,7 @@ export type CTAEventCleaned = {
   intent?: string;
   path?: string;
   referrer?: string;
+  utm?: Record<string, string>;
   ts: number;
 };
 
@@ -76,8 +78,25 @@ export function cleanTrackEvent(body: CTAEventInput, now = Date.now()): CTAEvent
     intent: clean(body.intent, TRACK_LIMITS.intent) || undefined,
     path: clean(body.path, TRACK_LIMITS.path) || undefined,
     referrer: clean(body.referrer, TRACK_LIMITS.referrer) || undefined,
+    utm: cleanUtms(body.meta),
     // Finite (JSON 1e400 parses to Infinity) and within a day of server time.
     ts: typeof body.ts === 'number' && Number.isFinite(body.ts) && Math.abs(body.ts - now) <= TRACK_LIMITS.tsSkewMs
       ? body.ts : now,
   };
+}
+
+/**
+ * The five UTM keys from a beacon's `meta`, cleaned and capped like the lead
+ * form's (LIMITS.utm). Anything else in meta is dropped: the log keeps traffic
+ * source, never free-form client data. Undefined when none survive.
+ */
+export function cleanUtms(meta: unknown): Record<string, string> | undefined {
+  if (!meta || typeof meta !== 'object' || Array.isArray(meta)) return undefined;
+  const out: Record<string, string> = {};
+  for (const key of UTM_FIELDS) {
+    const raw = (meta as Record<string, unknown>)[key];
+    const v = typeof raw === 'string' ? clean(raw, LIMITS.utm) : '';
+    if (v) out[key] = v;
+  }
+  return Object.keys(out).length ? out : undefined;
 }
