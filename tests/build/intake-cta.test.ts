@@ -96,3 +96,20 @@ describe('Header + Footer thread `path` so intake CTAs never dead-end', () => {
     expect(src).toMatch(/id=["']sticky-cta["'][\s\S]{0,200}href=\{stickyIntakeHref\}/);
   });
 });
+
+describe('sticky mobile CTA label', () => {
+  const layout = readFileSync(root + 'src/layouts/Layout.astro', 'utf8');
+  const sticky = layout.match(/<a\s+id="sticky-cta"[\s\S]*?<\/a>/)?.[0] ?? '';
+
+  it('names the action with a word site audits recognise as a contact CTA', () => {
+    // Teardown/SiteAudit count a floating CTA only if its text has call|quote|estimate|book|schedule|contact.
+    // "Free review" alone read as "no always-visible contact button" (m3mm.net, 2026-11-30).
+    expect(sticky).toContain('<span>Book a free review</span>');
+    expect(sticky).toMatch(/\b(call|quote|estimate|book|schedule|contact)\b/i);
+  });
+
+  it('keeps the visible label as its accessible name (WCAG 2.5.3)', () => {
+    expect(sticky).not.toMatch(/aria-label=/);
+  });
+});
+
