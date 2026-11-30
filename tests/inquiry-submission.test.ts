@@ -142,12 +142,13 @@ describe.each([
       .mockResolvedValueOnce({ ok: false, status: 503 })
       .mockImplementation(() => Promise.resolve(new Response('{"ok":true}', { headers: { 'Content-Type': 'application/json' } })));
     const navigate = vi.fn();
+    const fillUtmFields = vi.fn();
     runInNewContext(code, {
       exports: {},
       require: (name: string) => {
         if (name === '@/lib/inquiry-submission') return { createInquirySubmission: () => createInquirySubmission(uuid), isInquiryAccepted, InquiryRetryError, inquiryErrorMessage, showInquiryRecovery: vi.fn(), clearInquiryRecovery: vi.fn() };
         if (name === '@/lib/track') return { track };
-        if (name === '@/lib/prefill') return { isPriorPrefill: () => false };
+        if (name === '@/lib/prefill') return { isPriorPrefill: () => false, fillUtmFields };
         if (name === '../../functions/_lib/validate') return { validateLead };
         throw new Error(`Unexpected script import: ${name}`);
       },
@@ -191,6 +192,7 @@ describe.each([
       const payload = JSON.parse(request(2).body);
       expect(payload.frustration).toBe('Roadmap subscriber wants: Synthetic topic');
       expect(payload).not.toHaveProperty('topics');
+      expect(fillUtmFields).toHaveBeenCalledWith(form);  // landing UTMs fill the form on load
     }
     await send();
     // A confirmed submission stays locked through the delayed redirect.

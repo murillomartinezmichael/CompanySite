@@ -16,7 +16,7 @@
 // can't lock them out of picking a different tier.
 
 import { basicSitePriceUsd } from '@/config/basic-site-price';
-import { track } from '@/lib/track';
+import { track, utmsForPayload } from '@/lib/track';
 
 export type CatalogEntry = {
   title: string;
@@ -189,12 +189,20 @@ function setField(form: HTMLFormElement, name: string, value: string, overwrite 
   return true;
 }
 
+/** Fill a form's blank utm_* hidden inputs from the tab's landing tags
+ * (track.ts sessionAttribution), so a visitor who landed on a tagged page
+ * and clicked through still sends the source. Silent: no prefill event. */
+export function fillUtmFields(form: HTMLFormElement): void {
+  for (const [key, value] of Object.entries(utmsForPayload())) setField(form, key, value, true);
+}
+
 // Runs once on page load. Idempotent: no-op if the form isn't on the
 // page (e.g. root `/` when the intake hasn't scrolled in) or if no
 // recognised params are present.
 export function applyUrlPrefill(): void {
   const form = document.getElementById('intake-form') as HTMLFormElement | null;
   if (!form) return;
+  fillUtmFields(form);
   const params = readParams();
   if (!Object.keys(params).length) return;
 

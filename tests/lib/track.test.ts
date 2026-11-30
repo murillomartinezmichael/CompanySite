@@ -70,3 +70,59 @@ describe('readUtms — bio-link attribution capture', () => {
     expect(utms).toEqual({});
   });
 });
+
+// A visitor who lands on /?utm_source=tiktok and clicks through to /audit or
+// /roadmap used to arrive with a bare URL: the form and every later beacon
+// read UTMs from the CURRENT page only, so attribution died on the first
+// click (found 2026-11-30, round 8). sessionAttribution keeps the landing
+// tags for the tab's session.
+import { sessionAttribution } from '../../src/lib/track';
+
+function memoryStore(): Storage {
+  const m = new Map<string, string>();
+  return {
+    get length() { return m.size; },
+    clear: () => m.clear(),
+    getItem: (k: string) => (m.has(k) ? m.get(k)! : null),
+    key: (i: number) => [...m.keys()][i] ?? null,
+    removeItem: (k: string) => { m.delete(k); },
+    setItem: (k: string, v: string) => { m.set(k, String(v)); },
+  };
+}
+
+describe('sessionAttribution — landing UTMs survive navigation', () => {
+  it('keeps the landing page tags on a later untagged page', () => {
+    const s = memoryStore();
+    expect(sessionAttribution('?utm_source=tiktok&utm_campaign=aries', s)).toEqual({ utm_source: 'tiktok', utm_campaign: 'aries' });
+    expect(sessionAttribution('', s)).toEqual({ utm_source: 'tiktok', utm_campaign: 'aries' });
+    expect(sessionAttribution('?ref=David', s)).toEqual({ utm_source: 'tiktok', utm_campaign: 'aries' });
+  });
+
+  it('a new tagged landing replaces the old tags as a whole (no mixing two campaigns)', () => {
+    const s = memoryStore();
+    sessionAttribution('?utm_source=tiktok&utm_campaign=aries', s);
+    expect(sessionAttribution('?utm_source=ig', s)).toEqual({ utm_source: 'ig' });
+    expect(sessionAttribution('', s)).toEqual({ utm_source: 'ig' });
+  });
+
+  it('returns nothing when no page in the session was tagged', () => {
+    expect(sessionAttribution('', memoryStore())).toEqual({});
+  });
+
+  it('trusts nothing it reads back: unknown keys, non-strings and oversize values are dropped', () => {
+    const s = memoryStore();
+    s.setItem('m3mm-utm', JSON.stringify({ utm_source: 'x'.repeat(500), utm_medium: 7, evil: 'y', utm_term: ' ok ' }));
+    expect(sessionAttribution('', s)).toEqual({ utm_source: 'x'.repeat(240), utm_term: 'ok' });
+    s.setItem('m3mm-utm', '{not json');
+    expect(sessionAttribution('', s)).toEqual({});
+    s.setItem('m3mm-utm', '["utm_source"]');
+    expect(sessionAttribution('', s)).toEqual({});
+  });
+
+  it('works with storage unavailable or throwing (private mode, blocked storage)', () => {
+    expect(sessionAttribution('?utm_source=tiktok', null)).toEqual({ utm_source: 'tiktok' });
+    const broken = { getItem() { throw new Error('denied'); }, setItem() { throw new Error('denied'); } } as unknown as Storage;
+    expect(sessionAttribution('?utm_source=tiktok', broken)).toEqual({ utm_source: 'tiktok' });
+    expect(sessionAttribution('', broken)).toEqual({});
+  });
+});
