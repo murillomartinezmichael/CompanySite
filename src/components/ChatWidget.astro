@@ -5,6 +5,11 @@
 // "Free review" sticky CTA lives at bottom-left (see global.css .sticky-cta)
 // specifically to stay clear of this corner — don't move this without
 // checking that comment first.
+interface Props {
+  /** Where "free review" points: '#intake' on pages that carry the form (Layout's hasIntakeOnPage). */
+  intakeHref?: string;
+}
+const { intakeHref = '/audit#intake' } = Astro.props;
 ---
 
 <div id="chat-widget" class="chat-widget">
@@ -39,7 +44,7 @@
 
     <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-label="Conversation">
       <div class="chat-msg chat-msg-assistant">
-        Hey — I'm the M3MM assistant. Ask me about pricing, what a project looks like, or anything else. Want the fastest path in? Try the <a href="/audit#intake" data-cta="chat-widget-review-link" data-section="chat-widget" data-intent="book:free-review">free review</a>.
+        Hey — I'm the M3MM assistant. Ask me about pricing, what a project looks like, or anything else. Want the fastest path in? Try the <a href={intakeHref} id="chat-review-link" data-cta="chat-widget-review-link" data-section="chat-widget" data-intent="book:free-review">free review</a>.
       </div>
     </div>
 
@@ -227,11 +232,11 @@
       panel!.hidden = false;
       input!.focus();
     }
-    function closePanel() {
+    function closePanel(keepFocus = false) {
       // The panel is non-modal: only pull focus back if it was inside the
       // panel (or already lost), not from a field elsewhere on the page.
       const active = document.activeElement;
-      const reclaim = !active || active === document.body || panel!.contains(active);
+      const reclaim = !keepFocus && (!active || active === document.body || panel!.contains(active));
       opened = false;
       widget!.classList.remove('is-open');
       trigger!.setAttribute('aria-expanded', 'false');
@@ -240,7 +245,12 @@
     }
 
     trigger.addEventListener('click', () => (opened ? closePanel() : openPanel()));
-    closeBtn.addEventListener('click', closePanel);
+    closeBtn.addEventListener('click', () => closePanel());
+    // On a page with its own form the review link is '#intake': close the panel (it covers the
+    // form on a phone) and let the anchor jump move focus there instead of back to the trigger.
+    document.getElementById('chat-review-link')?.addEventListener('click', (e) => {
+      if ((e.currentTarget as HTMLAnchorElement).getAttribute('href')?.startsWith('#')) closePanel(true);
+    });
     // The panel floats above the header menu, so it takes Escape first
     // (capture phase) and claims it; the header skips a claimed Escape.
     document.addEventListener('keydown', (e) => {
