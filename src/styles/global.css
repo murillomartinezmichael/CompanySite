@@ -152,6 +152,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    min-height: 48px; /* Google's 48px tap size; 44px read as "under Google's tap size" in audits */
     padding: 12px 18px;
     padding-bottom: calc(12px + env(safe-area-inset-bottom, 0));
     background: theme('colors.clay.DEFAULT');

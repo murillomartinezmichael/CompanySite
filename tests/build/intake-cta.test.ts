@@ -113,3 +113,9 @@ describe('sticky mobile CTA label', () => {
   });
 });
 
+it('sticky mobile CTA is at least 48px tall (Google tap size)', () => {
+  const css = readFileSync(root + 'src/styles/global.css', 'utf8');
+  const rule = css.match(/\.sticky-cta \{[^}]*\}/)?.[0] ?? '';
+  expect(rule).toMatch(/min-height:\s*48px/);
+});
+
