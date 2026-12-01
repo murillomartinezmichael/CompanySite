@@ -143,7 +143,7 @@ describe('lead success requires operator-channel acceptance', () => {
       env,
     } as unknown as Parameters<typeof onRequestPost>[0]);
     expect(retry.status).toBe(303);
-    expect(retry.headers.get('Location')).toBe('/roadmap/thanks');
+    expect(retry.headers.get('Location')).toBe('/roadmap/thanks/');
     expect(calls).toEqual(['admin', 'reply', 'cockpit', 'n8n']);
   });
 

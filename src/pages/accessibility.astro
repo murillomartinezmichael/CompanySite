@@ -11,7 +11,7 @@ import Footer from '@/components/Footer.astro';
   path="/accessibility"
   breadcrumbs={[
     { name: 'M3MM', url: '/' },
-    { name: 'Accessibility', url: '/accessibility' },
+    { name: 'Accessibility', url: '/accessibility/' },
   ]}
 >
   <Header slot="header" minimal={true} path="/accessibility" />
@@ -64,7 +64,7 @@ import Footer from '@/components/Footer.astro';
       <p class="mt-4 text-bone">
         <strong>Email:</strong>
         <a
-          href="/audit?intent=book:accessibility-report#intake"
+          href="/audit/?intent=book:accessibility-report#intake"
           class="inline-block max-w-full break-all text-clay underline underline-offset-4 hover:text-bone"
           data-cta="accessibility-contact"
           data-section="accessibility"

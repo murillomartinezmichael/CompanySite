@@ -59,7 +59,7 @@ const RESEND_TIMEOUT_MS = 6_000;
 // destination is a hard-coded same-site path, never read from the request, so
 // the route can't be turned into an open redirect. JSON callers (the fetch
 // handlers on every page) are unaffected and still receive `{"ok":true}`.
-const FORM_SUCCESS_PATH = '/thanks';
+const FORM_SUCCESS_PATH = '/thanks/';
 
 // Different flows earn different receipts. /thanks promises a recorded video
 // teardown within 24 hours, which is true of a site-review intake and false of
@@ -67,7 +67,7 @@ const FORM_SUCCESS_PATH = '/thanks';
 // this server-side allowlist keyed on the lead's own intent -- never from a
 // request field -- so the open-redirect property above is unchanged.
 const INTENT_SUCCESS_PATHS: Record<string, string> = {
-  'book:roadmap-subscribe': '/roadmap/thanks',
+  'book:roadmap-subscribe': '/roadmap/thanks/',
 };
 
 function successPathFor(intent: string | undefined): string {

@@ -9,7 +9,7 @@ interface Props {
   /** Where "free review" points: '#intake' on pages that carry the form (Layout's hasIntakeOnPage). */
   intakeHref?: string;
 }
-const { intakeHref = '/audit#intake' } = Astro.props;
+const { intakeHref = '/audit/#intake' } = Astro.props;
 ---
 
 <div id="chat-widget" class="chat-widget">

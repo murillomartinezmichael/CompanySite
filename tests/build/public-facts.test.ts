@@ -81,7 +81,7 @@ it('resolves published project links to registry pages and labels featured proje
     .map(match => match[1]).filter(card => card.includes('data-cta="selected-project"'));
   expect(featured).toHaveLength(3);
   for (const card of featured) {
-    const slug = card.match(/href="\/projects\/([^"]+)"/)![1];
+    const slug = card.match(/href="\/projects\/([^"/]+)\/?"/)![1];
     const project = registry.get(slug)!;
     expect(card).toContain(`<h3>${project.name}</h3>`);
     expect(card).toContain(`data-status="${project.status}">${statusLabel(project.status)}</span>`);

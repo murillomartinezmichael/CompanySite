@@ -60,7 +60,7 @@ describe('native inbox retry confirmation', () => {
     const recovery = decodedFields(await uncertain.text());
     expect(recovery).toEqual(data); expect(saved.size).toBe(1);
     mode = 'ok'; const accepted = await post(recovery, multipart);
-    expect(accepted.status).toBe(303); expect(accepted.headers.get('Location')).toBe('/thanks');
+    expect(accepted.status).toBe(303); expect(accepted.headers.get('Location')).toBe('/thanks/');
     expect(saved.size).toBe(1); expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(new Headers(fetchMock.mock.calls[0][1]?.headers).get('Idempotency-Key')).toBe(new Headers(fetchMock.mock.calls[1][1]?.headers).get('Idempotency-Key'));
   });

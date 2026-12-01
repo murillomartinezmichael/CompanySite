@@ -125,7 +125,7 @@ describe('CompanySite canonical inbox mode', () => {
     const key = html.match(/name="submissionId" value="([^"]+)"/)![1];
     const confirmed = await invoke(null, env, true, { intent: 'book:roadmap-subscribe', topics: 'synthetic topic', submissionId: key });
     expect(confirmed.status).toBe(303);
-    expect(confirmed.headers.get('Location')).toBe('/roadmap/thanks');
+    expect(confirmed.headers.get('Location')).toBe('/roadmap/thanks/');
     const init = vi.mocked(fetch).mock.calls[0][1]!;
     expect(new Headers(init.headers).get('Idempotency-Key')).toMatch(/^companysite:[0-9a-f-]{36}$/);
     expect(JSON.parse(String(init.body)).message).toBe('Roadmap subscriber wants: synthetic topic');

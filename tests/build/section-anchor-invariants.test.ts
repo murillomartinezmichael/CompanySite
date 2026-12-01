@@ -80,7 +80,7 @@ describe('§ 1 — page anchors resolve to sections on the same page', () => {
     for (const anchor of ['#proof', '#services', '#intake']) expect(src).toContain(`href: '${anchor}'`);
     // The global navigation now travels between pages; rendered reachability
     // and fragment validity are checked across every route in site-structure.
-    expect(read('src/pages/services.astro')).toContain('href="/websites"');
-    expect(read('src/pages/roadmaps/index.astro')).toContain('href="/roadmap"');
+    expect(read('src/pages/services.astro')).toContain('href="/websites/"');
+    expect(read('src/pages/roadmaps/index.astro')).toContain('href="/roadmap/"');
   });
 });

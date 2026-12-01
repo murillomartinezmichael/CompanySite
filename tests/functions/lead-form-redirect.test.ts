@@ -58,19 +58,19 @@ describe('no-JS form submits land on a page, not on raw JSON', () => {
   it('a roadmap subscriber lands on the roadmap receipt, not the review one', async () => {
     const res = await leadPost(ctx(formPost()));
     expect(res.status).toBe(303);
-    expect(res.headers.get('Location')).toBe('/roadmap/thanks');
+    expect(res.headers.get('Location')).toBe('/roadmap/thanks/');
     expect(await res.text()).toBe('');
   });
 
   it('every other intent still lands on the default thank-you page', async () => {
     const res = await leadPost(ctx(formPost({ intent: 'book:free-review' }), '198.51.100.30'));
     expect(res.status).toBe(303);
-    expect(res.headers.get('Location')).toBe('/thanks');
+    expect(res.headers.get('Location')).toBe('/thanks/');
   });
 
   it('an unknown intent falls back to the default rather than 404ing the visitor', async () => {
     const res = await leadPost(ctx(formPost({ intent: 'book:not-a-real-flow' }), '198.51.100.31'));
-    expect(res.headers.get('Location')).toBe('/thanks');
+    expect(res.headers.get('Location')).toBe('/thanks/');
   });
 
   it('the redirect is a same-site path from the allowlist, never taken from the request', async () => {
@@ -83,7 +83,7 @@ describe('no-JS form submits land on a page, not on raw JSON', () => {
       { intent: '//evil.example' },
       { intent: '/../../etc/passwd' },
     ];
-    const allowed = ['/thanks', '/roadmap/thanks'];
+    const allowed = ['/thanks/', '/roadmap/thanks/'];
     let ip = 40;
     for (const attack of attacks) {
       const res = await leadPost(ctx(formPost(attack, `198.51.100.${ip++}`)));
@@ -99,9 +99,9 @@ describe('no-JS form submits land on a page, not on raw JSON', () => {
     'an inherited Object key (%s) as intent still lands on the default page', async (intent) => {
       const real = await leadPost(ctx(formPost({ intent }), '198.51.100.60'));
       expect(real.status).toBe(303);
-      expect(real.headers.get('Location')).toBe('/thanks');
+      expect(real.headers.get('Location')).toBe('/thanks/');
       const honeypot = await leadPost(ctx(formPost({ intent, company_website: 'https://spam.example' }), '198.51.100.61'));
-      expect(honeypot.headers.get('Location')).toBe('/thanks');
+      expect(honeypot.headers.get('Location')).toBe('/thanks/');
     },
   );
 
@@ -109,7 +109,7 @@ describe('no-JS form submits land on a page, not on raw JSON', () => {
     const res = await leadPost(ctx(formPost({ company_website: 'https://spam.example' })));
     expect(res.status).toBe(303);
     // Same fixture, same intent -> byte-identical to the real success above.
-    expect(res.headers.get('Location')).toBe('/roadmap/thanks');
+    expect(res.headers.get('Location')).toBe('/roadmap/thanks/');
   });
 
   it('the redirect still carries the security headers and is never cached', async () => {

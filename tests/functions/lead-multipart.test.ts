@@ -57,7 +57,7 @@ function expectHeaders(response: Response) {
   }
 }
 
-async function expectRedirect(response: Response, location = '/thanks') {
+async function expectRedirect(response: Response, location = '/thanks/') {
   expectHeaders(response);
   expect(response.status).toBe(303);
   expect(response.headers.get('Location')).toBe(location);
@@ -99,15 +99,15 @@ describe('/api/lead multipart form submissions', () => {
   });
 
   it.each([
-    ['book:roadmap-subscribe', '/roadmap/thanks'],
-    ['https://evil.example.invalid/', '/thanks'],
+    ['book:roadmap-subscribe', '/roadmap/thanks/'],
+    ['https://evil.example.invalid/', '/thanks/'],
   ])('keeps intent %s inside the receipt allowlist', async (intent, location) => {
     await expectRedirect(await invoke(post(form({ intent }))), location);
     expect(fetchMock).toHaveBeenCalledTimes(4);
   });
 
   it('keeps the honeypot silent without any delivery', async () => {
-    await expectRedirect(await invoke(post(form({ company_website: 'filled', intent: 'book:roadmap-subscribe' }))), '/roadmap/thanks');
+    await expectRedirect(await invoke(post(form({ company_website: 'filled', intent: 'book:roadmap-subscribe' }))), '/roadmap/thanks/');
     expect(fetchMock).not.toHaveBeenCalled();
   });
 

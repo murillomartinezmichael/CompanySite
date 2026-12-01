@@ -86,10 +86,10 @@ describe('trade landing pages — message match + real proof only', () => {
       expect(section).toMatch(/<h2[^>]*>Websites for other trades<\/h2>/);
       for (const other of TRADES) {
         if (other.path === t.path) {
-          expect(section).not.toContain(`href="${other.path}"`);
+          expect(section).not.toContain(`href="${other.path}/"`);
         } else {
           const slug = other.path.split('/').pop();
-          expect(section).toContain(`href="${other.path}" data-cta="trade-crosslink-${slug}" data-section="${t.source}" data-intent="product:${slug === 'home-services' ? 'home-service' : slug}-websites"`); // stable analytics key
+          expect(section).toContain(`href="${other.path}/" data-cta="trade-crosslink-${slug}" data-section="${t.source}" data-intent="product:${slug === 'home-services' ? 'home-service' : slug}-websites"`); // stable analytics key
         }
       }
       expect(section?.match(/<a\s/g)).toHaveLength(5);

@@ -1,4 +1,5 @@
 ---
+import { servedHref } from '@/lib/servedUrl';
 import type { Drop } from '@/config/roadmap';
 interface Props { drops: Drop[]; }
 const { drops } = Astro.props;
@@ -17,7 +18,7 @@ const statusLabels = { released: 'Released', next: 'Next', testing: 'Testing', u
         </summary>
         <div class="build-copy">
           <p>{d.blurb}</p>
-          {d.url && <a href={d.url} rel={d.url.startsWith('http') ? 'noopener' : undefined} data-cta="roadmap-drop-open" data-section="roadmap" data-intent="product:roadmap-drop" data-release-status={d.status}>
+          {d.url && <a href={servedHref(d.url)} rel={d.url.startsWith('http') ? 'noopener' : undefined} data-cta="roadmap-drop-open" data-section="roadmap" data-intent="product:roadmap-drop" data-release-status={d.status}>
             {d.status === 'testing' ? 'Open testing preview' : d.status === 'released' ? 'Open released build' : 'Open current site'}
             <span aria-hidden="true">↗</span>
           </a>}

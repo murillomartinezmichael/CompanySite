@@ -22,7 +22,7 @@ describe('Header + Footer thread `path` so intake CTAs never dead-end', () => {
   it('Header uses a real Contact destination rather than a missing intake fragment',()=>{expect(read('src/components/Header.astro')).toContain("['/contact','Contact']");expect(read('src/pages/contact.astro')).toContain('<Intake');});
 
   it('Footer derives an intakeHref from the current path', () => {
-    for (const [page, href] of [['websites', '#intake'], ['thanks', '/audit#intake']]) {
+    for (const [page, href] of [['websites', '#intake'], ['thanks', '/audit/#intake']]) {
       const html = read(`dist/${page}/index.html`);
       const anchor = html.match(/<a\b[^>]*\sdata-cta="footer-intake"[^>]*>/)?.[0];
       expect(anchor, page).toContain(` href="${href}"`);
@@ -92,7 +92,7 @@ describe('Header + Footer thread `path` so intake CTAs never dead-end', () => {
       expect(pages, p).toMatch(new RegExp(`path\\s*===\\s*['"]${p.replace('/', '\\/')}['"]`));
     }
     expect(pages).toMatch(/path\.startsWith\(['"]\/for\/['"]\)/);
-    expect(src).toMatch(/const\s+stickyIntakeHref\s*=\s*hasIntakeOnPage\s*\?\s*['"]#intake['"]\s*:\s*['"]\/audit#intake['"]/);
+    expect(src).toMatch(/const\s+stickyIntakeHref\s*=\s*hasIntakeOnPage\s*\?\s*['"]#intake['"]\s*:\s*['"]\/audit\/#intake['"]/);
     // The sticky anchor now uses the derived href — the literal bare
     // `/audit` fallback shape must be gone.
     expect(src).not.toMatch(/href=\{path\s*===\s*['"]\/audit['"]\s*\?\s*['"]#intake['"]\s*:\s*['"]\/audit['"]\}/);
@@ -170,7 +170,7 @@ describe('chat widget review link follows the page', () => {
   });
   it('goes to /audit#intake elsewhere', () => {
     for (const page of ['dist/services/index.html', 'dist/about/index.html'])
-      expect(link(page), page).toContain('href="/audit#intake"');
+      expect(link(page), page).toContain('href="/audit/#intake"');
   });
 });
 

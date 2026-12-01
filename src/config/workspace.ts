@@ -13,4 +13,4 @@ export const WORKSPACE_VIEWS=[
 {slug:'operations/infrastructure',title:'Internal infrastructure',intro:'Private readiness gates, system budgets and operating costs belong here after approved import.',group:'Planning'},
 {slug:'operations/catalog',title:'Internal project catalog',intro:'Preserve the wider portfolio, demonstrations, project owners and release gates without republishing unapproved details.',group:'Planning'}
 ];
-export const workspaceHref=(slug:string)=>'/workspace'+(slug?'/'+slug:'');
+export const workspaceHref=(slug:string)=>'/workspace/'+(slug?slug+'/':'');

@@ -68,7 +68,7 @@ describe('referralShareUrl', () => {
   });
 
   it('omits an empty ref instead of emitting a dangling param', () => {
-    expect(referralShareUrl('   ')).toBe('https://m3mm.net/audit#intake');
+    expect(referralShareUrl('   ')).toBe('https://m3mm.net/audit/#intake');
   });
 
   it('caps the referrer name so a hostile value cannot bloat the link', () => {

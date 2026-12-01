@@ -179,7 +179,7 @@ describe('/api/lead request byte budget', () => {
     })));
 
     expect(response.status).toBe(303);
-    expect(response.headers.get('Location')).toBe('/thanks');
+    expect(response.headers.get('Location')).toBe('/thanks/');
     expect(fetchMock).toHaveBeenCalledTimes(4);
     const adminEmail = JSON.parse(fetchMock.mock.calls[0][1]!.body as string);
     expect(adminEmail.html).toContain(FIELDS.name);

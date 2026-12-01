@@ -12,7 +12,7 @@ import { BASIC_SITE, HOSTING_PLAN, checkoutReady, hostingCheckoutReady } from '@
   path="/start"
   breadcrumbs={[
     { name: 'M3MM', url: '/' },
-    { name: 'Start a basic site', url: '/start' },
+    { name: 'Start a basic site', url: '/start/' },
   ]}
 >
   <Header slot="header" minimal={true} path="/start" />
@@ -170,7 +170,7 @@ import { BASIC_SITE, HOSTING_PLAN, checkoutReady, hostingCheckoutReady } from '@
           defaultIntent="checkout:basic-deposit"
           mode="project"
           submitLabel="Send project intake"
-          successPath="/start/thanks"
+          successPath="/start/thanks/"
           showStartWindow={true}
         />
       </div>
