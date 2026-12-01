@@ -36,8 +36,8 @@ describe('rendered site structure', () => {
     expect(nav).toBeDefined();
     const links = anchors(nav!);
     const current = links.filter(tag => tag.includes('aria-current="page"'));
-    expect(current.map(hrefOf)).toEqual(route === '/services' ? ['/services'] : []);
-    expect(links.filter(tag => tag.includes('data-active-section')).map(hrefOf)).toEqual(['/services']);
+    expect(current.map(hrefOf)).toEqual(route === '/services' ? ['/services/'] : []);
+    expect(links.filter(tag => tag.includes('data-active-section')).map(hrefOf)).toEqual(['/services/']);
   });
 
   it('hides project filters and shows all project rows before JavaScript runs', () => {

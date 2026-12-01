@@ -30,14 +30,14 @@ const CARRIERS: ReadonlyArray<{
   {
     file: 'src/pages/thanks.astro',
     cta: 'thanks-see-work',
-    destBase: '/websites',
+    destBase: '/websites/',
     intent: 'product:case-studies',
     anchor: 'proof',
   },
   {
     file: 'src/pages/accessibility.astro',
     cta: 'accessibility-contact',
-    destBase: '/audit',
+    destBase: '/audit/',
     intent: 'book:accessibility-report',
     anchor: 'intake',
   },
@@ -48,7 +48,7 @@ const CARRIERS: ReadonlyArray<{
     // default book:free-review — an urgent-review click silently downgrades.
     file: 'src/pages/thanks.astro',
     cta: 'thanks-urgent-email',
-    destBase: '/audit',
+    destBase: '/audit/',
     intent: 'book:urgent-review',
     anchor: 'intake',
   },

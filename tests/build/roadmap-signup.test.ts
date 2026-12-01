@@ -22,7 +22,7 @@ describe('/roadmap signup reaches the same success page as every other form', ()
 
   it('posts JSON to the lead endpoint and sends the visitor to its own receipt', () => {
     expect(src).toMatch(/fetch\('\/api\/lead'[\s\S]{0,200}'Content-Type':\s*'application\/json'/);
-    expect(src).toMatch(/data-success-path="\/roadmap\/thanks"/);
+    expect(src).toMatch(/data-success-path="\/roadmap\/thanks\/"/);
     expect(src).toMatch(/window\.location\.href\s*=\s*destination/);
   });
 
@@ -50,7 +50,7 @@ describe('/roadmap signup reaches the same success page as every other form', ()
     const api = read('functions/api/lead.ts');
     // The destination must come from a hard-coded map, never from the request,
     // or the endpoint becomes an open redirect.
-    expect(api).toMatch(/INTENT_SUCCESS_PATHS[\s\S]{0,160}'book:roadmap-subscribe':\s*'\/roadmap\/thanks'/);
+    expect(api).toMatch(/INTENT_SUCCESS_PATHS[\s\S]{0,160}'book:roadmap-subscribe':\s*'\/roadmap\/thanks\/'/);
     expect(api).toMatch(/function successPathFor/);
     expect(api).toMatch(/redirectResponse\(successPathFor\(intent\)/);
     expect(api).toMatch(/return succeed\(lead\.intent\)/);

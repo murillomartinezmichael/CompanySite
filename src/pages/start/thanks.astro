@@ -13,7 +13,7 @@ const referral = referralOffer();
   description="Your M3MM basic-site project intake was received."
   path="/start/thanks"
   noindex={true}
-  breadcrumbs={[{ name: 'M3MM', url: '/' }, { name: 'Basic website', url: '/start' }, { name: 'Intake received', url: '/start/thanks' }]}
+  breadcrumbs={[{ name: 'M3MM', url: '/' }, { name: 'Basic website', url: '/start/' }, { name: 'Intake received', url: '/start/thanks/' }]}
 >
   <Header slot="header" minimal={true} path="/start/thanks" />
   <div class="receipt-page container-page py-hq-section">
@@ -29,7 +29,7 @@ const referral = referralOffer();
         <p class="font-medium text-bone">{referral.headline}</p>
         <p class="mt-2 text-sm text-bone-dim">{referral.body}</p>
         <a
-          href="/audit#intake"
+          href="/audit/#intake"
           class="mt-4 inline-flex items-center gap-2 text-sm text-clay underline decoration-clay/50 decoration-1 underline-offset-[6px] hover:text-bone"
           data-cta="start-thanks-referral"
           data-section="start-thanks"

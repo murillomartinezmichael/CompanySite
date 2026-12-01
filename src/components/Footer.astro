@@ -1,4 +1,5 @@
 ---
+import { servedHref } from '@/lib/servedUrl';
 import { emailUser, emailHost } from '@/config/contact';
 interface Props {
   path?: string;
@@ -6,19 +7,19 @@ interface Props {
 const { path = '/' } = Astro.props;
 const year = new Date().getFullYear();
 
-// CONVERSION_STANDARDS.md § 1 — no dead-end CTAs. Only `/websites`, `/audit`, and
+// CONVERSION_STANDARDS.md § 1 — no dead-end CTAs. Only `/websites/`, `/audit/`, and
 // the `/for/*` trade pages render <Intake>, so `#intake` on any other page
-// silently scrolls to the top. Cross-navigate to `/audit#intake` on the
+// silently scrolls to the top. Cross-navigate to `/audit/#intake` on the
 // pages that lack it.
 const hasIntakeOnPage = path === '/' || path === '/contact' || path === '/websites' || path === '/audit' || path === '/start' || path.startsWith('/for/');
-const intakeHref = hasIntakeOnPage ? '#intake' : '/audit#intake';
+const intakeHref = hasIntakeOnPage ? '#intake' : '/audit/#intake';
 
 // Split so CF's edge email regex can't match. Hydrated to a real mailto:
 // on load; without JS the link falls through to the intake page.
 const EMAIL_SUBJECT = 'Free site review request — m3mm.net';
 const EMAIL_BODY = "Hey Mike,\n\nBusiness: \nCurrent site: \nWhat's frustrating me: \n\n— sent from m3mm.net footer";
 ---
-<footer class="site-footer m3-footer"><div class="container-page m3-footer-grid"><div><a href="/" class="m3-footer-brand" data-cta="footer-home" data-section="footer"><img src="/official-logo-192.png" alt="" width="52" height="52" loading="lazy"/><strong>M3MM</strong></a><p>Modernize. Mobilize. Multiply.</p><p>Websites, software, and practical automation.<br/>Built in Atlanta.</p></div><nav aria-label="Explore M3MM"><h2>Explore</h2><a href="/services" data-cta="footer-services" data-section="footer">Services</a><a href="/projects" data-cta="footer-projects" data-section="footer">Projects</a><a href="/roadmaps" data-cta="footer-roadmaps" data-section="footer">Both roadmaps</a><a href="/about" data-cta="footer-about" data-section="footer">About M3MM</a></nav><nav aria-label="Get started"><h2>Let’s build</h2><a href="/contact" data-cta="footer-contact" data-section="footer">Start a conversation</a><a href={intakeHref} data-cta="footer-intake" data-section="footer" data-intent="book:free-review">Free site review</a><a href="/audit#intake" data-cta="footer-email" data-section="footer" data-intent="book:free-review" data-em-u={emailUser} data-em-h={emailHost} data-em-sub={EMAIL_SUBJECT} data-em-body={EMAIL_BODY}>Email Michael</a><a
+<footer class="site-footer m3-footer"><div class="container-page m3-footer-grid"><div><a href="/" class="m3-footer-brand" data-cta="footer-home" data-section="footer"><img src="/official-logo-192.png" alt="" width="52" height="52" loading="lazy"/><strong>M3MM</strong></a><p>Modernize. Mobilize. Multiply.</p><p>Websites, software, and practical automation.<br/>Built in Atlanta.</p></div><nav aria-label="Explore M3MM"><h2>Explore</h2><a href="/services/" data-cta="footer-services" data-section="footer">Services</a><a href="/projects/" data-cta="footer-projects" data-section="footer">Projects</a><a href="/roadmaps/" data-cta="footer-roadmaps" data-section="footer">Both roadmaps</a><a href="/about/" data-cta="footer-about" data-section="footer">About M3MM</a></nav><nav aria-label="Get started"><h2>Let’s build</h2><a href="/contact/" data-cta="footer-contact" data-section="footer">Start a conversation</a><a href={servedHref(intakeHref)} data-cta="footer-intake" data-section="footer" data-intent="book:free-review">Free site review</a><a href="/audit/#intake" data-cta="footer-email" data-section="footer" data-intent="book:free-review" data-em-u={emailUser} data-em-h={emailHost} data-em-sub={EMAIL_SUBJECT} data-em-body={EMAIL_BODY}>Email Michael</a><a
         href="https://siteguide-production.up.railway.app/demos?utm_source=m3mm&utm_medium=footer&utm_campaign=downshift&utm_content=footer-link"
         target="_blank"
         rel="noopener"
@@ -26,7 +27,7 @@ const EMAIL_BODY = "Hey Mike,\n\nBusiness: \nCurrent site: \nWhat's frustrating 
         data-cta="footer-siteguide"
         data-section="footer"
         data-intent="product:siteguide"
-      >Templates ↗</a><a href="/resume" data-cta="footer-resume" data-section="footer">Experience &amp; resume</a></nav></div><div class="container-page m3-footer-bottom"><p>© {year} Michael Murillo-Martinez</p><nav aria-label="Legal"><a href="/policies" data-cta="footer-policies" data-section="footer">Policies</a><a href="/accessibility" data-cta="footer-a11y" data-section="footer">Accessibility</a></nav><button type="button" class="motion-toggle" data-motion-toggle hidden aria-pressed="false" data-cta="footer-motion-toggle" data-section="footer">Pause motion</button></div></footer><script is:inline>
+      >Templates ↗</a><a href="/resume/" data-cta="footer-resume" data-section="footer">Experience &amp; resume</a></nav></div><div class="container-page m3-footer-bottom"><p>© {year} Michael Murillo-Martinez</p><nav aria-label="Legal"><a href="/policies/" data-cta="footer-policies" data-section="footer">Policies</a><a href="/accessibility/" data-cta="footer-a11y" data-section="footer">Accessibility</a></nav><button type="button" class="motion-toggle" data-motion-toggle hidden aria-pressed="false" data-cta="footer-motion-toggle" data-section="footer">Pause motion</button></div></footer><script is:inline>
   // Hydrate the footer email link to a real mailto: without leaving the
   // address in HTML source. A raw address trips Cloudflare's Email Address
   // Obfuscation, which injects a render-blocking cdn-cgi email-decode script

@@ -17,7 +17,7 @@ describe('API middleware boundary', () => {
   it('preserves CORS, redirect, retry and intentional header values', async () => {
     const headers = {
       'Access-Control-Allow-Origin': 'https://m3mm.net', Vary: 'Origin',
-      Location: '/thanks', 'Retry-After': '60', 'Cache-Control': 'no-store',
+      Location: '/thanks/', 'Retry-After': '60', 'Cache-Control': 'no-store',
       'X-Frame-Options': 'SAMEORIGIN',
     };
     const response = await run(async () => new Response(null, { status: 303, headers }));

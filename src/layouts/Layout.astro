@@ -1,4 +1,5 @@
 ---
+import { servedHref } from '@/lib/servedUrl';
 import { palettes } from '../../tailwind.config.mjs';
 import '@/styles/global.css';
 import '@/styles/redesign.css';
@@ -39,18 +40,18 @@ const {
   extraJsonLd,
 } = Astro.props;
 
-// servedPath: Pages 308-redirects `/about` to `/about/`; canonical must be the 200 URL.
+// servedPath: Pages 308-redirects `/about/` to `/about/`; canonical must be the 200 URL.
 const canonical = new URL(servedPath(path), Astro.site ?? 'https://m3mm.net').toString();
 
-// CONVERSION_STANDARDS.md § 1 — no dead-end CTAs. Only `/websites`, `/audit`, and
+// CONVERSION_STANDARDS.md § 1 — no dead-end CTAs. Only `/websites/`, `/audit/`, and
 // the `/for/*` trade pages mount <Intake>; on those pages the sticky CTA is
-// a same-page anchor. On any other page (`/thanks`, `/accessibility`,
-// future pages) the bare `/audit` fallback lands the visitor at the top of
+// a same-page anchor. On any other page (`/thanks/`, `/accessibility/`,
+// future pages) the bare `/audit/` fallback lands the visitor at the top of
 // the review page and leaves the promise ("Free review") one scroll short
-// of the form. Cross-navigate to `/audit#intake` — same pattern as
+// of the form. Cross-navigate to `/audit/#intake` — same pattern as
 // Header/Footer's intakeHref (tick-20), pinned by tests/build/intake-cta.test.ts.
 const hasIntakeOnPage = path === '/' || path === '/contact' || path === '/websites' || path === '/audit' || path === '/start' || path.startsWith('/for/');
-const stickyIntakeHref = hasIntakeOnPage ? '#intake' : '/audit#intake';
+const stickyIntakeHref = hasIntakeOnPage ? '#intake' : '/audit/#intake';
 ---
 
 <!doctype html>
@@ -150,7 +151,7 @@ const stickyIntakeHref = hasIntakeOnPage ? '#intake' : '/audit#intake';
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'sales',
-        url: 'https://m3mm.net/audit',
+        url: 'https://m3mm.net/audit/',
         availableLanguage: 'English',
       },
       knowsAbout: ['Web development', 'Automation', 'Small business websites', 'Lead generation'],
@@ -174,7 +175,7 @@ const stickyIntakeHref = hasIntakeOnPage ? '#intake' : '/audit#intake';
               minPrice: BASIC_SITE.priceUsd,
             },
             availability: 'https://schema.org/InStock',
-            url: 'https://m3mm.net/start',
+            url: 'https://m3mm.net/start/',
           },
           {
             '@type': 'Offer',
@@ -188,7 +189,7 @@ const stickyIntakeHref = hasIntakeOnPage ? '#intake' : '/audit#intake';
               maxPrice: 2000,
             },
             availability: 'https://schema.org/InStock',
-            url: 'https://m3mm.net/websites#services',
+            url: 'https://m3mm.net/websites/#services',
           },
           {
             '@type': 'Offer',
@@ -201,14 +202,14 @@ const stickyIntakeHref = hasIntakeOnPage ? '#intake' : '/audit#intake';
               minPrice: 500,
             },
             availability: 'https://schema.org/InStock',
-            url: 'https://m3mm.net/websites#services',
+            url: 'https://m3mm.net/websites/#services',
           },
           {
             '@type': 'Offer',
             name: 'Premium custom company build',
             description: 'Large company site, multi-page service-line build, portal, or integration — quote-only.',
             availability: 'https://schema.org/InStock',
-            url: 'https://m3mm.net/websites#services',
+            url: 'https://m3mm.net/websites/#services',
           },
         ],
       },
@@ -241,7 +242,7 @@ const stickyIntakeHref = hasIntakeOnPage ? '#intake' : '/audit#intake';
         <nav class="page-trail container-page" aria-label="Breadcrumb">
           <ol>{breadcrumbs.map((crumb, index) => <li>
             {index < breadcrumbs.length - 1
-              ? <a href={crumb.url} data-cta="breadcrumb" data-section="navigation">{crumb.name}</a>
+              ? <a href={servedHref(crumb.url)} data-cta="breadcrumb" data-section="navigation">{crumb.name}</a>
               : <span aria-current="page">{crumb.name}</span>}
           </li>)}</ol>
         </nav>

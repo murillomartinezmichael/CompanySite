@@ -1,4 +1,5 @@
 ---
+import { servedHref } from '@/lib/servedUrl';
 import { emailUser, emailHost } from '@/config/contact';
 import Layout from '@/layouts/Layout.astro';
 import Header from '@/components/Header.astro';
@@ -25,7 +26,7 @@ import resume from '@/data/resume.json';
   path="/resume"
   breadcrumbs={[
     { name: 'M3MM', url: '/' },
-    { name: 'Resume', url: '/resume' },
+    { name: 'Resume', url: '/resume/' },
   ]}
 >
   <Header slot="header" minimal={true} path="/resume" />
@@ -79,7 +80,7 @@ import resume from '@/data/resume.json';
             <p class="mt-2 text-sm leading-relaxed text-bone-dim">{work.detail}</p>
             <a
               class="mt-3 inline-block py-1 text-sm text-clay underline underline-offset-4 hover:text-clay-glow"
-              href={work.url}
+              href={servedHref(work.url)}
               data-cta="resume-work" data-section="resume" data-intent="product:career"
               target="_blank"
               rel="noopener"
@@ -149,7 +150,7 @@ import resume from '@/data/resume.json';
         <a
           id="resume-contact"
           data-cta="resume-contact" data-section="resume" data-intent="product:career"
-          href="/audit#intake"
+          href="/audit/#intake"
           class="text-clay underline underline-offset-4 hover:text-clay-glow"
           data-em-u={emailUser}
           data-em-h={emailHost}

@@ -67,7 +67,7 @@ export const DROPS: Drop[] = [
     dateLabel: 'TEST',
     year: '2026',
     date: '2026-07-16',
-    url: '/websites',
+    url: '/websites/',
     status: 'testing',
     category: 'Company',
   },

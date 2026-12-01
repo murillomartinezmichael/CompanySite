@@ -1,4 +1,5 @@
 ---
+import { servedHref } from '@/lib/servedUrl';
 import { BASIC_SITE, HOSTING_PLAN } from '@/config/offers';
 interface FaqItem {
   question: string;
@@ -87,7 +88,7 @@ const faqs: readonly FaqItem[] = [
               <p>{item.answer}</p>
               {item.link && (
                 <a
-                  href={item.link.href}
+                  href={servedHref(item.link.href)}
                   class="mt-4 inline-flex items-center gap-1.5 text-sm text-clay underline decoration-clay/50 underline-offset-[6px] transition-colors hover:text-bone"
                   data-cta="faq-siteguide"
                   data-section="faq"

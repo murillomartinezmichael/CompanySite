@@ -30,7 +30,7 @@ const {
   defaultIntent = 'book:free-review',
   mode = 'review',
   submitLabel = 'Send my free review',
-  successPath = '/thanks',
+  successPath = '/thanks/',
   showStartWindow = false,
   compact = false,
 } = Astro.props;
@@ -374,7 +374,7 @@ const referralFieldLabel = REFERRAL_FIELD_LABEL;
         // Redirect to the real thank-you page for a stronger conversion story
         // (24h reply promise, next-step CTAs, urgency escape hatch). setTimeout
         // gives the analytics beacon a beat to flush before navigation.
-        const destination = form.dataset.successPath || '/thanks';
+        const destination = form.dataset.successPath || '/thanks/';
         setTimeout(() => { window.location.href = destination; }, 450);
       } catch (error) {
         track({

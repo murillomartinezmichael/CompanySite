@@ -74,13 +74,13 @@ describe('lead confirmation matches the requested service', () => {
     const response = await post(encoding);
     expect(response.status).toBe(encoding === 'json' ? 200 : 303);
     if (encoding === 'json') expect(await response.json()).toEqual({ ok: true });
-    else expect(response.headers.get('Location')).toBe('/roadmap/thanks');
+    else expect(response.headers.get('Location')).toBe('/roadmap/thanks/');
     expectRoadmapReceipt(confirmation());
   });
 
   it('uses the validated, trimmed intent for both email and receipt', async () => {
     const response = await post('urlencoded', { intent: '  book:roadmap-subscribe  ' });
-    expect(response.headers.get('Location')).toBe('/roadmap/thanks');
+    expect(response.headers.get('Location')).toBe('/roadmap/thanks/');
     expectRoadmapReceipt(confirmation());
   });
 
@@ -97,7 +97,7 @@ describe('lead confirmation matches the requested service', () => {
   it.each<Encoding>(['json', 'urlencoded', 'multipart'])('preserves the existing website-review email for %s', async encoding => {
     const response = await post(encoding, { intent: 'book:free-review' });
     expect(response.status).toBe(encoding === 'json' ? 200 : 303);
-    if (encoding !== 'json') expect(response.headers.get('Location')).toBe('/thanks');
+    if (encoding !== 'json') expect(response.headers.get('Location')).toBe('/thanks/');
     const reply = confirmation();
     expect(reply.subject).toBe('Got your review request — M3MM');
     expect(reply.html).toContain('5-minute recorded video teardown');
@@ -142,7 +142,7 @@ describe('lead confirmation matches the requested service', () => {
       frustration: 'Roadmap subscriber update request.',
       intent: ' book:roadmap-subscribe ',
     });
-    expect(response.headers.get('Location')).toBe('/roadmap/thanks');
+    expect(response.headers.get('Location')).toBe('/roadmap/thanks/');
     expectRoadmapReceipt(confirmation());
     const payloads = fetchMock.mock.calls.map(([, init]) => JSON.parse(init!.body as string));
     const note = 'Roadmap subscriber wants: AIMA & café <preview>';

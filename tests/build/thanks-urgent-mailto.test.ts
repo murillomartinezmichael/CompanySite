@@ -61,7 +61,7 @@ describe('/thanks urgent-email CTA carries context + bypasses CF EAO', () => {
     // in the URL so applyUrlPrefill picks it up on arrival.
     const anchor = src.match(/<a[^>]*data-cta="thanks-urgent-email"[^>]*>/);
     expect(anchor).not.toBeNull();
-    expect(anchor![0]).toMatch(/href="\/audit\?intent=book:urgent-review#intake"/);
+    expect(anchor![0]).toMatch(/href="\/audit\/\?intent=book:urgent-review#intake"/);
   });
 
   it('reserved data-intent namespace preserved (book:urgent-review)', () => {
@@ -77,7 +77,7 @@ describe('/thanks urgent-email CTA carries context + bypasses CF EAO', () => {
     const script = src.match(/<script is:inline>([\s\S]*?)<\/script>/)?.[1];
     expect(script).toBeTruthy();
     const anchor = {
-      href: '/audit?intent=book:urgent-review#intake',
+      href: '/audit/?intent=book:urgent-review#intake',
       textContent: 'email me directly',
       dataset: { emU: 'review', emH: 'example.com', emSub: 'Urgent & time-sensitive', emBody: 'Deadline?\nFriday' },
     };

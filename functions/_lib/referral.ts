@@ -67,7 +67,7 @@ export function referralOffer(program: ReferralProgram = REFERRAL_PROGRAM): Refe
  * referrer gets credited even if the prospect never types their name.
  */
 export function referralShareUrl(referrer: string, origin = 'https://m3mm.net'): string {
-  const url = new URL('/audit', origin);
+  const url = new URL('/audit/', origin);
   const clean = referrer.trim().slice(0, 120);
   if (clean) url.searchParams.set('ref', clean);
   url.hash = 'intake';

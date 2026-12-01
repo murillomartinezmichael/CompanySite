@@ -235,7 +235,7 @@ describe('$500 basic-site checkout', () => {
   });
 
   it('wires the basic tier to /start while quote lanes keep the intake', () => {
-    expect(services).toMatch(/key:\s*'site-that-books'[\s\S]{0,800}href:\s*'\/start'/);
+    expect(services).toMatch(/key:\s*'site-that-books'[\s\S]{0,800}href:\s*'\/start\/'/);
     expect(services).toMatch(/key:\s*'business-website'[\s\S]{0,800}href:\s*'#intake'/);
     expect(services).toMatch(/href=\{s\.href\}/);
   });
@@ -246,7 +246,7 @@ describe('$500 basic-site checkout', () => {
     expect(start).toMatch(/source="basic-deposit"/);
     expect(start).toMatch(/defaultIntent="checkout:basic-deposit"/);
     expect(start).toMatch(/showStartWindow=\{true\}/);
-    expect(start).toMatch(/successPath="\/start\/thanks"/);
+    expect(start).toMatch(/successPath="\/start\/thanks\/"/);
   });
 
   it('lists the public start route in the sitemap', () => {

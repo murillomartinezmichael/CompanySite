@@ -111,7 +111,7 @@ describe('truthful intake triage', () => {
     const response = await onRequestPost({ request, env } as unknown as Parameters<typeof onRequestPost>[0]);
     expect(response.status).toBe(encoding === 'json' ? 200 : 303);
     if (encoding === 'json') expect(await response.json()).toEqual({ ok: true });
-    else expect(response.headers.get('Location')).toBe('/roadmap/thanks');
+    else expect(response.headers.get('Location')).toBe('/roadmap/thanks/');
     expect(fetchMock).toHaveBeenCalledTimes(4);
     const sent = (url: string) => {
       const call = fetchMock.mock.calls.find(([target]) => String(target) === url);

@@ -6,7 +6,7 @@
 //    intent submits with attribution.
 //
 // 2) URL-param-based (2026-07-11): when the visitor lands from a link
-//    like `/audit?tier=business&biz=deck+builder&email=x@y.com`, the
+//    like `/audit/?tier=business&biz=deck+builder&email=x@y.com`, the
 //    matching form fields are populated before the visitor types. This
 //    turns the TikTok/IG bio into a warm-lead surface — the same click
 //    already fills 60% of the form.
@@ -145,7 +145,7 @@ export const UTM_FORM_KEYS: ReadonlyArray<string> = [
 ];
 
 // Reserved intent namespaces per CONVERSION_STANDARDS.md § 2. A bio
-// link like `/audit?intent=product:aries` or `?intent=book:free-review`
+// link like `/audit/?intent=product:aries` or `?intent=book:free-review`
 // must carry the raw intent through to attribution; TIER_ALIASES only
 // covers the `tier:` short-name surface. Anything not on this list is
 // silently rejected so a hostile URL can't fabricate a novel namespace.

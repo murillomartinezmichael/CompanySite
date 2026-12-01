@@ -17,8 +17,8 @@ const referral = referralOffer();
   noindex={true}
   breadcrumbs={[
     { name: 'M3MM', url: '/' },
-    { name: 'Free site review', url: '/audit' },
-    { name: 'Thanks', url: '/thanks' },
+    { name: 'Free site review', url: '/audit/' },
+    { name: 'Thanks', url: '/thanks/' },
   ]}
 >
   <Header slot="header" minimal={true} path="/thanks" />
@@ -63,14 +63,14 @@ const referral = referralOffer();
           </li>
         </ol>
 
-        <div class="m3-actions"><a href="/websites?intent=product:case-studies#proof" class="m3-link" data-cta="thanks-see-work" data-section="thanks" data-intent="product:case-studies">Explore the project directory →</a><a href="/roadmaps" class="m3-link" data-cta="thanks-roadmaps" data-section="thanks">See both roadmaps →</a></div>
+        <div class="m3-actions"><a href="/websites/?intent=product:case-studies#proof" class="m3-link" data-cta="thanks-see-work" data-section="thanks" data-intent="product:case-studies">Explore the project directory →</a><a href="/roadmaps/" class="m3-link" data-cta="thanks-roadmaps" data-section="thanks">See both roadmaps →</a></div>
         <!-- Referral block -->
         <div class="mt-14 rounded-2xl border border-ink-line bg-ink-soft/40 p-6 sm:p-8">
           <p class="kicker mono mb-3">// Referrals</p>
           <p class="text-lg font-medium text-bone">{referral.headline}</p>
           <p class="mt-2 text-bone-dim">{referral.body}</p>
           <a
-            href="/audit#intake"
+            href="/audit/#intake"
             class="mt-5 inline-flex items-center gap-2 text-sm text-clay underline decoration-clay/50 decoration-1 underline-offset-[6px] hover:text-bone"
             data-cta="thanks-referral"
             data-section="thanks"
@@ -86,7 +86,7 @@ const referral = referralOffer();
           <p class="text-bone-dim">
             This can't wait a day —
             <a
-              href="/audit?intent=book:urgent-review#intake"
+              href="/audit/?intent=book:urgent-review#intake"
               class="underline decoration-clay/60 decoration-1 underline-offset-[6px] text-bone hover:text-clay"
               data-cta="thanks-urgent-email"
               data-section="thanks"
