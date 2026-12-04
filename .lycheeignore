@@ -1,2 +1,6 @@
 # This product page rejects automated link checks with HTTP 405.
 ^https://www[.]cyberpowersystems[.]com/product/ups/pfc-sinewave/cp1500pfclcd/$
+# Micro Center product pages started rejecting the CI link checker with HTTP 403 (2026-12-04);
+# cited in investor-preview/RESEARCH_INFRASTRUCTURE_2026-10-15.md.
+^https://www[.]microcenter[.]com/product/698130/synology-diskstation-ds925-4-bay-diskless-nas$
+^https://www[.]microcenter[.]com/product/712833/seagate-ironwolf-8tb-7200-rpm-sata-iii-6gb-s-35-internal-cmr-nas-hard-drive$
