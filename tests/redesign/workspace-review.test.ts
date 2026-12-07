@@ -5,7 +5,7 @@ import path from 'node:path';
 import {onRequest as pagesApi} from '../../functions/api/workspace/[[path]]';
 import storeWorker,{type StoreEnvironment} from '../../services/private-finance/worker';
 import type {PrivateDatabase} from '../../services/private-finance/repository';
-import {previewImport} from '../../services/private-finance/validation';
+import {applyObservation,previewImport} from '../../services/private-finance/validation';
 import {toBase64} from '../../services/shared/safe-json';
 import type {FinanceState} from '../../src/lib/finance/model';
 import {makeActivity,makeFixture} from './fixtures.mjs';
@@ -45,5 +45,21 @@ describe('Retrying a save whose response was lost',()=>{
   const first=await call('activity',row,row.requestId);expect(first.status).toBe(201);
   const retry=await call('activity',row,row.requestId);
   expect(retry).toMatchObject({status:200,body:{duplicate:true,recordId:first.body.recordId}});
+ });
+});
+
+describe('Current CD balance after late statements',()=>{
+ const observe=(state:FinanceState,id:string,priceDate:string,observedAt:string,valueCents:number|null)=>applyObservation(state,{accountId:'cd-0',kind:'cd-balance',observation:{id,priceDate,observedAt,source:'Synthetic statement',sourceType:'user',userConfirmed:true,valueCents}}).state;
+ it('keeps the newest-dated balance when two older statements arrive in date order',()=>{
+  // The fixture balance is dated 2026-10-16.
+  let state=privateState();const current=state.cds[0].balanceCents;
+  state=observe(state,'late-one','2026-10-01','2026-10-20T10:00:00Z',100);
+  state=observe(state,'late-two','2026-10-05','2026-10-20T11:00:00Z',200);
+  expect(state.cds[0].balanceCents).toBe(current);
+ });
+ it('accepts a newer balance after an unavailable reading with a later date',()=>{
+  let state=observe(privateState(),'gap','2026-10-22','2026-10-22T10:00:00Z',null);
+  state=observe(state,'statement','2026-10-21','2026-10-23T10:00:00Z',22222);
+  expect(state.cds[0].balanceCents).toBe(22222);
  });
 });

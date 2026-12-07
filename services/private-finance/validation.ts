@@ -1,5 +1,5 @@
 import type {OperationsRecords} from '../../src/lib/finance/operations';
-import { validateActivity, validateGoal, reconciliation, selectObservation, quantityValue, type FinanceState, type Observation } from '../../src/lib/finance/model';
+import { validateActivity, validateGoal, reconciliation, quantityValue, latestValuedObservation, type FinanceState, type Observation } from '../../src/lib/finance/model';
 import { SafeError, stableJson, sha256 } from '../shared/safe-json';
 
 const ID=/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/;
@@ -80,12 +80,12 @@ export function applyObservation(state:FinanceState,value:unknown):{state:Financ
   if(v.kind==='brokerage-snapshot'){if(!observation.snapshot)throw new SafeError('brokerage_snapshot_required');validateBrokerageSnapshot(observation.snapshot,observation.priceDate);if(observation.snapshot.netEquityCents!==observation.valueCents)throw new SafeError('snapshot_net_value_mismatch');}
   const old=account.history.find(o=>o.id===observation.id);
   if(old){if(stableJson(old)!==stableJson(observation))throw new SafeError('observation_id_conflict',409);return{state,changed:false,duplicate:true,selected:false};}
-  const last=[...account.history].sort((a,b)=>Date.parse(b.observedAt)-Date.parse(a.observedAt))[0]||null;
   const storedSnapshot=account as typeof next.accounts[number];
   const snapshotBoundary=v.kind!=='brokerage-snapshot'||!storedSnapshot.snapshotObservedAt
     ||(Date.parse(observation.observedAt)>=Date.parse(storedSnapshot.snapshotObservedAt)
        &&(!storedSnapshot.snapshotPriceDate||observation.priceDate>=storedSnapshot.snapshotPriceDate));
-  const selected=selectObservation(last,observation).accepted && (!last||observation.priceDate>=last.priceDate) && observation.valueCents!==null && snapshotBoundary;
+  // Value date first, retrieval time second: a late statement is not a newer balance.
+  const selected=latestValuedObservation([...account.history,observation])===observation && snapshotBoundary;
   account.history.push(observation);
   if(v.kind==='brokerage-snapshot'&&selected&&observation.snapshot){Object.assign(account,structuredClone(observation.snapshot),{snapshotObservedAt:observation.observedAt,snapshotSource:observation.source,snapshotPriceDate:observation.priceDate});}
   // Null means unavailable, not a new zero or a reason to erase known equity.
