@@ -53,11 +53,17 @@ export class FinanceRepository {
     const row=await this.row();if(!row)return null;
     return{revision:row.revision,document:await open(row,key)};
   }
-  async commit(document:StoreDocument,expectedRevision:number,eventType:string):Promise<boolean>{
+  /** The audit trail can outlive the state row. Continue after it: reusing a
+   * revision drops the new audit receipt and then blocks every later write. */
+  async firstRevision():Promise<number>{
+    const audit=await this.db.prepare('SELECT MAX(revision) AS latest FROM finance_audit WHERE owner_subject = ?').bind(this.owner).first<{latest:number|null}>();
+    return(audit?.latest??0)+1;
+  }
+  async commit(document:StoreDocument,expectedRevision:number,eventType:string,firstRevision=1):Promise<boolean>{
     if(!Number.isSafeInteger(expectedRevision)||expectedRevision<0)throw new SafeError('invalid_expected_revision');
     if(!['initial-import','activity','goal','observation','refresh','restore','operations'].includes(eventType))throw new SafeError('invalid_event_type');
     validateFinanceState(document.state);
-    const next=expectedRevision+1;const encrypted=await seal(document,this.owner,next,await dataKey(this.encodedKey));const now=new Date().toISOString();
+    const next=expectedRevision===0?firstRevision:expectedRevision+1;const encrypted=await seal(document,this.owner,next,await dataKey(this.encodedKey));const now=new Date().toISOString();
     const statement=expectedRevision===0
       ?this.db.prepare('INSERT OR IGNORE INTO finance_state (owner_subject,revision,sealed_json,event_type,updated_at) VALUES (?, ?, ?, ?, ?)').bind(this.owner,next,encrypted,eventType,now)
       :this.db.prepare('UPDATE finance_state SET revision = ?, sealed_json = ?, event_type = ?, updated_at = ? WHERE owner_subject = ? AND revision = ?').bind(next,encrypted,eventType,now,this.owner,expectedRevision);
@@ -77,6 +83,6 @@ export class FinanceRepository {
     if(!backup||backup.format!=='m3mm-finance-encrypted-v1'||!backup.row||backup.row.owner_subject!==this.owner||!Number.isSafeInteger(backup.row.revision)||backup.row.revision<1||typeof backup.digest!=='string'||backup.digest!==await sha256(stableJson(backup.row)))throw new SafeError('invalid_backup');
     if(await this.row())throw new SafeError('restore_requires_empty_store',409);
     const document=await open(backup.row,await dataKey(this.encodedKey));
-    return this.commit(document,0,'restore');
+    return this.commit(document,0,'restore',await this.firstRevision());
   }
 }

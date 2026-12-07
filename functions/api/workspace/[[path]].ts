@@ -14,7 +14,10 @@ export const onRequest:PagesFunction<OwnerEnvironment>=async({request,env,params
     if(env.FINANCE_MEDIA_APPROVED!=='true'||!env.FINANCE_MEDIA)return json({ok:false,error:'private_media_not_configured'},503);
     const headers=new Headers({'X-Owner-Subject':access.subject});
     for(const name of ['Cookie','Authorization','Cf-Access-Jwt-Assertion','Range']){const value=request.headers.get(name);if(value)headers.set(name,value);}
-    try{const target=new URL('https://private-media.internal/object/'+route.slice(6));target.search=new URL(request.url).search;return privateResponse(await env.FINANCE_MEDIA.fetch(new Request(target,{method:request.method,headers,redirect:'error',signal:AbortSignal.timeout(10000)})));}
+    try{const target=new URL('https://private-media.internal/object/'+route.slice(6));target.search=new URL(request.url).search;const media=await env.FINANCE_MEDIA.fetch(new Request(target,{method:request.method,headers,redirect:'manual',signal:AbortSignal.timeout(10000)}));
+      // The runtime has no redirect:'error', so a redirect arrives as a response. Never relay it.
+      if(media.status>=300&&media.status<400){await media.body?.cancel();throw new Error('unexpected_media_redirect');}
+      return privateResponse(media);}
     catch{return json({ok:false,error:'private_media_unavailable'},503);}
   }
   const methods:Record<string,string>={state:'GET',activity:'POST',goal:'POST','export.csv':'GET',readiness:'GET','import/preview':'POST','import/commit':'POST',observation:'POST',refresh:'POST',backup:'GET',restore:'POST',operations:'POST'};
@@ -29,7 +32,7 @@ export const onRequest:PagesFunction<OwnerEnvironment>=async({request,env,params
     const headers=new Headers(sessionHeaders);
     if(body!==undefined)headers.set('Content-Type','application/json');
     if(key)headers.set('Idempotency-Key',key);
-    return env.FINANCE_STORE!.fetch(new Request('https://finance-store.internal/'+target,{method,headers,body:body===undefined?undefined:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(10000)}));
+    return env.FINANCE_STORE!.fetch(new Request('https://finance-store.internal/'+target,{method,headers,body:body===undefined?undefined:JSON.stringify(body),redirect:'manual',signal:AbortSignal.timeout(10000)}));
   };
   try{
     if(route==='readiness'){

@@ -47,9 +47,10 @@ export default {
         const state=preview.state;
         // A pasted file cannot claim a scheduled provider refresh happened.
         state.refresh={...state.refresh,lastSuccessAt:null,status:'not-configured',error:null};
-        const saved=await repository.commit(freshDocument(state),0,'initial-import');
+        const revision=await repository.firstRevision();
+        const saved=await repository.commit(freshDocument(state),0,'initial-import',revision);
         if(!saved)throw new SafeError('initial_import_already_exists',409);
-        return reply({ok:true,confirmed:true,revision:1,imported:true});
+        return reply({ok:true,confirmed:true,revision,imported:true});
       }
       if(route==='/restore'){
         if(env.FINANCE_RESTORE_APPROVED!=='true'||body.confirmation!=='RESTORE INTO EMPTY STORE')throw new SafeError('restore_not_approved',503);
@@ -58,7 +59,10 @@ export default {
       }
       if(route==='/operations'&&(env.FINANCE_IMPORT_APPROVED!=='true'||body.confirmation!=='IMPORT PRIVATE OPERATIONS'))throw new SafeError('private_operations_import_not_approved',503);
       const key=requestId(request);
-      const fingerprint=await sha256(stableJson({route,body}));
+      // A row sent without a record ID gets a new random one on every attempt, so
+      // the ID cannot decide whether a retry carries the same activity.
+      const {id:_recordId,...activityContent}=body;
+      const fingerprint=await sha256(stableJson({route,body:route==='/activity'?activityContent:body}));
       // A known committed retry must not invoke the external source again.
       const initial=await repository.load();if(!initial)throw new SafeError('initial_import_required',409);
       const committed=initial.document.receipts.find(r=>r.requestId===key);
@@ -69,7 +73,7 @@ export default {
         if(env.FINANCE_REFRESH_APPROVED!=='true'||!env.FINANCE_SOURCE||!env.FINANCE_SOURCE_NAME)throw new SafeError('valuation_refresh_not_approved',503);
         if(body.confirmation!=='REFRESH READ-ONLY VALUATIONS')throw new SafeError('refresh_confirmation_required');
         try{
-          const response=await env.FINANCE_SOURCE.fetch(new Request('https://finance-source.internal/observations',{method:'GET',headers:{'X-Owner-Subject':access.subject},redirect:'error',signal:AbortSignal.timeout(5000)}));
+          const response=await env.FINANCE_SOURCE.fetch(new Request('https://finance-source.internal/observations',{method:'GET',headers:{'X-Owner-Subject':access.subject},redirect:'manual',signal:AbortSignal.timeout(5000)}));
           if(!response.ok){await response.body?.cancel();throw new SafeError('valuation_source_unavailable',503);}
           refreshEnvelope=await readJson(response,524288);
         }catch{

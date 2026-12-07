@@ -35,7 +35,7 @@ export default {
   if(!match||unknownQuery||url.searchParams.getAll('download').length>1||(url.searchParams.has('download')&&url.searchParams.get('download')!=='1'))return reject(404,'not_found');
   try{
    const headers=new Headers({'X-Owner-Subject':access.subject});for(const name of ['Cookie','Authorization','Cf-Access-Jwt-Assertion']){const value=request.headers.get(name);if(value)headers.set(name,value);}
-   const result=await env.FINANCE_STORE.fetch(new Request('https://finance-store.internal/state',{headers,redirect:'error',signal:AbortSignal.timeout(5000)}));
+   const result=await env.FINANCE_STORE.fetch(new Request('https://finance-store.internal/state',{headers,redirect:'manual',signal:AbortSignal.timeout(5000)}));
    if(!result.ok){await result.body?.cancel();throw new SafeError('private_records_unavailable',503);}
    const state=validateFinanceState(await readJson(result));
    const id=match[1];const known=state.operations?.projects.some(project=>project.media.some(m=>m.privateAssetId===id||m.captionRef===id));
