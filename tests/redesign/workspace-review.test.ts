@@ -48,6 +48,17 @@ describe('Retrying a save whose response was lost',()=>{
   const retry=await call('activity',row,row.requestId);
   expect(retry).toMatchObject({status:200,body:{duplicate:true,recordId:first.body.recordId}});
  });
+ it('accepts a row without a record ID whose request key is not a valid or free record ID',async()=>{
+  for(const requestId of ['_leading-underscore','-leading-hyphen','activity-owner']){
+   const {id:_,...row}=makeActivity({requestId,sourceRef:'Synthetic row keyed '+requestId});
+   const first=await call('activity',row,requestId);expect([requestId,first.status]).toEqual([requestId,201]);
+   expect(await call('activity',row,requestId)).toMatchObject({status:200,body:{duplicate:true,recordId:first.body.recordId}});
+  }
+ });
+ it('refuses the same request key with different content',async()=>{
+  const {id:_,...row}=makeActivity({requestId:'retry-without-id-request',sourceRef:'Different synthetic content'});
+  expect((await call('activity',row,row.requestId)).status).toBe(409);
+ });
 });
 
 describe('Current CD balance after late statements',()=>{

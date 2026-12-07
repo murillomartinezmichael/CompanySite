@@ -59,7 +59,10 @@ export default {
       }
       if(route==='/operations'&&(env.FINANCE_IMPORT_APPROVED!=='true'||body.confirmation!=='IMPORT PRIVATE OPERATIONS'))throw new SafeError('private_operations_import_not_approved',503);
       const key=requestId(request);
-      const fingerprint=await sha256(stableJson({route,body}));
+      // A row sent without a record ID gets a new random one on every attempt, so
+      // the ID cannot decide whether a retry carries the same activity.
+      const {id:_recordId,...activityContent}=body;
+      const fingerprint=await sha256(stableJson({route,body:route==='/activity'?activityContent:body}));
       // A known committed retry must not invoke the external source again.
       const initial=await repository.load();if(!initial)throw new SafeError('initial_import_required',409);
       const committed=initial.document.receipts.find(r=>r.requestId===key);
