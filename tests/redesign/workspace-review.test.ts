@@ -40,4 +40,10 @@ describe('Retrying a save whose response was lost',()=>{
   const second=makeActivity({id:'second-correction',requestId:'second-correction-request',kind:'correction',correctionAction:'void',correctsId:'activity-owner',sourceRef:'Another synthetic receipt'});
   expect((await call('activity',second,second.requestId)).status).toBe(400);
  });
+ it('confirms an imported row that carries no record ID',async()=>{
+  const {id:_,...row}=makeActivity({requestId:'retry-without-id-request',sourceRef:'Synthetic row without an ID'});
+  const first=await call('activity',row,row.requestId);expect(first.status).toBe(201);
+  const retry=await call('activity',row,row.requestId);
+  expect(retry).toMatchObject({status:200,body:{duplicate:true,recordId:first.body.recordId}});
+ });
 });
