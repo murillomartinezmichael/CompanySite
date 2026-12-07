@@ -192,3 +192,21 @@ describe('Investor ledger',()=>{
   expect(byId['activity-owner']).toBe('deposit · correction needs review');expect(byId['legacy-1']).toBe('correction · action not recorded for activity-owner');
  },15000);
 });
+
+describe('Private records that cannot be loaded',()=>{
+ const blocked=async()=>{await page.goto(origin+'/workspace/',{waitUntil:'load'});await page.waitForSelector('#finance-retry',{timeout:5000});return text();};
+ it('does not claim that records were never imported during a storage outage',async()=>{
+  const key=env.FINANCE_ENCRYPTION_KEY;env.FINANCE_ENCRYPTION_KEY='unreadable';let shown='';try{shown=await blocked();}finally{env.FINANCE_ENCRYPTION_KEY=key;}
+  expect(shown).not.toContain('have not been imported');expect(shown).not.toContain('Setup blocked');expect(shown).toContain('did not respond');
+  await page.click('#finance-retry');await page.waitForFunction(()=>document.querySelector('#finance-app')?.textContent?.includes('$5,426.00'),{timeout:5000});
+ },15000);
+ it('does not call the operations catalog empty when its records did not load',async()=>{
+  await seed(state=>{state.operations=operationsFixture();});intercept=route=>route==='state'?'drop':undefined;
+  await page.goto(origin+'/workspace/operations/catalog/',{waitUntil:'load'});await page.waitForSelector('#finance-retry',{timeout:5000});expect(await text()).not.toContain('No private operations records imported');
+ },15000);
+ it('describes a lost connection in plain words',async()=>{intercept=route=>route==='state'?'drop':undefined;const shown=await blocked();expect(shown).not.toContain('Failed to fetch');expect(shown).toContain('did not respond');},15000);
+ it('still reports missing setup as setup',async()=>{
+  env.FINANCE_STORE_APPROVED='false';let shown='';try{shown=await blocked();}finally{env.FINANCE_STORE_APPROVED='true';}
+  expect(shown).toContain('Setup blocked');expect(shown).toContain('have not been imported');
+ },15000);
+});
