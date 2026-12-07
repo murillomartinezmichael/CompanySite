@@ -1,0 +1,86 @@
+import {afterAll,beforeAll,beforeEach,describe,expect,it} from 'vitest';
+import fs from 'node:fs';import path from 'node:path';import os from 'node:os';import http from 'node:http';
+import puppeteer,{type Browser,type Page} from 'puppeteer-core';
+import {Miniflare,convertV4MiniflareOptions} from 'miniflare';
+import {onRequest as pagesApi} from '../../functions/api/workspace/[[path]]';
+import storeWorker,{type StoreEnvironment} from '../../services/private-finance/worker';
+import {FinanceRepository,type PrivateDatabase} from '../../services/private-finance/repository';
+import {toBase64} from '../../services/shared/safe-json';
+import type {FinanceState} from '../../src/lib/finance/model';
+import {operationsFixture} from './operations-fixture';
+import {activityCsv} from '../../src/lib/finance/model';
+import {makeActivity,makeFixture} from './fixtures.mjs';
+
+// The built workspace in Chrome against the real Pages API and store on a local
+// D1. Synthetic records only; each test starts from its own imported state.
+const root=path.resolve('.'),base=path.join(root,'dist'),owner='synthetic-owner';
+const files=fs.mkdtempSync(path.join(os.tmpdir(),'m3mm-workspace-ui-'));
+let mf:Miniflare,db:PrivateDatabase,env:StoreEnvironment,server:http.Server,origin:string,browser:Browser,page:Page;
+/** Network faults. 'drop' never reaches the store; 'lose-response' is stored but the reply is lost. */
+let intercept:((route:string,method:string)=>'drop'|'lose-response'|'sign-in-page'|undefined)|undefined;
+let posts:Array<{route:string;key:string|null;body:any}>=[];
+const types:Record<string,string>={'.html':'text/html','.css':'text/css','.js':'text/javascript','.png':'image/png','.woff2':'font/woff2'};
+const privateState=():FinanceState=>{const state=makeFixture();state.mode='private';for(const item of [...state.accounts,...state.silver,...state.cds])for(const point of item.history)point.sourceType='user';return state;};
+const repository=()=>new FinanceRepository(db,owner,env.FINANCE_ENCRYPTION_KEY!);
+const stored=async()=>(await repository().load())!.document.state;
+async function seed(change:(state:FinanceState)=>void=()=>{}){
+ const state=privateState();change(state);const repo=repository(),current=await repo.load();
+ expect(await repo.commit({state,receipts:[],refreshRunIds:[],refreshRunDigests:[]},current?.revision??0,current?'activity':'initial-import')).toBe(true);
+}
+const open=async(view:string)=>{await page.goto(origin+'/workspace/'+(view?view+'/':''),{waitUntil:'networkidle0'});};
+const text=(selector='#finance-app')=>page.$eval(selector,element=>(element as HTMLElement).innerText.replace(/\s+/g,' '));
+const status=(form:string)=>page.waitForFunction(selector=>{const element=document.querySelector<HTMLElement>(selector+' [role=status]');const button=document.querySelector<HTMLButtonElement>(selector+' button[type=submit]');return element&&!element.hidden&&!button?.disabled?element.textContent:false;},{timeout:5000},form).then(handle=>handle.jsonValue() as Promise<string>);
+async function fill(selector:string,values:Record<string,string|boolean>){await page.$eval(selector,(form,values)=>{for(const [name,value] of Object.entries(values)){const input=(form as HTMLFormElement).elements.namedItem(name) as HTMLInputElement;if(!input)throw new Error('Missing form field '+name);if(input.type==='checkbox')input.checked=Boolean(value);else input.value=String(value);input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));}},values);}
+/** Table rows under the section with this heading, as cell text. */
+const rows=(heading:string)=>page.$$eval('#finance-app .ws-section',(sections,heading)=>{const section=sections.find(s=>s.querySelector('h2')?.textContent===heading);return[...section?.querySelectorAll('tbody tr')||[]].map(row=>[...row.children].map(cell=>cell.textContent||''));},heading);
+const deposit={accountId:'fidelity',kind:'deposit',date:'2026-10-17',contributorId:'example-owner',amount:'25.50',fees:'0',cashDirection:'inflow',sourceRef:'Synthetic deposit receipt'};
+
+beforeAll(async()=>{
+ mf=new Miniflare(convertV4MiniflareOptions({name:'synthetic-ui-test',modules:true,script:'export default {fetch(){return new Response("synthetic")}}',compatibilityDate:'2026-08-27',d1Databases:{DB:'synthetic-ui-db'}}));
+ db=await mf.getD1Database('DB') as unknown as PrivateDatabase;
+ const sql=fs.readFileSync(path.join(root,'services/private-finance/migrations/0001_encrypted_store.sql'),'utf8');
+ for(const statement of sql.match(/CREATE TABLE[\s\S]*?;|CREATE TRIGGER[\s\S]*?END;/g)!)await db.prepare(statement).run();
+ env={OWNER_AUTH:{fetch:async()=>Response.json({authenticated:true,subject:owner,issuer:'synthetic-issuer',audience:'synthetic-audience',expiresAt:new Date(Date.now()+600000).toISOString()})},OWNER_SUBJECT:owner,OWNER_AUTH_ISSUER:'synthetic-issuer',OWNER_AUTH_AUDIENCE:'synthetic-audience',FINANCE_STORE_APPROVED:'true',FINANCE_IMPORT_APPROVED:'true',FINANCE_DB:db,FINANCE_ENCRYPTION_KEY:toBase64(crypto.getRandomValues(new Uint8Array(32)))};
+ server=http.createServer(async(req,res)=>{
+  // Chrome silently resends a request when a reused connection drops; a fresh one reports it.
+  res.setHeader('Connection','close');const url=new URL(req.url!,origin);const chunks:Uint8Array[]=[];for await(const chunk of req)chunks.push(chunk);const body=Buffer.concat(chunks);
+  if(url.pathname.startsWith('/api/workspace/')){
+   const route=url.pathname.slice('/api/workspace/'.length);
+   if(req.method==='POST')posts.push({route,key:String(req.headers['idempotency-key']||'')||null,body:JSON.parse(body.toString())});
+   const fault=intercept?.(route,req.method!);
+   if(fault==='drop'){req.socket.destroy();return;}
+   if(fault==='sign-in-page'){res.writeHead(200,{'Content-Type':'text/html'});res.end('<!doctype html><title>Sign in</title>');return;}
+   const headers=new Headers({Cookie:'synthetic=owner'});for(const name of ['origin','content-type','idempotency-key'])if(req.headers[name])headers.set(name,String(req.headers[name]));
+   const response=await (pagesApi as any)({request:new Request(url,{method:req.method,headers,body:req.method==='POST'?body:undefined}),env:{...env,FINANCE_STORE:{fetch:(r:Request)=>storeWorker.fetch(r,env)}},params:{path:route.split('/')}}) as Response;
+   const content=Buffer.from(await response.arrayBuffer());
+   if(fault==='lose-response'){req.socket.destroy();return;}
+   res.writeHead(response.status,Object.fromEntries(response.headers.entries()));res.end(content);return;
+  }
+  let target=path.join(base,decodeURIComponent(url.pathname));if(target.startsWith(base)&&fs.existsSync(target)&&fs.statSync(target).isDirectory())target=path.join(target,'index.html');
+  if(!target.startsWith(base)||!fs.existsSync(target)){res.writeHead(404);res.end();return;}
+  res.writeHead(200,{'Content-Type':types[path.extname(target)]||'application/octet-stream'});res.end(fs.readFileSync(target));
+ });
+ await new Promise<void>(resolve=>server.listen(0,'127.0.0.1',resolve));origin='http://127.0.0.1:'+(server.address() as any).port;
+ const chrome=[process.env.CHROME_PATH,process.env.PUPPETEER_EXECUTABLE_PATH,'C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Google/Chrome/Application/chrome.exe','/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium','/usr/bin/chromium-browser','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].filter((value):value is string=>Boolean(value)).find(file=>fs.existsSync(file));
+ if(!chrome)throw new Error('Chrome is required for the workspace UI tests. Configure CHROME_PATH or PUPPETEER_EXECUTABLE_PATH; do not skip this test.');
+ browser=await puppeteer.launch({executablePath:chrome,headless:true,args:['--disable-background-networking','--disable-component-update','--disable-sync','--no-first-run']});
+ page=await browser.newPage();await page.setViewport({width:1280,height:1000});
+},30000);
+beforeEach(async()=>{intercept=undefined;posts=[];await seed();});
+afterAll(async()=>{await browser?.close();if(server)await new Promise<void>(resolve=>server.close(()=>resolve()));await mf?.dispose();fs.rmSync(files,{recursive:true,force:true});},15000);
+
+
+describe('A recorded activity whose ledger reload fails',()=>{
+ it('reports the save, says the list is old, and does not invite a second entry',async()=>{
+  await open('activity');await fill('#activity-form',deposit);
+  let sent=false;intercept=route=>{if(route==='activity')sent=true;return route==='state'&&sent?'drop':undefined;};
+  await page.click('#activity-form button[type=submit]');const message=await status('#activity-form');
+  expect((await stored()).activity).toHaveLength(3);
+  expect(message).toContain('Activity recorded. Reference: ');expect(message).toContain('could not be refreshed');
+ },15000);
+ it('keeps the plain confirmation when the list is refreshed',async()=>{
+  await open('activity');await fill('#activity-form',deposit);await page.click('#activity-form button[type=submit]');
+  expect(await status('#activity-form')).not.toContain('could not be refreshed');
+  expect(await text('#activity-ledger-table')).toContain('Synthetic deposit receipt');
+ },15000);
+});
