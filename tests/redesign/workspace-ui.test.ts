@@ -142,3 +142,19 @@ describe('Importing activity JSON',()=>{
   const result=await message('Select a known account.');expect(result).toContain('Nothing from this file was sent');expect(result).not.toContain('remain recorded');expect(posts).toEqual([]);
  },15000);
 });
+
+describe('Planning goals after a save',()=>{
+ it('shows the saved goal and does not offer the old values for the next save',async()=>{
+  await open('budget-goals');await fill('#goal-form',{goalId:'school'});await fill('#goal-form',{target:'1200.50',saved:'75',targetDate:'2028-02-29'});
+  await page.click('#goal-form button[type=submit]');expect(await status('#goal-form')).toContain('Planning goal recorded');
+  const cards=await text('#finance-app .ws-grid');for(const value of ['$1,200.50','$75.00','2028-02-29'])expect(cards).toContain(value);
+  await fill('#goal-form',{goalId:'travel'});await fill('#goal-form',{goalId:'school'});
+  expect(await page.$$eval('#goal-form input',inputs=>inputs.map(input=>(input as HTMLInputElement).value))).toEqual(['1200.50','2028-02-29','75.00']);
+ },15000);
+ it('keeps the previous goal on screen when the save is not confirmed',async()=>{
+  await open('budget-goals');await fill('#goal-form',{target:'1200.50'});intercept=route=>route==='goal'?'drop':undefined;
+  await page.click('#goal-form button[type=submit]');await status('#goal-form');
+  expect(await text('#finance-app .ws-grid')).not.toContain('$1,200.50');
+  expect(await page.$eval('#goal-form [name=target]',input=>(input as HTMLInputElement).value)).toBe('1200.50');
+ },15000);
+});
