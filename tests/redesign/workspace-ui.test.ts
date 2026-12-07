@@ -210,3 +210,17 @@ describe('Private records that cannot be loaded',()=>{
   expect(shown).toContain('Setup blocked');expect(shown).toContain('have not been imported');
  },15000);
 });
+
+describe('Charts',()=>{
+ const measure=(selector:string)=>page.$eval(selector,svg=>{const panel=svg.closest('.ws-panel')!.getBoundingClientRect();const boxes=[...svg.querySelectorAll('text')].map(label=>label.getBoundingClientRect());const scale=(svg as SVGSVGElement).getScreenCTM()!.a;
+  return{size:parseFloat(getComputedStyle(svg.querySelector('text')!).fontSize)*scale,inside:boxes.every(box=>box.left>=panel.left&&box.right<=panel.right),dates:boxes.at(-1)!.left-boxes.at(-2)!.right};});
+ it('keeps axis amounts and dates legible and inside the panel at every width',async()=>{
+  await seed(state=>{for(const point of state.accounts[0].history)point.valueCents=point.valueCents!*1000;});
+  try{for(const [width,view] of [[1280,'silver'],[1280,'brokerage/robinhood'],[375,'brokerage/robinhood'],[320,'brokerage/robinhood'],[320,'cds']] as const){
+   await page.setViewport({width,height:900});await open(view);const result=await measure('.ws-chart svg');
+   expect([width,view,result.size>=10,result.inside,result.dates>0]).toEqual([width,view,true,true,true]);
+  }
+  await page.setViewport({width:375,height:900});await open('silver');await page.click('#combined-silver');expect((await measure('#combined-silver-panel svg')).size).toBeGreaterThanOrEqual(10);
+  }finally{await page.setViewport({width:1280,height:1000});}
+ },30000);
+});
