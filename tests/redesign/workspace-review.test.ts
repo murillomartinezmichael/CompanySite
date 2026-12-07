@@ -2,6 +2,8 @@ import {afterAll,beforeAll,describe,expect,it} from 'vitest';
 import {Miniflare,convertV4MiniflareOptions} from 'miniflare';
 import fs from 'node:fs';
 import path from 'node:path';
+import {onRequest as rootMiddleware} from '../../functions/_middleware';
+import {API_SECURITY_HEADERS} from '../../functions/_lib/security-headers';
 import {onRequest as pagesApi} from '../../functions/api/workspace/[[path]]';
 import storeWorker,{type StoreEnvironment} from '../../services/private-finance/worker';
 import type {PrivateDatabase} from '../../services/private-finance/repository';
@@ -75,5 +77,14 @@ describe('Restoring where the audit trail survived the state row',()=>{
   expect.soft(restored!.event_type).toBe('restore');
   expect.soft((await audit())!.count).toBe(before!.count+1);
   expect((await call('goal',{id:'school',targetCents:500,targetDate:null,savedCents:null},'goal-after-restore')).status).toBe(200);
+ });
+});
+
+describe('Denied private responses',()=>{
+ it.each(['/workspace/','/api/workspace/state'])('carry the site security headers on %s',async route=>{
+  const response=await (rootMiddleware as any)({request:new Request('https://m3mm.net'+route),env,next:async()=>new Response('private')}) as Response;
+  expect(response.status).toBe(401);
+  for(const name of Object.keys(API_SECURITY_HEADERS))expect.soft(response.headers.get(name),name).not.toBeNull();
+  expect(response.headers.get('Referrer-Policy')).toBe('no-referrer');
  });
 });
