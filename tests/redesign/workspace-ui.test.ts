@@ -158,3 +158,12 @@ describe('Planning goals after a save',()=>{
   expect(await page.$eval('#goal-form [name=target]',input=>(input as HTMLInputElement).value)).toBe('1200.50');
  },15000);
 });
+
+describe('Investor ledger',()=>{
+ it('keeps the whole ledger readable when one repayment proposal is too long to list',async()=>{
+  // $25,000 at $20 a month is 1,250 payments; the listing stops at 1,200.
+  await seed(state=>{Object.assign(state.obligations[0],{reportedCents:2500000,monthlyCents:2000});});await open('investor-ledger');
+  const page=await text();expect(page).not.toContain('Data needs review');
+  expect(page).toContain('$25,000.00');expect(page).toContain('more than 1,200 payments');expect(page).toContain('12 proposed payments');expect(page).toContain('Recorded activity');
+ },15000);
+});
