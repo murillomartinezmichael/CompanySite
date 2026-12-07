@@ -47,9 +47,10 @@ export default {
         const state=preview.state;
         // A pasted file cannot claim a scheduled provider refresh happened.
         state.refresh={...state.refresh,lastSuccessAt:null,status:'not-configured',error:null};
-        const saved=await repository.commit(freshDocument(state),0,'initial-import');
+        const revision=await repository.firstRevision();
+        const saved=await repository.commit(freshDocument(state),0,'initial-import',revision);
         if(!saved)throw new SafeError('initial_import_already_exists',409);
-        return reply({ok:true,confirmed:true,revision:1,imported:true});
+        return reply({ok:true,confirmed:true,revision,imported:true});
       }
       if(route==='/restore'){
         if(env.FINANCE_RESTORE_APPROVED!=='true'||body.confirmation!=='RESTORE INTO EMPTY STORE')throw new SafeError('restore_not_approved',503);

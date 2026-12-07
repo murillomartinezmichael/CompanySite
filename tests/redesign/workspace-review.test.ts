@@ -63,3 +63,17 @@ describe('Current CD balance after late statements',()=>{
   expect(state.cds[0].balanceCents).toBe(22222);
  });
 });
+
+describe('Restoring where the audit trail survived the state row',()=>{
+ it('records the restore and keeps accepting writes',async()=>{
+  const backup=(await call('backup')).body;
+  const audit=()=>db.prepare('SELECT COUNT(*) AS count, MAX(revision) AS latest FROM finance_audit').first<any>();
+  const before=await audit();
+  await db.prepare('DELETE FROM finance_state').run();
+  expect((await call('restore',{backup,confirmation:'RESTORE INTO EMPTY STORE'})).status).toBe(200);
+  const restored=await db.prepare('SELECT event_type FROM finance_audit ORDER BY revision DESC LIMIT 1').first<any>();
+  expect.soft(restored!.event_type).toBe('restore');
+  expect.soft((await audit())!.count).toBe(before!.count+1);
+  expect((await call('goal',{id:'school',targetCents:500,targetDate:null,savedCents:null},'goal-after-restore')).status).toBe(200);
+ });
+});
