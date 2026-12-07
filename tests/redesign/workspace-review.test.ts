@@ -1,0 +1,43 @@
+import {afterAll,beforeAll,describe,expect,it} from 'vitest';
+import {Miniflare,convertV4MiniflareOptions} from 'miniflare';
+import fs from 'node:fs';
+import path from 'node:path';
+import {onRequest as pagesApi} from '../../functions/api/workspace/[[path]]';
+import storeWorker,{type StoreEnvironment} from '../../services/private-finance/worker';
+import type {PrivateDatabase} from '../../services/private-finance/repository';
+import {previewImport} from '../../services/private-finance/validation';
+import {toBase64} from '../../services/shared/safe-json';
+import type {FinanceState} from '../../src/lib/finance/model';
+import {makeActivity,makeFixture} from './fixtures.mjs';
+
+// Pages facade and private store together, on a local D1. Synthetic records only.
+const owner='synthetic-owner';let mf:Miniflare;let db:PrivateDatabase;let env:StoreEnvironment;
+const privateState=():FinanceState=>{const state=makeFixture();state.mode='private';for(const item of [...state.accounts,...state.silver,...state.cds])for(const point of item.history)point.sourceType='user';return state;};
+
+async function call(route:string,body?:unknown,key?:string){
+ const request=new Request('https://m3mm.net/api/workspace/'+route,{method:body===undefined?'GET':'POST',headers:{Cookie:'synthetic=owner',...(body===undefined?{}:{Origin:'https://m3mm.net','Content-Type':'application/json'}),...(key?{'Idempotency-Key':key}:{})},body:body===undefined?undefined:JSON.stringify(body)});
+ const response=await (pagesApi as any)({request,env:{...env,FINANCE_STORE:{fetch:(r:Request)=>storeWorker.fetch(r,env)}},params:{path:route.split('/')}}) as Response;
+ return{status:response.status,body:await response.json() as any};
+}
+beforeAll(async()=>{
+ mf=new Miniflare(convertV4MiniflareOptions({name:'synthetic-review-test',modules:true,script:'export default {fetch(){return new Response("synthetic")}}',compatibilityDate:'2026-08-27',d1Databases:{DB:'synthetic-review-db'}}));
+ db=await mf.getD1Database('DB') as unknown as PrivateDatabase;
+ const sql=fs.readFileSync(path.resolve('services/private-finance/migrations/0001_encrypted_store.sql'),'utf8');
+ for(const statement of sql.match(/CREATE TABLE[\s\S]*?;|CREATE TRIGGER[\s\S]*?END;/g)!)await db.prepare(statement).run();
+ env={OWNER_AUTH:{fetch:async()=>Response.json({authenticated:true,subject:owner,issuer:'synthetic-issuer',audience:'synthetic-audience',expiresAt:new Date(Date.now()+600000).toISOString()})},OWNER_SUBJECT:owner,OWNER_AUTH_ISSUER:'synthetic-issuer',OWNER_AUTH_AUDIENCE:'synthetic-audience',FINANCE_STORE_APPROVED:'true',FINANCE_IMPORT_APPROVED:'true',FINANCE_RESTORE_APPROVED:'true',FINANCE_DB:db,FINANCE_ENCRYPTION_KEY:toBase64(crypto.getRandomValues(new Uint8Array(32)))};
+ const state=privateState();const {digest}=await previewImport(state);
+ expect((await call('import/commit',{state,digest,expectedRevision:0,confirmation:'IMPORT VERIFIED RECORDS'})).status).toBe(200);
+},30000);
+afterAll(async()=>{await mf?.dispose();});
+
+describe('Retrying a save whose response was lost',()=>{
+ it('confirms a correction that was already recorded',async()=>{
+  const correction=makeActivity({id:'retry-correction',requestId:'retry-correction-request',kind:'correction',correctionAction:'void',correctsId:'activity-owner',sourceRef:'Synthetic correction receipt'});
+  expect((await call('activity',correction,correction.requestId)).status).toBe(201);
+  expect(await call('activity',correction,correction.requestId)).toEqual({status:200,body:{ok:true,confirmed:true,recordId:'retry-correction',duplicate:true}});
+ });
+ it('still refuses a second, different correction of the same record',async()=>{
+  const second=makeActivity({id:'second-correction',requestId:'second-correction-request',kind:'correction',correctionAction:'void',correctsId:'activity-owner',sourceRef:'Another synthetic receipt'});
+  expect((await call('activity',second,second.requestId)).status).toBe(400);
+ });
+});
