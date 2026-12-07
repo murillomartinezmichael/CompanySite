@@ -120,3 +120,25 @@ describe('A save with no usable answer',()=>{
   expect(await status('#activity-form')).toBe('Verify the exact security or asset identity first.');expect(posts).toEqual([]);
  },15000);
 });
+
+describe('Importing activity JSON',()=>{
+ const records=()=>[1,2,3].map(n=>makeActivity({id:'import-'+n,requestId:'import-request-'+n,sourceRef:'Synthetic import row '+n}));
+ const choose=async(rows:unknown[])=>{const file=path.join(files,'activity.json');fs.writeFileSync(file,JSON.stringify(rows));await(await page.$('#activity-import'))!.uploadFile(file);};
+ const message=(part:string)=>page.waitForFunction(part=>{const value=document.querySelector('#import-status')?.textContent||'';return value.includes(part)?value:false;},{timeout:5000},part).then(handle=>handle.jsonValue() as Promise<string>);
+ it('lists imported records and offers them for correction without a page reload',async()=>{
+  await open('activity');await choose(records());await message('3 records added');
+  expect(await text('#activity-ledger-table')).toContain('Synthetic import row 3');
+  expect(await page.$$eval('#activity-form [name=correctsId] option',options=>options.map(option=>(option as HTMLOptionElement).value))).toContain('import-3');
+ },15000);
+ it('says how far a partial import got, lists those rows, and retries when the same file is chosen again',async()=>{
+  await open('activity');let sent=0;intercept=route=>route==='activity'&&++sent===2?'drop':undefined;
+  await choose(records());expect(await message('not confirmed')).toContain('1 of 3 records');
+  expect(await text('#activity-ledger-table')).toContain('Synthetic import row 1');
+  intercept=undefined;await choose(records());expect(await message('records added')).toContain('2 records added; 1 duplicates skipped');
+  expect((await stored()).activity).toHaveLength(5);
+ },20000);
+ it('says nothing was recorded when the file is rejected before sending',async()=>{
+  await open('activity');await choose([...records(),{...records()[0],accountId:'missing'}]);
+  const result=await message('Select a known account.');expect(result).toContain('Nothing from this file was sent');expect(result).not.toContain('remain recorded');expect(posts).toEqual([]);
+ },15000);
+});
