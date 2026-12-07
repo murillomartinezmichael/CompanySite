@@ -166,4 +166,12 @@ describe('Investor ledger',()=>{
   const page=await text();expect(page).not.toContain('Data needs review');
   expect(page).toContain('$25,000.00');expect(page).toContain('more than 1,200 payments');expect(page).toContain('12 proposed payments');expect(page).toContain('Recorded activity');
  },15000);
+
+ it('lists contributions to CDs and silver so the account rows add up to each total',async()=>{
+  await seed(state=>{state.activity.push(makeActivity({id:'cd-deposit',requestId:'cd-deposit-request',accountId:'cd-1',kind:'deposit',amountCents:5025,symbol:null,quantity:null,identityVerified:false,cashDirection:'inflow',sourceRef:'Synthetic CD deposit'}));});
+  await open('investor-ledger');
+  expect((await rows('Contributors'))[0]).toEqual(['Example owner','owner','$200.25']);
+  const accounts=await rows('Contributions by account');expect(accounts.filter(row=>row[0]==='Example owner')).toEqual([['Example owner','Robinhood','$0.00'],['Example owner','Fidelity Individual','$150.00'],['Example owner','Example CD B','$50.25']]);
+  expect(accounts.filter(row=>row[0]==='Example contributor')).toHaveLength(2);
+ },15000);
 });
