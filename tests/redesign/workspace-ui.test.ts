@@ -174,4 +174,21 @@ describe('Investor ledger',()=>{
   const accounts=await rows('Contributions by account');expect(accounts.filter(row=>row[0]==='Example owner')).toEqual([['Example owner','Robinhood','$0.00'],['Example owner','Fidelity Individual','$150.00'],['Example owner','Example CD B','$50.25']]);
   expect(accounts.filter(row=>row[0]==='Example contributor')).toHaveLength(2);
  },15000);
+
+ it('shows which bookings were voided or replaced, on screen and in the CSV',async()=>{
+  await seed(state=>{const common={kind:'correction',symbol:null,quantity:null,identityVerified:false,cashDirection:'none'};state.activity.push(
+   makeActivity({...common,id:'void-1',requestId:'void-request-1',correctsId:'activity-owner',correctionAction:'void',sourceRef:'Synthetic void'}),
+   makeActivity({...common,id:'replace-1',requestId:'replace-request-1',correctsId:'activity-investor',contributorId:'example-investor',correctionAction:'replace',replacementKind:'withdrawal',sourceRef:'Synthetic replacement'}));});
+  await open('investor-ledger');
+  const byId=Object.fromEntries((await rows('Recorded activity')).map(row=>[row[0],row[3]]));
+  expect(byId).toEqual({'activity-owner':'deposit · voided','activity-investor':'deposit · replaced','void-1':'correction · voids activity-owner','replace-1':'correction · replaces activity-investor as withdrawal'});
+  const csv=activityCsv((await stored()).activity).split('\r\n').map(line=>line.slice(1,-1).split('","'));
+  const column=(name:string)=>csv.slice(1).map(line=>line[csv[0].indexOf(name)]);
+  expect(column('Correction action')).toEqual(['','','void','replace']);expect(column('Corrected type')).toEqual(['','','','withdrawal']);
+ },15000);
+ it('does not guess the effect of a correction without an action',async()=>{
+  await seed(state=>{state.activity.push(makeActivity({id:'legacy-1',requestId:'legacy-request-1',kind:'correction',correctsId:'activity-owner',sourceRef:'Synthetic legacy correction'}));});
+  await open('investor-ledger');const byId=Object.fromEntries((await rows('Recorded activity')).map(row=>[row[0],row[3]]));
+  expect(byId['activity-owner']).toBe('deposit · correction needs review');expect(byId['legacy-1']).toBe('correction · action not recorded for activity-owner');
+ },15000);
 });
