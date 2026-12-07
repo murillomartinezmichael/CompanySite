@@ -36,8 +36,8 @@ export async function mountRecordTools(root:HTMLElement,state:FinanceState,reloa
   let readiness:Readiness={};let uploaded:unknown;let preview:Preview|null=null;let observationKey:string|null=null;
   const show=(form:HTMLFormElement,text:string)=>{const p=form.querySelector<HTMLElement>('[role=status]')!;p.hidden=false;p.textContent=text;};
   async function send(route:string,body:unknown,key?:string){
-    const response=await fetch('/api/workspace/'+route,{method:'POST',credentials:'same-origin',cache:'no-store',redirect:'error',headers:{'Content-Type':'application/json',...(key?{'Idempotency-Key':key}:{})},body:JSON.stringify(body)});
-    const data=await response.json();if(!response.ok||data.ok!==true)throw new Error('The private operation was not confirmed. Review its approval, source data or conflicting earlier request before retrying.');return data;
+    const response=await fetch('/api/workspace/'+route,{method:'POST',credentials:'same-origin',cache:'no-store',redirect:'error',headers:{'Content-Type':'application/json',...(key?{'Idempotency-Key':key}:{})},body:JSON.stringify(body)}).catch(()=>null);
+    const data=await response?.json().catch(()=>null);if(!response?.ok||data?.ok!==true)throw new Error('The private operation was not confirmed. Review its approval, source data or conflicting earlier request before retrying.');return data;
   }
   try{const response=await fetch('/api/workspace/readiness',{credentials:'same-origin',cache:'no-store',redirect:'error'});if(response.ok)readiness=await response.json();}catch{}
   if(!mount.isConnected)return;

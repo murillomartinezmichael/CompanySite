@@ -84,3 +84,39 @@ describe('A recorded activity whose ledger reload fails',()=>{
   expect(await text('#activity-ledger-table')).toContain('Synthetic deposit receipt');
  },15000);
 });
+
+describe('A save with no usable answer',()=>{
+ it('calls a dropped activity unconfirmed, keeps the entry and retries it with the same key',async()=>{
+  await open('activity');await fill('#activity-form',deposit);intercept=route=>route==='activity'?'lose-response':undefined;
+  await page.click('#activity-form button[type=submit]');expect(await status('#activity-form')).toContain('Save was not confirmed');
+  expect(await page.$eval('#activity-form [name=amount]',input=>(input as HTMLInputElement).value)).toBe('25.50');
+  intercept=undefined;await page.click('#activity-form button[type=submit]');
+  await page.waitForFunction(()=>document.querySelector('#activity-form [role=status]')?.textContent?.includes('Already recorded'),{timeout:5000});
+  expect(new Set(posts.map(post=>post.key)).size).toBe(1);expect((await stored()).activity).toHaveLength(3);
+ },15000);
+ it('calls an activity answered by a sign-in page unconfirmed',async()=>{
+  await open('activity');await fill('#activity-form',deposit);intercept=route=>route==='activity'?'sign-in-page':undefined;
+  await page.click('#activity-form button[type=submit]');expect(await status('#activity-form')).toContain('Save was not confirmed');
+ },15000);
+ it('calls a dropped goal unconfirmed',async()=>{
+  await open('budget-goals');await fill('#goal-form',{target:'100'});intercept=route=>route==='goal'?'drop':undefined;
+  await page.click('#goal-form button[type=submit]');expect(await status('#goal-form')).toContain('Goal save was not confirmed');
+ },15000);
+ it('calls a dropped observation unconfirmed',async()=>{
+  await open('activity');await page.$eval('#observation-form',form=>{form.closest('details')!.open=true;});
+  await fill('#observation-form',{accountId:'cd-0',kind:'cd-balance',observedAt:'2026-10-20T12:00:00Z',priceDate:'2026-10-20',value:'211.25',source:'Synthetic statement',userConfirmed:true});
+  intercept=route=>route==='observation'?'drop':undefined;
+  await page.click('#observation-form button[type=submit]');expect(await status('#observation-form')).toContain('was not confirmed');
+ },15000);
+ it('calls a dropped operations import unconfirmed',async()=>{
+  await open('operations');await page.$eval('#operations-preview-form',form=>{form.closest('details')!.open=true;});
+  const file=path.join(files,'operations.json');fs.writeFileSync(file,JSON.stringify(operationsFixture()));
+  await(await page.$('#operations-source-file'))!.uploadFile(file);await page.click('#operations-preview-form button');await status('#operations-preview-form');
+  await fill('#operations-commit-form',{confirmation:'IMPORT PRIVATE OPERATIONS'});intercept=route=>route==='operations'?'drop':undefined;
+  await page.click('#operations-commit-form button');expect(await status('#operations-commit-form')).toContain('import was not confirmed');
+ },15000);
+ it('still names the field problem when nothing was sent',async()=>{
+  await open('activity');await fill('#activity-form',{...deposit,kind:'purchase'});await page.click('#activity-form button[type=submit]');
+  expect(await status('#activity-form')).toBe('Verify the exact security or asset identity first.');expect(posts).toEqual([]);
+ },15000);
+});
