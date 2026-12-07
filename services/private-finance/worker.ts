@@ -69,7 +69,7 @@ export default {
         if(env.FINANCE_REFRESH_APPROVED!=='true'||!env.FINANCE_SOURCE||!env.FINANCE_SOURCE_NAME)throw new SafeError('valuation_refresh_not_approved',503);
         if(body.confirmation!=='REFRESH READ-ONLY VALUATIONS')throw new SafeError('refresh_confirmation_required');
         try{
-          const response=await env.FINANCE_SOURCE.fetch(new Request('https://finance-source.internal/observations',{method:'GET',headers:{'X-Owner-Subject':access.subject},redirect:'error',signal:AbortSignal.timeout(5000)}));
+          const response=await env.FINANCE_SOURCE.fetch(new Request('https://finance-source.internal/observations',{method:'GET',headers:{'X-Owner-Subject':access.subject},redirect:'manual',signal:AbortSignal.timeout(5000)}));
           if(!response.ok){await response.body?.cancel();throw new SafeError('valuation_source_unavailable',503);}
           refreshEnvelope=await readJson(response,524288);
         }catch{

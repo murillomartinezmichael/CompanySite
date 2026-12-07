@@ -31,7 +31,7 @@ export async function handleAccessProvider(request:Request,env:AccessProviderEnv
  try{
   const issuer=issuerUrl(env.OWNER_ISSUER);
   if(route==='/keys'){
-   const result=await load(await upstream(new Request(new URL('/cdn-cgi/access/certs',issuer),{redirect:'error',signal:AbortSignal.timeout(3000)})));
+   const result=await load(await upstream(new Request(new URL('/cdn-cgi/access/certs',issuer),{redirect:'manual',signal:AbortSignal.timeout(3000)})));
    if(!result||!Array.isArray(result.keys)||!result.keys.length||result.keys.length>12)throw new SafeError('invalid_access_keys',503);
    const ids=new Set<string>();
    const keys=result.keys.map((k:any)=>{
@@ -46,7 +46,7 @@ export async function handleAccessProvider(request:Request,env:AccessProviderEnv
   const now=Math.floor(Date.now()/1000);
   if(Number(input.expiresAt)<=now||Number(input.issuedAt)>now+30||Number(input.expiresAt)<=Number(input.issuedAt))throw new SafeError('invalid_session_context',400);
   const prefix='https://api.cloudflare.com/client/v4/accounts/'+env.CLOUDFLARE_ACCOUNT_ID+'/access/users/'+env.OWNER_SUBJECT+'/active_sessions';
-  const options={headers:{Authorization:'Bearer '+env.CLOUDFLARE_ACCESS_READ_TOKEN,Accept:'application/json'},redirect:'error' as const,signal:AbortSignal.timeout(3500)};
+  const options={headers:{Authorization:'Bearer '+env.CLOUDFLARE_ACCESS_READ_TOKEN,Accept:'application/json'},redirect:'manual' as const,signal:AbortSignal.timeout(3500)};
   // Check both the exact session identity and its application membership.
   const sessionResponse=await upstream(new Request(prefix+'/'+encodeURIComponent(input.identityNonce),options));
   if(sessionResponse.status===404){await sessionResponse.body?.cancel();return reply({active:false,subject:input.subject,tokenHash:input.tokenHash,checkedAt:new Date().toISOString()});}

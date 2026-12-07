@@ -66,7 +66,7 @@ export default {
     if(env.OWNER_AUTH_APPROVED!=='true'||!env.OWNER_ISSUER||!env.OWNER_AUDIENCE||!env.OWNER_SUBJECT||!env.OWNER_KEYS||!env.OWNER_SESSION_STATUS)return reply({authenticated:false,error:'owner_auth_not_configured'},503);
     try{
       const token=extractSession(request);
-      const response=await env.OWNER_KEYS.fetch(new Request('https://owner-keys.internal/keys',{redirect:'error',signal:AbortSignal.timeout(3000)}));
+      const response=await env.OWNER_KEYS.fetch(new Request('https://owner-keys.internal/keys',{redirect:'manual',signal:AbortSignal.timeout(3000)}));
       if(!response.ok)throw new SafeError('keys_unavailable',503);
       const keyset=await readJson(response,65536) as {keys?:PublicJwk[]};
       if(!Array.isArray(keyset.keys)||keyset.keys.length>12)throw new SafeError('keys_unavailable',503);
@@ -74,7 +74,7 @@ export default {
       const tokenHash=await sha256(token);
       // Revocation is NOT inferred from a valid signature. A separately approved
       // authoritative session-status service must confirm this exact token now.
-      const sessionResponse=await env.OWNER_SESSION_STATUS.fetch(new Request('https://owner-session.internal/status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subject:identity.sub,tokenHash,...(identity.identity_nonce?{identityNonce:identity.identity_nonce,issuer:identity.iss,audience:env.OWNER_AUDIENCE,issuedAt:identity.iat,expiresAt:identity.exp}:{})}),redirect:'error',signal:AbortSignal.timeout(3000)}));
+      const sessionResponse=await env.OWNER_SESSION_STATUS.fetch(new Request('https://owner-session.internal/status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subject:identity.sub,tokenHash,...(identity.identity_nonce?{identityNonce:identity.identity_nonce,issuer:identity.iss,audience:env.OWNER_AUDIENCE,issuedAt:identity.iat,expiresAt:identity.exp}:{})}),redirect:'manual',signal:AbortSignal.timeout(3000)}));
       if(!sessionResponse.ok)throw new SafeError('session_status_unavailable',503);
       const status=await readJson(sessionResponse,4096) as {active?:boolean;subject?:string;tokenHash?:string;checkedAt?:string};
       const age=Date.now()-Date.parse(status.checkedAt||'');
