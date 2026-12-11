@@ -1,5 +1,5 @@
 /**
- * roadmap.ts — single source of truth for the 21-drop launch schedule.
+ * roadmap.ts — single source of truth for the launch schedule.
  *
  * /roadmap renders the full timeline and / renders the public M3MM hub.
  * Both read the same DROPS array. To mark an official release, only the
@@ -51,13 +51,13 @@ export const DROPS: Drop[] = [
   },
   {
     name: 'AriesOutdoorLiving',
-    blurb: 'The client site is deployed and proven; its official M3MM public hard launch is next. This is the first client release after the Hub.',
-    quarter: 'Next official launch',
-    dateLabel: 'NEXT',
+    blurb: 'Officially released December 2026: the rebuilt Aries Outdoor Living site, on Astro and Cloudflare, leads with finished decks, porches and pergolas, with gallery, reviews, design studio, service-area and contact pages. The first client release after the Hub.',
+    quarter: 'Officially released',
+    dateLabel: 'RELEASED',
     year: '2026',
-    date: '2026-06-25',
+    date: '2026-12-10',
     url: 'https://ariesoutdoorliving.com',
-    status: 'next',
+    status: 'released',
     category: 'Client work',
   },
   {
@@ -148,15 +148,6 @@ export const DROPS: Drop[] = [
     dateLabel: 'NOV 24',
     year: '2026',
     date: '2026-11-24',
-    status: 'upcoming',
-  },
-  {
-    name: 'AriesOutdoorLiving V2',
-    blurb: 'Client-approved Aries rebuild — Astro, R2-hosted photo CDN, contact + reviews flow. Reference implementation for the M3MM custom small-business-site tier.',
-    quarter: 'Q4 2026',
-    dateLabel: 'DEC 8',
-    year: '2026',
-    date: '2026-12-08',
     status: 'upcoming',
   },
   {

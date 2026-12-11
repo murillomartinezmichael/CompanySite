@@ -15,8 +15,9 @@ problem: >-
 outcome: >-
   A gallery-first site that leads with the finished work — 3D renders paired
   with the real photo, a Contact page that actually converts, and reviews
-  pulled straight from Google. Sold to David after the walkthrough. Now
-  deployed and generating quote requests. Its official M3MM hard launch is next.
+  pulled straight from Google. Sold to David after the walkthrough, and it
+  started generating quote requests. The rebuilt V2 site was officially
+  released in December 2026.
 metrics:
   - label: Time to first contact request
     value: 3 days after handoff
@@ -28,3 +29,5 @@ order: 1
 ---
 
 The build is a rebrand from the ground up: editorial dark theme, real photos of finished builds, a contact form wired to Netlify Forms so David gets an email the second someone hits submit.
+
+Version 2, officially released in December 2026, rebuilds the site on Astro and Cloudflare. It keeps the gallery-first approach and adds a reviews page, a design studio, service-area pages and a clearer contact path.
