@@ -224,3 +224,47 @@ describe('Charts',()=>{
   }finally{await page.setViewport({width:1280,height:1000});}
  },30000);
 });
+
+// Leftovers from the 2026-12-06 workspace session (findings-54), each a reported wrong statement or dead end.
+describe('Workspace leftovers',()=>{
+ it('says a short chart range holds no values when older values exist',async()=>{
+  await seed(state=>{state.silver[0].history=[{...state.silver[0].history[0],id:'old',observedAt:'2026-08-01T16:00:00Z',priceDate:'2026-08-01',valueCents:190000},{...state.silver[0].history[0],id:'gap',observedAt:'2026-10-07T16:00:00Z',priceDate:'2026-10-07',valueCents:null}];});
+  await open('silver');await page.click('[data-chart=silver-0] [data-range="30"]');
+  const shown=await text('[data-chart=silver-0]');expect(shown).not.toContain('No dated observations yet');expect(shown).toContain('No recorded values in the last 30 days');
+  await page.click('[data-chart=silver-0] [data-range=all]');expect(await page.$('[data-chart=silver-0] svg')).not.toBeNull();
+ },15000);
+ it('calls unscheduled repayments none when every reported repayment has a schedule',async()=>{
+  await seed(state=>{for(const o of state.obligations)if(o.status==='reported')o.monthlyCents=10000;});
+  await open('budget-goals');expect(await text()).toMatch(/Unscheduled repayments None/);
+  await seed(state=>{state.obligations=[];});await open('budget-goals');expect(await text()).toMatch(/Unscheduled repayments Unavailable/);
+ },15000);
+ it('keeps keyboard focus on the workspace after retrying the private connection',async()=>{
+  intercept=route=>route==='state'?'drop':undefined;await page.goto(origin+'/workspace/',{waitUntil:'load'});await page.waitForSelector('#finance-retry',{timeout:5000});
+  await page.focus('#finance-retry');await page.keyboard.press('Enter');await page.waitForFunction(()=>!document.querySelector('#finance-app')?.hasAttribute('aria-busy'),{timeout:5000});
+  expect(await page.evaluate(()=>document.activeElement?.id)).toBe('finance-retry');
+  intercept=undefined;await page.keyboard.press('Enter');await page.waitForFunction(()=>document.querySelector('#finance-app')?.textContent?.includes('$5,426.00'),{timeout:5000});
+  expect(await page.evaluate(()=>document.activeElement===document.body)).toBe(false);
+ },15000);
+ it('accepts an amount typed with a leading decimal point',async()=>{
+  await open('activity');await fill('#activity-form',{...deposit,amount:'.50'});await page.click('#activity-form button[type=submit]');
+  expect(await status('#activity-form')).toContain('Activity recorded');expect((await stored()).activity.at(-1)!.amountCents).toBe(50);
+ },15000);
+ it('explains why a changed entry is refused after its first version was stored with a lost reply',async()=>{
+  await open('activity');await fill('#activity-form',deposit);intercept=route=>route==='activity'?'lose-response':undefined;
+  await page.click('#activity-form button[type=submit]');expect(await status('#activity-form')).toContain('Save was not confirmed');
+  intercept=undefined;await fill('#activity-form',{amount:'26.50'});await page.click('#activity-form button[type=submit]');
+  const shown=await status('#activity-form');expect(shown).not.toContain('Retry the same record');expect(shown).toContain('already saved');expect((await stored()).activity).toHaveLength(3);
+ },15000);
+ it('stores a silver reading the source could not supply as a gap',async()=>{
+  await open('activity');await page.$eval('#observation-form',form=>{form.closest('details')!.open=true;});
+  await page.select('#observation-form [name=kind]','silver-spot-estimate');
+  await fill('#observation-form',{accountId:'american',observedAt:'2026-10-20T12:00:00Z',priceDate:'2026-10-20',source:'Synthetic spot source',unavailable:true,userConfirmed:true});
+  await page.click('#observation-form button[type=submit]');expect(await status('#observation-form')).toContain('Observation saved');
+  expect((await stored()).silver[0].history.at(-1)).toMatchObject({priceDate:'2026-10-20',valueCents:null});
+ },15000);
+ it('redraws charts at the new width when the screen rotates',async()=>{
+  try{await page.setViewport({width:375,height:800});await open('brokerage/robinhood');const before=await page.$eval('.ws-chart svg',svg=>svg.getAttribute('viewBox'));
+   await page.setViewport({width:800,height:375});await page.waitForFunction(b=>document.querySelector('.ws-chart svg')?.getAttribute('viewBox')!==b,{timeout:3000},before);
+  }finally{await page.setViewport({width:1280,height:1000});}
+ },15000);
+});

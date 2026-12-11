@@ -3,8 +3,9 @@ import {moneyToCents,quantityValue,completeSum,netEquity,reconciliation,position
 import {makeFixture,makeActivity} from './fixtures.mjs';
 
 describe('Finance arithmetic and separation — synthetic records only',()=>{
- it.each([['0',0],['1.2',120],['10.05',1005],['999.99',99999]])('parses %s into exact integer cents',(value,result)=>expect(moneyToCents(value)).toBe(result));
- it.each(['-1','1.001','1e3','NaN','',' 10','1,000'])('rejects ambiguous amount %s',value=>expect(()=>moneyToCents(value)).toThrow());
+ it.each([['0',0],['1.2',120],['10.05',1005],['999.99',99999],['.50',50],['.5',50]])('parses %s into exact integer cents',(value,result)=>expect(moneyToCents(value)).toBe(result));
+ it.each(['-1','1.001','1e3','NaN','',' 10','1,000','.','..5','-.5'])('rejects ambiguous amount %s',value=>expect(()=>moneyToCents(value)).toThrow());
+ it('reads a quantity typed with a leading decimal point',()=>expect(quantityValue('.5',200)).toBe(100));
  it('uses unit prices rather than treating them as position totals',()=>expect(quantityValue('5.2',8000)).toBe(41600));
  it('rounds fractional positions once to cents',()=>expect(quantityValue('1.2345',123)).toBe(152));
  it('rejects excess quantity precision',()=>expect(()=>quantityValue('1.1234567890123',100)).toThrow());
