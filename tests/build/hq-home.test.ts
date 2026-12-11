@@ -86,4 +86,12 @@ describe('AriesOutdoorLiving release (2026-12-10)', () => {
     expect(redirects).toMatch(/^\/projects\/ariesoutdoorliving-v2 \/projects\/ariesoutdoorliving\/ 301$/m);
     expect(read('public/sitemap.xml')).not.toContain('ariesoutdoorliving-v2');
   });
+  it('shows what the V2 release added where the case study is rendered', () => {
+    for (const page of ['dist/websites/index.html', 'dist/projects/ariesoutdoorliving/index.html']) {
+      const html = read(page);
+      if (!html.includes('Aries Outdoor Living')) continue;
+      expect(html, page).toMatch(/officially released in\s+December 2026[^<]*design studio/);
+    }
+    expect(read('dist/websites/index.html')).toContain('Aries Outdoor Living');
+  });
 });

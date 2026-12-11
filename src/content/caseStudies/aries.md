@@ -16,8 +16,9 @@ outcome: >-
   A gallery-first site that leads with the finished work — 3D renders paired
   with the real photo, a Contact page that actually converts, and reviews
   pulled straight from Google. Sold to David after the walkthrough, and it
-  started generating quote requests. The rebuilt V2 site was officially
-  released in December 2026.
+  started generating quote requests. Version 2, officially released in
+  December 2026, rebuilds it on Astro and Cloudflare and adds a reviews
+  page, a design studio and service-area pages.
 metrics:
   - label: Time to first contact request
     value: 3 days after handoff
