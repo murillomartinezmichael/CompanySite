@@ -60,7 +60,13 @@ export const onRequest:PagesFunction<OwnerEnvironment>=async({request,env,params
       let activity;try{activity=validateActivity(body,state);}catch{return json({ok:false,error:'invalid_activity',message:'Check the account, date, quantity, source and contributor.'},400);}
       if(request.headers.get('Idempotency-Key')!==activity.requestId)return json({ok:false,error:'idempotency_key_mismatch'},400);
       const saved=await storeCall('activity','POST',activity,activity.requestId);
-      if(!saved.ok)return json({ok:false,error:saved.status===409?'duplicate_conflict':'private_store_write_unconfirmed'},saved.status===409?409:503);
+      if(saved.status===409){
+        // The same request key or record ID already holds a different entry (a first version stored before its reply
+        // was lost) is not something a retry fixes; a write race is.
+        const code=(await readJson(saved,8192).catch(()=>null) as {error?:unknown}|null)?.error;
+        return json({ok:false,error:code==='idempotency_conflict'||code==='activity_id_conflict'?'recorded_differently':code==='concurrent_write_retry_required'?'retry_required':'duplicate_conflict'},409);
+      }
+      if(!saved.ok)return json({ok:false,error:'private_store_write_unconfirmed'},503);
       const receipt=await readJson(saved,8192) as {confirmed?:boolean;recordId?:string;duplicate?:boolean};
       if(receipt.confirmed!==true||typeof receipt.recordId!=='string')return json({ok:false,error:'private_store_write_unconfirmed'},503);
       return json({ok:true,confirmed:true,recordId:receipt.recordId,duplicate:receipt.duplicate===true},receipt.duplicate?200:201);

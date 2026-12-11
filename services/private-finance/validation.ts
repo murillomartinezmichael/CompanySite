@@ -74,8 +74,11 @@ export function applyObservation(state:FinanceState,value:unknown):{state:Financ
   enumeration(v.kind,['account-net-equity','brokerage-snapshot','cd-balance','silver-spot-estimate']);const observation=validateObservation(v.observation,state.mode);
   const next=structuredClone(state);const collection=['account-net-equity','brokerage-snapshot'].includes(v.kind)?next.accounts:v.kind==='cd-balance'?next.cds:next.silver;
   const account=collection.find(a=>a.id===v.accountId);if(!account)throw new SafeError('unknown_account');
-  if(v.kind==='silver-spot-estimate'&&(v.quoteType!=='spot'||v.quoteCurrency!=='USD'||v.quoteUnit!=='troy-ounce'||observation.quantityAtObservation==null||observation.unitPriceCents==null))throw new SafeError('verified_silver_spot_required');
-  if(v.kind==='silver-spot-estimate'){if(observation.unitPriceCents!<=0||observation.valueCents!==quantityValue(observation.quantityAtObservation!,observation.unitPriceCents!))throw new SafeError('silver_value_does_not_reconcile');}
+  // A silver reading the source could not supply is a gap: no value, and no ounces or price to check it against.
+  const silverGap=v.kind==='silver-spot-estimate'&&observation.valueCents===null;
+  if(silverGap&&(observation.quantityAtObservation!=null||observation.unitPriceCents!=null))throw new SafeError('silver_gap_has_price');
+  if(v.kind==='silver-spot-estimate'&&(v.quoteType!=='spot'||v.quoteCurrency!=='USD'||v.quoteUnit!=='troy-ounce'||(!silverGap&&(observation.quantityAtObservation==null||observation.unitPriceCents==null))))throw new SafeError('verified_silver_spot_required');
+  if(v.kind==='silver-spot-estimate'&&!silverGap){if(observation.unitPriceCents!<=0||observation.valueCents!==quantityValue(observation.quantityAtObservation!,observation.unitPriceCents!))throw new SafeError('silver_value_does_not_reconcile');}
   if(v.kind==='cd-balance'&&observation.valueCents!==null&&observation.valueCents<0)throw new SafeError('invalid_cd_balance');
   if(v.kind==='brokerage-snapshot'){if(!observation.snapshot)throw new SafeError('brokerage_snapshot_required');validateBrokerageSnapshot(observation.snapshot,observation.priceDate);if(observation.snapshot.netEquityCents!==observation.valueCents)throw new SafeError('snapshot_net_value_mismatch');}
   const old=account.history.find(o=>o.id===observation.id);
