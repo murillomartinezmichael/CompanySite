@@ -262,6 +262,20 @@ describe('Workspace leftovers',()=>{
   await page.click('#observation-form button[type=submit]');expect(await status('#observation-form')).toContain('Observation saved');
   expect((await stored()).silver[0].history.at(-1)).toMatchObject({priceDate:'2026-10-20',valueCents:null});
  },15000);
+ it('saves a purchase and a priced silver reading typed with a leading decimal point',async()=>{
+  await open('activity');await fill('#activity-form',{accountId:'fidelity',kind:'purchase',date:'2026-10-17',contributorId:'example-owner',symbol:'SYN-A',identityVerified:true,quantity:'.5',amount:'40.00',fees:'0',cashDirection:'outflow',sourceRef:'Synthetic purchase receipt'});
+  await page.click('#activity-form button[type=submit]');expect(await status('#activity-form')).toContain('Activity recorded');expect((await stored()).activity.at(-1)!.quantity).toBe('0.5');
+  await page.$eval('#observation-form',form=>{form.closest('details')!.open=true;});await page.select('#observation-form [name=kind]','silver-spot-estimate');
+  await fill('#observation-form',{accountId:'american',observedAt:'2026-10-20T12:00:00Z',priceDate:'2026-10-20',value:'15.00',ounces:'.5',unitPrice:'30.00',source:'Synthetic spot source',userConfirmed:true});
+  await page.click('#observation-form button[type=submit]');expect(await status('#observation-form')).toContain('Observation saved');
+  expect((await stored()).silver[0].history.at(-1)).toMatchObject({quantityAtObservation:'0.5',valueCents:1500});
+ },15000);
+ it('lists the dated gaps of a lot that has no recorded values yet',async()=>{
+  await seed(state=>{state.silver[0].history=[{...state.silver[0].history[0],id:'gap',observedAt:'2026-10-08T16:00:00Z',priceDate:'2026-10-08',valueCents:null}];});
+  await open('silver');const shown=await text('[data-chart=silver-0]');
+  expect(shown).not.toContain('No dated observations yet');expect(shown).toContain('1 dated reading was unavailable');
+  expect(await page.$$eval('[data-chart=silver-0] tbody tr',rows=>rows.map(r=>r.textContent))).toEqual([expect.stringContaining('2026-10-08')]);
+ },15000);
  it('redraws charts at the new width when the screen rotates',async()=>{
   try{await page.setViewport({width:375,height:800});await open('brokerage/robinhood');const before=await page.$eval('.ws-chart svg',svg=>svg.getAttribute('viewBox'));
    await page.setViewport({width:800,height:375});await page.waitForFunction(b=>document.querySelector('.ws-chart svg')?.getAttribute('viewBox')!==b,{timeout:3000},before);
