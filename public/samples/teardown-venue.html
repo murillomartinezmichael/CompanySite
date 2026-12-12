@@ -57,6 +57,7 @@
   a { color: #0f766e; }
   .agency-footer { margin-top: 8px; color: #6b7280; }
 .skip-link{position:absolute;left:-9999px;top:0}.skip-link:focus{left:8px;top:8px;background:#fff;color:#000;padding:8px 12px;z-index:10;outline:3px solid #000}a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.noindex-notice{margin:16px 0;padding:10px 14px;border-left:4px solid #b91c1c;color:#7f1d1d;background:#fef2f2;font-weight:600;font-size:14px}
 .evaluation-notice{margin:16px 0;padding:10px 14px;border:2px dashed #b45309;color:#7c2d12;background:#fffbeb;font-weight:600;font-size:14px}
 @media print{body{padding:0}.skip-link{display:none}.fix-row,.bar-row,.finding,.not-applicable,.screenshot{break-inside:avoid}h2{break-after:avoid}.screenshot{width:fit-content;max-width:100%;margin:16px auto}.screenshot img{width:auto;max-width:100%;max-height:150mm}}
 </style>
@@ -178,8 +179,8 @@
     <div class="fix-row">
       <div class="fix-rank">6</div>
       <div class="fix-body">
-        <div class="fix-title">Too many outside scripts slowing things down<span class="fix-badge high">High impact</span></div>
-        <div class="fix-detail">31 third-party scripts — tracking and widget code from other domains is what&#39;s making the page crawl on a phone</div>
+        <div class="fix-title">Many outside scripts on the page<span class="fix-badge high">High impact</span></div>
+        <div class="fix-detail">31 third-party scripts — tracking and widget code from other domains, each one an extra download on a visitor's phone</div>
         <div class="fix-tip"><b>Fix</b>Remove unused tracking, chat, or widget scripts you no longer need.</div>
       </div>
     </div>
@@ -187,9 +188,9 @@
     <div class="fix-row">
       <div class="fix-rank">7</div>
       <div class="fix-body">
-        <div class="fix-title">Link preview looks broken when shared<span class="fix-badge high">High impact</span></div>
-        <div class="fix-detail">when a happy client shares your site in a community Facebook group, it shows up as a gray blank box instead of your business — free referrals dying on arrival</div>
-        <div class="fix-tip"><b>Fix</b>Add an og:image so the link looks right when pasted into texts or socials.</div>
+        <div class="fix-title">Share image for links is missing, broken or insecure<span class="fix-badge high">High impact</span></div>
+        <div class="fix-detail">no share image (og:image) is set, so when someone shares your site in a text or on social media, the app has to pick a picture itself or show none — the referral may see plain text instead of your work</div>
+        <div class="fix-tip"><b>Fix</b>Set an og:image that loads over https so the link looks right when pasted into texts or socials.</div>
       </div>
     </div>
     
