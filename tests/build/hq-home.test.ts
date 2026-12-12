@@ -11,12 +11,17 @@ describe('m3mm.net is the umbrella hub', () => {
   const websites = read('src/pages/websites.astro');
 
   it('keeps addressable work and roadmap sections while moving the full directory off Home',()=>{expect(home).toContain('id="released"');expect(home).toContain('id="roadmap"');expect(home).toContain('<RedesignProjectSelection/>');expect(home).toContain('href="/projects/"');expect(home).toContain('href="/roadmap/"');expect(home).toContain('href="/roadmaps/infrastructure/"');expect(home).not.toContain('<RoadmapStage');});
-  it('keeps one authoritative public release registry for the directory and roadmap',()=>{expect(read('src/config/public-projects.ts')).toContain('PUBLIC_PROJECTS=DROPS.map');expect(read('src/pages/projects/index.astro')).toContain('PUBLIC_PROJECTS.map');expect(DROPS).toHaveLength(20);expect(LAUNCH_STATS.released).toBe(2);expect(LAUNCH_STATS.next).toBe(0);expect(LAUNCH_STATS.testing).toBe(4);});
+  it('keeps one authoritative public release registry for the directory and roadmap',()=>{expect(read('src/config/public-projects.ts')).toContain('PUBLIC_PROJECTS=DROPS.map');expect(read('src/pages/projects/index.astro')).toContain('PUBLIC_PROJECTS.map');expect(DROPS).toHaveLength(20);expect(LAUNCH_STATS.released).toBe(2);expect(LAUNCH_STATS.next).toBe(1);expect(LAUNCH_STATS.testing).toBe(4);});
 
   it('pins the public launch truth Michael chose', () => {
     // 2026-12-10: Michael declared AriesOutdoorLiving out; V2 is the release, not a separate drop.
     expect(DROPS.filter((drop) => drop.status === 'released').map((drop) => drop.name)).toEqual(['M3MM Hub', 'AriesOutdoorLiving']);
-    expect(DROPS.find((drop) => drop.status === 'next')).toBeUndefined();
+    // 2026-12-11: Michael chose Teardown (formerly listed as SiteAudit) as the next official release.
+    expect(DROPS.filter((drop) => drop.status === 'next').map((drop) => drop.name)).toEqual(['Teardown']);
+    expect(DROPS.find((drop) => drop.name === 'SiteAudit')).toBeUndefined();
+    const teardown = DROPS.find((drop) => drop.name === 'Teardown')!;
+    expect(teardown.blurb).not.toMatch(/claude|tiktok|ai-drafted|ai-powered/i);  // the product has no AI and no TikTok script
+    expect(teardown.year).not.toMatch(/^\d{4}$/);  // no release date is promised
     expect(DROPS.filter((drop) => /aries/i.test(drop.name))).toHaveLength(1);
     expect(DROPS.filter((drop) => drop.status === 'testing').map((drop) => drop.name)).toEqual([
       'M3MM Websites',
@@ -85,6 +90,11 @@ describe('AriesOutdoorLiving release (2026-12-10)', () => {
     expect(redirects).toMatch(/^\/projects\/ariesoutdoorliving-v2\/ \/projects\/ariesoutdoorliving\/ 301$/m);
     expect(redirects).toMatch(/^\/projects\/ariesoutdoorliving-v2 \/projects\/ariesoutdoorliving\/ 301$/m);
     expect(read('public/sitemap.xml')).not.toContain('ariesoutdoorliving-v2');
+    // SiteAudit was renamed Teardown (2026-12-11): the old project page keeps working.
+    expect(redirects).toMatch(/^\/projects\/siteaudit\/ \/projects\/teardown\/ 301$/m);
+    expect(redirects).toMatch(/^\/projects\/siteaudit \/projects\/teardown\/ 301$/m);
+    expect(read('public/sitemap.xml')).not.toContain('/projects/siteaudit/');
+    expect(read('public/sitemap.xml')).toContain('/projects/teardown/');
   });
   it('shows what the V2 release added where the case study is rendered', () => {
     for (const page of ['dist/websites/index.html', 'dist/projects/ariesoutdoorliving/index.html']) {

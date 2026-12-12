@@ -61,6 +61,17 @@ export const DROPS: Drop[] = [
     category: 'Client work',
   },
   {
+    name: 'Teardown',
+    blurb: 'Next official release. Give it any website and get a branded one-page report: 30 checks measured in a real phone-size browser, a letter grade and a fix list ranked by what it costs in inquiries. No AI guesswork: a check that cannot run is marked unknown and never lowers the grade.',
+    quarter: 'Next official release',
+    dateLabel: 'NEXT',
+    year: 'Date TBA',
+    date: '2026-12-11',
+    url: '/samples/teardown-report.html',
+    status: 'next',
+    category: 'Product',
+  },
+  {
     name: 'M3MM Websites',
     blurb: 'The website-services department is deployed for testing: client work, bounded pricing, free site reviews, and the intake path for businesses ready to build.',
     quarter: 'Preview lab — deployed for testing',
@@ -130,15 +141,6 @@ export const DROPS: Drop[] = [
     dateLabel: 'OCT 27',
     year: '2026',
     date: '2026-10-27',
-    status: 'upcoming',
-  },
-  {
-    name: 'SiteAudit',
-    blurb: 'Give it any URL, get a scorecard + DM-ready free-review bullets + a TikTok teardown script. Playwright + deterministic scoring, Claude-drafted commentary.',
-    quarter: 'Q4 2026',
-    dateLabel: 'NOV 10',
-    year: '2026',
-    date: '2026-11-10',
     status: 'upcoming',
   },
   {

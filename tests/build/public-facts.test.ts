@@ -83,7 +83,8 @@ it('resolves published project links to registry pages and labels featured proje
   for (const card of featured) {
     const slug = card.match(/href="\/projects\/([^"/]+)\/?"/)![1];
     const project = registry.get(slug)!;
-    expect(card).toContain(`<h3>${project.name}</h3>`);
+    const html = project.name.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/'/g, '&#39;');  // as Astro escapes it
+    expect(card).toContain(`<h3>${html}</h3>`);
     expect(card).toContain(`data-status="${project.status}">${statusLabel(project.status)}</span>`);
   }
 });
