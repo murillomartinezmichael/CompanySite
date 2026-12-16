@@ -19,7 +19,7 @@ const silentReelVerified = createHash('sha256')
   .update(await readFile(join(DIST, 'videos/aries-scroll-v2.mp4'))).digest('hex')
   === '0f42c469c7cb916dc956075ea299b251b70b2825fad5dcfc831fb853adc8ad2c';
 
-const ROUTES = ['/', '/roadmap/', '/websites/', '/compare/website-options/',
+const ROUTES = ['/', '/process/', '/roadmap/', '/websites/', '/compare/website-options/',
   '/audit/', '/start/', '/start/thanks/', '/thanks/', '/resume/', '/policies/',
   '/accessibility/', '/roadmap/thanks/', '/for/construction/', '/for/home-services/', '/for/outdoor-living/', '/for/roofing/', '/for/landscaping/', '/for/hvac/', '/services/', '/projects/', '/roadmaps/', '/about/', '/contact/', '/roadmaps/infrastructure/', '/roadmaps/infrastructure/hardware/'];
 const VIEWPORTS = [
@@ -112,6 +112,17 @@ const browser = await puppeteer.launch({
 
 let failures = 0;
 const evidence = [];
+// Axe can miss fully transparent reading content. Check the actual painted
+// state, including invisible ancestors, on both sides of enhancement.
+async function checkReadingContent(page, route) {
+  const hidden = await page.evaluate(() => {
+    const targets = document.querySelectorAll('main .reveal, main .project-story, #released, #roadmap, #intake');
+    return [...targets].filter(el => !el.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+      .map(el => el.id || el.className);
+  });
+  if (hidden.length) throw new Error(`${route}: hidden reading content: ${hidden.join(', ')}`);
+}
+
 const artifacts = join(ROOT, 'output', 'design-qa');
 await mkdir(artifacts, { recursive: true });
 try {
@@ -141,6 +152,7 @@ try {
       await page.goto(`${origin}${route}`, { waitUntil: 'networkidle0' });
       await page.evaluate(() => document.fonts.ready);
       if (!(await page.$(heading))) throw new Error(`Expected ${route}, not a fallback`);
+      await checkReadingContent(page, route);
       const emailLinksWork = await page.evaluate(() => {
         const footerEmail = document.querySelector('[data-cta="footer-email"]');
         const urgentEmail = document.querySelector('[data-cta="thanks-urgent-email"]');
@@ -273,6 +285,7 @@ try {
   noScript.on('request', req => req.url().startsWith(origin) || req.url().startsWith('data:') ? req.continue() : req.abort());
   for (const route of ROUTES) {
     await noScript.goto(origin + route, { waitUntil: 'networkidle0' });
+    await checkReadingContent(noScript, route);
     const noScriptNavigation = await noScript.evaluate(() => {
       const nav = document.querySelector('nav[aria-label="Primary"]');
       return nav && nav.querySelectorAll('a').length >= 3 && [...nav.querySelectorAll('a')].every(a => {

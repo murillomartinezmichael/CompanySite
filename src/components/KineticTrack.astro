@@ -6,7 +6,7 @@ const trails = Array.from({ length: 24 }, (_, i) => {
   const points = Array.from({ length: 100 }, (_, n) => {
     const r = 18 + n * 1.7;
     const a = n / 100 * 4.5 + i / 24 * Math.PI * 2;
-    return `${n ? 'L' : 'M'}${250 + Math.cos(a) * r},${230 + Math.sin(a) * r * .65}`;
+    return `${n ? 'L' : 'M'}${(250 + Math.cos(a) * r).toFixed(1)},${(230 + Math.sin(a) * r * .65).toFixed(1)}`;
   });
   return points.join(' ');
 });

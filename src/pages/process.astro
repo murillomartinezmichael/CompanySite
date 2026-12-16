@@ -207,16 +207,11 @@ import Footer from '@/components/Footer.astro';
     grid-template-columns: auto 1fr;
     gap: 2rem;
     padding: 2rem;
-    background: linear-gradient(180deg, theme('colors.ink.panel') 0%, theme('colors.ink.soft') 100%);
+    background: theme('colors.ink.soft');
     border: 1px solid theme('colors.ink.line');
     border-radius: theme('borderRadius.hq-panel');
-    transition: transform 0.3s ease, border-color 0.3s ease;
   }
 
-  .phase-card:hover {
-    transform: translateY(-2px);
-    border-color: theme('colors.clay.DEFAULT');
-  }
 
   .phase-number {
     font-size: 3rem;

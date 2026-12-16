@@ -48,8 +48,8 @@ const steps = [
     </div>
 
     <div class="mt-14 space-y-8">
-      {steps.map((step, i) => (
-        <div class="process-step reveal" style={{ '--delay': `${i * 100}ms` }}>
+      {steps.map((step) => (
+        <div class="process-step reveal">
           <div class="process-number mono text-clay">{step.number}</div>
           <div class="process-content">
             <h3 class="font-display text-2xl font-medium text-bone sm:text-3xl">{step.title}</h3>
@@ -85,16 +85,11 @@ const steps = [
     gap: 1.5rem;
     align-items: start;
     padding: 2rem;
-    background: linear-gradient(180deg, theme('colors.ink.panel') 0%, theme('colors.ink.soft') 100%);
+    background: theme('colors.ink.soft');
     border: 1px solid theme('colors.ink.line');
     border-radius: theme('borderRadius.hq-panel');
-    transition: transform 0.3s ease, border-color 0.3s ease;
   }
 
-  .process-step:hover {
-    transform: translateY(-2px);
-    border-color: theme('colors.clay.DEFAULT');
-  }
 
   .process-number {
     font-size: 2rem;

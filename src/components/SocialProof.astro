@@ -35,8 +35,8 @@ const testimonials = [
 
     <!-- Metrics Grid -->
     <div class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4 reveal">
-      {metrics.map((metric, i) => (
-        <div class="metric-card" style={{ '--delay': `${i * 100}ms` }}>
+      {metrics.map((metric) => (
+        <div class="metric-card">
           <div class="metric-value mono text-clay">{metric.value}</div>
           <div class="metric-label text-bone-dim">{metric.label}</div>
         </div>
@@ -45,8 +45,8 @@ const testimonials = [
 
     <!-- Testimonials -->
     <div class="mt-16 space-y-8">
-      {testimonials.map((testimonial, i) => (
-        <div class="testimonial-card reveal" style={{ '--delay': `${(i + 4) * 100}ms` }}>
+      {testimonials.map((testimonial) => (
+        <div class="testimonial-card reveal">
           <div class="testimonial-header">
             <span class="testimonial-client mono text-clay">{testimonial.client}</span>
             <span class="testimonial-result text-bone-muted">{testimonial.result}</span>
@@ -74,17 +74,12 @@ const testimonials = [
 <style>
   .metric-card {
     padding: 1.5rem;
-    background: linear-gradient(180deg, theme('colors.ink.panel') 0%, theme('colors.ink.soft') 100%);
+    background: theme('colors.ink.soft');
     border: 1px solid theme('colors.ink.line');
     border-radius: theme('borderRadius.hq-panel');
     text-align: center;
-    transition: transform 0.3s ease, border-color 0.3s ease;
   }
 
-  .metric-card:hover {
-    transform: translateY(-2px);
-    border-color: theme('colors.clay.DEFAULT');
-  }
 
   .metric-value {
     font-size: 2rem;
@@ -99,7 +94,7 @@ const testimonials = [
 
   .testimonial-card {
     padding: 2rem;
-    background: linear-gradient(180deg, theme('colors.ink.panel') 0%, theme('colors.ink.soft') 100%);
+    background: theme('colors.ink.soft');
     border: 1px solid theme('colors.ink.line');
     border-radius: theme('borderRadius.hq-panel');
     border-left: 3px solid theme('colors.clay.DEFAULT');

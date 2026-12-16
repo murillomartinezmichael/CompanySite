@@ -49,8 +49,8 @@ const steps = [
 
     <div class="mt-14">
       <div class="process-timeline">
-        {steps.map((step, i) => (
-          <div class="timeline-step reveal" style={{ '--delay': `${i * 150}ms` }}>
+        {steps.map((step) => (
+          <div class="timeline-step reveal">
             <div class="timeline-number mono text-clay">{step.number}</div>
             <div class="timeline-content">
               <h3 class="font-display text-2xl font-medium text-bone sm:text-3xl">{step.title}</h3>
@@ -90,7 +90,7 @@ const steps = [
     top: 0;
     bottom: 0;
     width: 2px;
-    background: linear-gradient(180deg, theme('colors.clay.DEFAULT') 0%, theme('colors.ink.line') 100%);
+    background: theme('colors.ink.soft');
   }
 
   .timeline-step {
@@ -121,17 +121,12 @@ const steps = [
   }
 
   .timeline-content {
-    background: linear-gradient(180deg, theme('colors.ink.panel') 0%, theme('colors.ink.soft') 100%);
+    background: theme('colors.ink.soft');
     border: 1px solid theme('colors.ink.line');
     border-radius: theme('borderRadius.hq-panel');
     padding: 2rem;
-    transition: transform 0.3s ease, border-color 0.3s ease;
   }
 
-  .timeline-content:hover {
-    transform: translateX(4px);
-    border-color: theme('colors.clay.DEFAULT');
-  }
 
   .timeline-meta {
     display: flex;
