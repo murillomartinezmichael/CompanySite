@@ -10,6 +10,12 @@ export function wireReveals() {
     return;
   }
 
+  // Sections already on screen stay put; the rest hide now and fade in as they're reached.
+  targets.forEach((el) => {
+    if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('is-visible');
+  });
+  document.documentElement.classList.add('reveals-on');
+
   const io = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {

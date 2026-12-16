@@ -15,12 +15,9 @@ const {
 ---
 
 <section class="sales-hero page-intro container-page m3-hero section-depth">
-  <div class="m3-hero-visual" data-kinetic>
-    <canvas id="kinetic-track-websites" class="kinetic-canvas" aria-hidden="true"></canvas>
-  </div>
   <div class="hero-content reveal" data-reveal="slide-up">
     <p class="m3-eyebrow"><span class="mono">&lt;websites&gt;</span> {eyebrow}</p>
-    <h1>Websites that<br/><span class="highlight-gradient">get you customers.</span></h1>
+    <h1>Websites that<br/><span class="highlight-accent">get you customers.</span></h1>
     <p class="m3-lede">A clear offer, credible work and an obvious next step. One engineer scopes the site, builds it and hands over the code—without an agency layer in between.</p>
     <div class="m3-actions">
       <a href={ctaHref} class="m3-button primary" data-cta="hero-review" data-section={source} data-intent="book:free-review">{ctaLabel} →</a>
@@ -55,12 +52,7 @@ const {
     font-weight: 600;
   }
 
-  .highlight-gradient {
-    background: linear-gradient(135deg, theme('colors.clay.DEFAULT') 0%, theme('colors.electric.DEFAULT') 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
+  .highlight-accent { color: theme('colors.clay.DEFAULT'); }
 
   .hero-content {
     position: relative;

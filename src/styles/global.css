@@ -120,10 +120,13 @@
   }
 
   /* Content stays visible with scripts blocked, slow or disabled. Motion belongs
-     to the hero sculpture, not every reading section. */
-  .reveal {
+     to the hero sculpture, not every reading section. lib/reveal.ts sets
+     .reveals-on once it is running; until then nothing is hidden. */
+  .reveals-on .reveal:not(.is-visible) {
     opacity: 0;
     transform: translateY(20px);
+  }
+  .reveal {
     transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
   }
   .reveal.is-visible {
@@ -132,28 +135,28 @@
   }
 
   /* Animation variants */
-  .reveal.slide-left {
+  .reveals-on .reveal.slide-left:not(.is-visible) {
     transform: translateX(-20px);
   }
   .reveal.slide-left.is-visible {
     transform: translateX(0);
   }
 
-  .reveal.slide-right {
+  .reveals-on .reveal.slide-right:not(.is-visible) {
     transform: translateX(20px);
   }
   .reveal.slide-right.is-visible {
     transform: translateX(0);
   }
 
-  .reveal.scale-up {
+  .reveals-on .reveal.scale-up:not(.is-visible) {
     transform: scale(0.95);
   }
   .reveal.scale-up.is-visible {
     transform: scale(1);
   }
 
-  .reveal.fade-in {
+  .reveals-on .reveal.fade-in:not(.is-visible) {
     transform: none;
   }
   .reveal.fade-in.is-visible {
@@ -328,17 +331,6 @@ img[src="/official-logo.png"], img[src="/official-logo-192.png"] { object-fit: c
   position: relative;
   overflow: hidden;
 }
-.btn-primary::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, transparent 50%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-.btn-primary:hover::after {
-  opacity: 1;
-}
 
 /* Smoother text transitions */
 .text-transition {
@@ -348,14 +340,6 @@ img[src="/official-logo.png"], img[src="/official-logo-192.png"] { object-fit: c
 /* Section gradient overlay for depth */
 .section-depth {
   position: relative;
-}
-.section-depth::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at top, theme('colors.clay.DEFAULT') 0%, transparent 50%);
-  opacity: 0.03;
-  pointer-events: none;
 }
 
 /* Enhance existing m3-card with improved depth and motion */
@@ -367,22 +351,10 @@ img[src="/official-logo.png"], img[src="/official-logo-192.png"] { object-fit: c
   position: relative;
   overflow: hidden;
 }
-.m3-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, theme('colors.clay.DEFAULT') 0%, transparent 50%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
 .m3-card:hover {
   transform: translateY(-4px);
   border-color: theme('colors.clay.DEFAULT');
   box-shadow: 0 20px 40px -12px rgba(255, 255, 255, 0.08);
-}
-.m3-card:hover::before {
-  opacity: 0.03;
 }
 
 /* Stagger animations for grid items */
@@ -391,11 +363,10 @@ img[src="/official-logo.png"], img[src="/official-logo-192.png"] { object-fit: c
   gap: 1.5rem;
 }
 .m3-grid .m3-card {
-  opacity: 0;
-  transform: translateY(20px);
   transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.m3-grid .m3-card.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+/* Cards wait with their section; a card outside a .reveal is never hidden. */
+.reveals-on .reveal:not(.is-visible) .m3-card {
+  opacity: 0;
+  transform: translateY(20px);
 }
