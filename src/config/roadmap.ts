@@ -67,7 +67,7 @@ export const DROPS: Drop[] = [
     dateLabel: 'NEXT',
     year: 'Date TBA',
     date: '2026-12-11',
-    url: '/samples/teardown-report.html',
+    url: '/teardown/',
     status: 'next',
     category: 'Product',
   },
