@@ -1,0 +1,90 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { TEARDOWN } from '@/config/teardown';
+
+const samples = [
+  { href: '/samples/teardown-local.html', label: 'Trades and home services', cta: 'local' },
+  { href: '/samples/teardown-health.html', label: 'Dentists and clinics', cta: 'health' },
+  { href: '/samples/teardown-venue.html', label: 'Restaurants, salons and shops', cta: 'venue' },
+  { href: '/samples/teardown-professional.html', label: 'Professional services and B2B', cta: 'professional' },
+];
+---
+
+<Layout title="Teardown: website audit reports under your brand — M3MM"
+  description="Turn any website into a one-page report with your logo: 30 checks in a real phone-size browser, a letter grade and a ranked fix list. Runs on your computer."
+  path="/teardown"
+  breadcrumbs={[{ name: 'M3MM', url: '/' }, { name: 'Teardown', url: '/teardown/' }]}>
+  <Header slot="header" minimal={true} path="/teardown" />
+  <article class="product container-page" aria-labelledby="teardown-heading">
+    <p class="meta">For web agencies and freelancers</p>
+    <h1 id="teardown-heading">Website audits with your name on them</h1>
+    <p class="lede">Give Teardown a web address. It opens the page in a real phone-size browser, runs 30 checks and writes a one-page report in your colors, with a letter grade and the fixes ranked by impact.</p>
+    <div class="actions">
+      {TEARDOWN.checkoutUrl
+        ? <a class="primary" href={TEARDOWN.checkoutUrl} data-cta="teardown-buy" data-section="teardown-hero" data-intent="product:teardown">Subscribe for ${TEARDOWN.priceUsdPerMonth} a month</a>
+        : <a class="primary" href="/contact/#intake" data-cta="teardown-ask" data-section="teardown-hero" data-intent="product:teardown">Ask about Teardown</a>}
+      <a href="/samples/teardown-report.html" data-cta="teardown-sample" data-section="teardown-hero" data-intent="product:teardown">See a sample report</a>
+    </div>
+
+    <section aria-labelledby="does-heading">
+      <h2 id="does-heading">What you get</h2>
+      <ul>
+        <li><strong>Your brand.</strong> Your name, logo, colors and contact details, as a web page or PDF.</li>
+        <li><strong>Plain findings.</strong> Can a visitor see the phone number, tap the button and fill in the form? How long does the page take to load?</li>
+        <li><strong>Honest gaps.</strong> A check that can’t run is marked unknown and never lowers the grade.</li>
+        <li><strong>Whole lists.</strong> Audit a file of addresses in one run and get a summary, worst grade first.</li>
+        <li><strong>No per-report cost.</strong> It runs on your computer, and the reports and the addresses you check aren’t sent to us.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="samples-heading">
+      <h2 id="samples-heading">Samples by type of business</h2>
+      <p>The businesses are made up. The reports come from the real tool.</p>
+      <ul>
+        {samples.map(s => <li><a href={s.href} data-cta={`teardown-sample-${s.cta}`} data-section="teardown-samples" data-intent="product:teardown">{s.label}</a></li>)}
+      </ul>
+    </section>
+
+    <section aria-labelledby="limits-heading">
+      <h2 id="limits-heading">What it doesn’t do</h2>
+      <ul>
+        <li>It checks one page at phone size, usually the homepage. It doesn’t crawl the whole site or check desktop layouts.</li>
+        <li>It doesn’t measure search rankings or promise more leads.</li>
+        <li>It won’t work around logins or bot protection.</li>
+        <li>Websites vary, so read each report before you send it.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="price-heading">
+      <h2 id="price-heading">${TEARDOWN.priceUsdPerMonth} a month</h2>
+      <p>One license covers everyone in your organization, with no limit on reports. Cancel any time. If it isn’t for you, ask within {TEARDOWN.refundDays} days of your first payment for a full refund.</p>
+      <p>You need Python 3.11 or newer on Windows, macOS or Linux, and you run it from a terminal. Your license key and a setup guide arrive by email, sent by a person, so allow a little time after you pay.</p>
+    </section>
+  </article>
+  <Footer slot="footer" path="/teardown" />
+</Layout>
+
+<style>
+  :global(body:has(.product)) { background: theme('colors.ink.DEFAULT'); }
+  :global(body:has(.product) footer) { padding-bottom: 5rem; }
+  .product { padding-block: theme('spacing.hq-section'); overflow-wrap: anywhere; }
+  .product h1 { @apply text-hq-hero; max-width: 18ch; margin-block: 1.5rem; }
+  .product h2 { @apply text-hq-section; max-width: 26ch; margin-bottom: 1.5rem; }
+  .product p, .product li { color: theme('colors.bone.dim'); line-height: 1.65; max-width: 70ch; }
+  .product p + p { margin-top: 1rem; }
+  .product .lede { @apply text-hq-lede; max-width: 56ch; }
+  .product .meta { @apply text-hq-small; }
+  .product > section { margin-top: theme('spacing.hq-section'); }
+  .product ul { list-style: disc; padding-left: 1.5rem; margin-block: 1.5rem; }
+  .product li + li { margin-top: .75rem; }
+  .product strong { color: theme('colors.bone.DEFAULT'); font-weight: 600; }
+  .product a { color: theme('colors.clay.DEFAULT'); text-decoration: underline; text-underline-offset: .25em; }
+  .product a:hover { color: theme('colors.clay.glow'); }
+  .product li a { display: inline-flex; align-items: center; min-height: 3rem; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 2rem; }
+  .actions a { display: inline-flex; align-items: center; min-height: 3rem; }
+  .actions .primary { background: theme('colors.clay.DEFAULT'); color: theme('colors.ink.DEFAULT'); padding: .75rem 1.25rem; border-radius: theme('borderRadius.hq-control'); font-weight: 600; text-decoration: none; }
+  .actions .primary:hover { background: theme('colors.clay.glow'); color: theme('colors.ink.DEFAULT'); }
+</style>

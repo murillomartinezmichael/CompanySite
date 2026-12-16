@@ -62,6 +62,7 @@ const PAGE_EXPECTATIONS: ReadonlyArray<{
   { file: 'src/pages/for/outdoor-living.astro', path: '/for/outdoor-living' },
   { file: 'src/pages/for/roofing.astro', path: '/for/roofing' },
   { file: 'src/pages/start/thanks.astro', path: '/start/thanks', noindex: true },
+  { file: 'src/pages/teardown.astro', path: '/teardown' },
   // A roadmap subscriber gets its own receipt: /thanks promises a recorded
   // video teardown, which is false for a follow request. noindex for the same
   // reason as every other receipt -- it eats crawl budget on a dead-end page.
