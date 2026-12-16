@@ -1,0 +1,131 @@
+---
+
+const metrics = [
+  { value: '10+', label: 'Sites deployed' },
+  { value: '3 days', label: 'Avg time to first quote' },
+  { value: '100%', label: 'Code ownership' },
+  { value: '2024', label: 'Founded' }
+];
+
+const testimonials = [
+  {
+    client: 'Aries Outdoor Living',
+    quote: 'Michael delivered exactly what we needed - a professional site that converts visitors into actual leads. The handoff was seamless.',
+    result: 'First quote request 3 days after launch'
+  },
+  {
+    client: 'Big 7 Construction',
+    quote: 'Working with one engineer instead of an agency made everything faster. No middlemen, no confusion, just results.',
+    result: 'Test deployment built and live'
+  }
+];
+---
+
+<section class="social-proof-section py-hq-section" aria-labelledby="social-proof-title">
+  <div class="container-page">
+    <div class="reveal max-w-2xl">
+      <div class="mb-6 flex items-center gap-3">
+        <span class="hairline"></span>
+        <p class="kicker mono">Trusted by Atlanta businesses</p>
+      </div>
+      <h2 id="social-proof-title" class="text-display-lg">
+        <span class="highlight-yellow"><span class="fg">Real results.</span></span> <span class="text-bone-dim">No fluff.</span>
+      </h2>
+    </div>
+
+    <!-- Metrics Grid -->
+    <div class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4 reveal">
+      {metrics.map((metric, i) => (
+        <div class="metric-card" style={{ '--delay': `${i * 100}ms` }}>
+          <div class="metric-value mono text-clay">{metric.value}</div>
+          <div class="metric-label text-bone-dim">{metric.label}</div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Testimonials -->
+    <div class="mt-16 space-y-8">
+      {testimonials.map((testimonial, i) => (
+        <div class="testimonial-card reveal" style={{ '--delay': `${(i + 4) * 100}ms` }}>
+          <div class="testimonial-header">
+            <span class="testimonial-client mono text-clay">{testimonial.client}</span>
+            <span class="testimonial-result text-bone-muted">{testimonial.result}</span>
+          </div>
+          <p class="testimonial-quote text-bone">"{testimonial.quote}"</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Trust badges -->
+    <div class="mt-12 flex flex-wrap gap-4 text-sm text-bone-muted reveal">
+      <div class="trust-badge">
+        <span class="mono">✓</span> <span>Response time under 24 hours</span>
+      </div>
+      <div class="trust-badge">
+        <span class="mono">✓</span> <span>100% code ownership</span>
+      </div>
+      <div class="trust-badge">
+        <span class="mono">✓</span> <span>No vendor lock-in</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .metric-card {
+    padding: 1.5rem;
+    background: linear-gradient(180deg, theme('colors.ink.panel') 0%, theme('colors.ink.soft') 100%);
+    border: 1px solid theme('colors.ink.line');
+    border-radius: theme('borderRadius.hq-panel');
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .metric-card:hover {
+    transform: translateY(-2px);
+    border-color: theme('colors.clay.DEFAULT');
+  }
+
+  .metric-value {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .metric-label {
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+  }
+
+  .testimonial-card {
+    padding: 2rem;
+    background: linear-gradient(180deg, theme('colors.ink.panel') 0%, theme('colors.ink.soft') 100%);
+    border: 1px solid theme('colors.ink.line');
+    border-radius: theme('borderRadius.hq-panel');
+    border-left: 3px solid theme('colors.clay.DEFAULT');
+  }
+
+  .testimonial-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .testimonial-quote {
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  .trust-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .trust-badge .mono {
+    color: theme('colors.clay.DEFAULT');
+    font-weight: 700;
+  }
+</style>
