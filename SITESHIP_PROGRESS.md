@@ -11,15 +11,16 @@
 - ✅ Phase 1.1: Process section (4-step timeline with timeframes and deliverables) - commit 8ad6645
 - ✅ Phase 1.2: Social Proof section (metrics, testimonials, trust badges) - commit ff8f9d8
 
+### Phase 2: /websites - Revenue Funnel
+- ✅ Phase 2.1: Website-specific process section (after TwoDoor, before Proof) - commit 46bc1b1
+- ✅ Phase 2.2: Enhanced case study cards with visual impact (reveal animations, enhanced borders, box-shadow) - commit 73349ca
+- ✅ Phase 2.3: FAQ already positioned correctly before Intake (no changes needed)
+
+### Phase 3: New Sections/Pages
+- ✅ Phase 3.1: Dedicated /process page with deep-dive process explanation and responsibilities section - commit e245909
+
 ### Phase 4: Visual Impact System
 - ✅ Phase 4.1: Animation library enhancements (slide-left, slide-right, scale-up, fade-in, stagger support) - commit aebbefa
-
----
-
-## In Progress
-
-### Phase 2: /websites - Revenue Funnel
-- 🔄 Phase 2.1: Website-specific process section (after TwoDoor, before Proof)
 
 ---
 
@@ -30,21 +31,18 @@
 - Gradient mesh background (subtle)
 - Better mobile animation performance
 
-### Phase 2.2: Enhance Case Studies
-- More visual impact on case study cards
-- Before/after comparison (if available)
-- Process summary (how we solved it)
-- Outcome metrics (traffic, leads, time to quote)
+### Phase 3.2: /case-studies page
+- All case studies in one place
+- Filter by industry/size
+- Before/after gallery
+- Client testimonials
+- Outcomes dashboard
 
-### Phase 2.3: FAQ above Intake
-- Top 5 questions from actual prospects
-- Accordion-style expand/collapse
-- "Have a different question?" link to contact
-
-### Phase 3: New Sections/Pages
-- Phase 3.1: Dedicated /process page
-- Phase 3.2: /case-studies page
-- Phase 3.3: Enhance /contact page
+### Phase 3.3: Enhance /contact page
+- Multiple contact methods (email, phone, Cal.com)
+- Response time expectations
+- What to include in your message
+- Alternative intake (schedule a call vs send details)
 
 ### Phase 4.2: Visual Elements
 - Gradient mesh backgrounds
