@@ -121,44 +121,7 @@
 
   /* Content stays visible with scripts blocked, slow or disabled. Motion belongs
      to the hero sculpture, not every reading section. */
-  .reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-  .reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Animation variants */
-  .reveal.slide-left {
-    transform: translateX(-20px);
-  }
-  .reveal.slide-left.is-visible {
-    transform: translateX(0);
-  }
-
-  .reveal.slide-right {
-    transform: translateX(20px);
-  }
-  .reveal.slide-right.is-visible {
-    transform: translateX(0);
-  }
-
-  .reveal.scale-up {
-    transform: scale(0.95);
-  }
-  .reveal.scale-up.is-visible {
-    transform: scale(1);
-  }
-
-  .reveal.fade-in {
-    transform: none;
-  }
-  .reveal.fade-in.is-visible {
-    transform: none;
-  }
+  .reveal, .reveal.is-visible { opacity: 1; transform: none; }
 
   /* Hero/headline accent word — plain accent color + weight, no
      background box or glitch. Restrained; the SVG underline drawn in

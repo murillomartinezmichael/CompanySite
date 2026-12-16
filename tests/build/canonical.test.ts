@@ -38,6 +38,7 @@ const PAGE_EXPECTATIONS: ReadonlyArray<{
   noindex?: boolean;
 }> = [
   { file: 'src/pages/about.astro', path: '/about' },
+  { file: 'src/pages/process.astro', path: '/process' },
   { file: 'src/pages/contact.astro', path: '/contact' },
   { file: 'src/pages/services.astro', path: '/services' },
   { file: 'src/pages/projects/index.astro', path: '/projects' },

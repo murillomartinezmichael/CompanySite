@@ -31,12 +31,21 @@ describe('servedPath', () => {
 });
 
 describe('built canonical + og:url', () => {
-  const files = pages(dist).filter((f) => !/\/(workspace|investors|samples)\//.test(f));
+  // Match URL segments on Windows too. Private shells must never advertise
+  // a public canonical, while every public directory retains both assertions.
+  const routeFor = (file: string) => '/' + relative(dist, file).replace(/\\/g, '/').replace(/index\.html$/, '');
+  const all = pages(dist);
+  const files = all.filter((file) => !/^\/(workspace|investors|samples)\//.test(routeFor(file)));
+  for (const file of all.filter((f) => /^\/(workspace|investors)\//.test(routeFor(f)))) {
+    it(`${routeFor(file)} stays outside the public canonical set`, () => {
+      expect(readFileSync(file, 'utf8')).not.toMatch(/<link[^>]+rel="canonical"/i);
+    });
+  }
 
   it('finds the public pages', () => expect(files.length).toBeGreaterThan(40));
 
   for (const file of files) {
-    const route = '/' + relative(dist, file).replace(/\\/g, '/').replace(/index\.html$/, '');
+    const route = routeFor(file);
     it(`${route} canonical is the served (trailing-slash) URL`, () => {
       const html = readFileSync(file, 'utf8');
       const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];

@@ -25,6 +25,8 @@ export function wireMotion() {
     render();
   }));
   query.addEventListener('change', render);
+  render();
+  if (!('IntersectionObserver' in window)) return;
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       const el = entry.target as HTMLElement;
@@ -33,5 +35,4 @@ export function wireMotion() {
     });
   });
   document.querySelectorAll('[data-kinetic]').forEach(el => observer.observe(el));
-  render();
 }
