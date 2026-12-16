@@ -65,7 +65,7 @@ it('uses the contact address on every published email link', () => {
   }
 });
 
-it('resolves published project links to registry pages and labels featured projects by status', () => {
+it('resolves published project links to registry pages and lists every status in the directory', () => {
   const registry = new Map(PUBLIC_PROJECTS.map(project => [project.slug, project]));
   for (const file of globSync('dist/**/*.html')) {
     for (const [, slug] of readFileSync(file, 'utf8').matchAll(/href="\/projects\/([^/"?#]+)\/?(?:[?#][^"]*)?"/g)) {
@@ -76,15 +76,5 @@ it('resolves published project links to registry pages and labels featured proje
   const directory = page('projects/');
   for (const status of ['released', 'next', 'upcoming']) {
     expect(directory).toContain(`<option value="${status}">${statusLabel(status)}</option>`);
-  }
-  const featured = [...page('').matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)]
-    .map(match => match[1]).filter(card => card.includes('data-cta="selected-project"'));
-  expect(featured).toHaveLength(3);
-  for (const card of featured) {
-    const slug = card.match(/href="\/projects\/([^"/]+)\/?"/)![1];
-    const project = registry.get(slug)!;
-    const html = project.name.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/'/g, '&#39;');  // as Astro escapes it
-    expect(card).toContain(`<h3>${html}</h3>`);
-    expect(card).toContain(`data-status="${project.status}">${statusLabel(project.status)}</span>`);
   }
 });

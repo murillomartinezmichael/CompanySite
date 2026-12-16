@@ -49,6 +49,8 @@ const NAV_ONLY_CTAS: ReadonlySet<string> = new Set([
   'home-services-verify-license',
   'outdoor-living-verify-license',
   'landscaping-license-guide',
+  'website-process-full', // Websites process steps: opens /process/, not a form submission.
+  'process-learn-more', // Websites process steps: opens /process/, not a form submission.
   'footer-home', // Redesign: route/section navigation, not a form submission.
   'footer-services', // Redesign: route/section navigation, not a form submission.
   'footer-projects', // Redesign: route/section navigation, not a form submission.
@@ -74,7 +76,6 @@ const NAV_ONLY_CTAS: ReadonlySet<string> = new Set([
   'contact-services', // Redesign: route/section navigation, not a form submission.
   'home-start', // Redesign: route/section navigation, not a form submission.
   'home-services', // Redesign: route/section navigation, not a form submission.
-  'home-all-projects', // Redesign: route/section navigation, not a form submission.
   'home-infrastructure', // Redesign: route/section navigation, not a form submission.
   'infra-project-track', // Redesign: route/section navigation, not a form submission.
   'infra-back-roadmaps', // Redesign: route/section navigation, not a form submission.
