@@ -1,3 +1,4 @@
+import { drawKnot } from './orbitKnot';
 /** Decorative, deterministic light field. No external assets or render library. */
 type Point = { x: number; y: number; z: number; size: number; tone: number; alpha: number };
 export function createOrbitalField(host: HTMLElement) {
@@ -12,7 +13,7 @@ export function createOrbitalField(host: HTMLElement) {
   let additive = true;
   const readColors = () => {
     const style = getComputedStyle(host);
-    colors = ['--orbit-blue', '--orbit-lime', '--orbit-white'].map(key => style.getPropertyValue(key).trim());
+    colors = ['--orbit-blue', '--orbit-lime', '--orbit-white', '--orbit-ground'].map(key => style.getPropertyValue(key).trim());
     // Additive blending glows on black but washes dark ink out on a light page.
     additive = getComputedStyle(document.documentElement).colorScheme !== 'light';
   };
@@ -26,7 +27,7 @@ export function createOrbitalField(host: HTMLElement) {
   let seed = 84;
   const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
   const compact = matchMedia('(max-width: 640px)').matches;
-  const stars: Point[] = Array.from({ length: compact ? 680 : 1500 }, (_, i) => {
+  const stars: Point[] = Array.from({ length: compact ? 340 : 760 }, (_, i) => {
     const r = .07 + Math.pow(random(), .7) * .99;
     const angle = i % 3 * Math.PI * 2 / 3 + r * 5.4 + (random() - .5) * .62;
     return { x: Math.cos(angle) * r, y: Math.sin(angle) * r, z: (random() - .5) * (.12 + r * .18),
@@ -43,7 +44,7 @@ export function createOrbitalField(host: HTMLElement) {
   function draw() {
     if (!width || !height) return;
     context.clearRect(0, 0, width, height);
-    const scale = Math.min(width, height) * .415;
+    const scale = Math.min(width, height) * .45;
     const angle = time * .045 + easedX * .09;
     const tilt = .70 + easedY * .08;
     const cos = Math.cos(angle), sin = Math.sin(angle);
@@ -71,7 +72,7 @@ export function createOrbitalField(host: HTMLElement) {
     });
     for (const star of stars) {
       const p = project(star);
-      context.globalAlpha = star.alpha * (.8 + Math.sin(time * .5 + star.x * 9) * .2);
+      context.globalAlpha = star.alpha * (.55 + Math.sin(time * .5 + star.x * 9) * .2);
       context.fillStyle = colors[star.tone];
       context.beginPath();
       context.arc(p.x, p.y, star.size * p.depth, 0, Math.PI * 2);
@@ -91,7 +92,8 @@ export function createOrbitalField(host: HTMLElement) {
     }
     context.globalAlpha = 1;
     context.globalCompositeOperation = 'source-over';
-    host.dataset.rendered = 'true';
+    drawKnot(context, width, height, time, easedX, easedY, colors);
+    if (!host.dataset.rendered) host.dataset.rendered = 'true';
   }
   function tick(now: number) {
     if (!running) return;

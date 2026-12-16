@@ -1,0 +1,36 @@
+---
+interface Props { shape: 'web' | 'app' | 'flow' }
+const { shape } = Astro.props;
+---
+<svg viewBox="0 0 320 160" fill="none" aria-hidden="true" focusable="false">
+  <g stroke="currentColor" opacity=".18" stroke-width=".6">
+    {Array.from({length:15}, (_,i)=><path d={`M${i*20} 0v160`}/>)}
+    {Array.from({length:7}, (_,i)=><path d={`M0 ${20+i*20}h320`}/>)}
+  </g>
+  {shape==='web' && <g transform="translate(82,42) skewY(-12)">
+    {[32,16,0].map(x=><g transform={`translate(${x},${x*.83})`}>
+      <rect width="126" height="86" rx="6" class="surface"/>
+      <path d="M0 16H126M9 8h3m4 0h3m4 0h3"/>
+    </g>)}
+    <rect x="10" y="28" width="46" height="46" class="accent"/>
+    <path d="M66 35h47m-47 9h34m-34 9h41m-41 14h18" />
+  </g>}
+  {shape==='app' && <g transform="translate(160,49)">
+    {[58,29,0].map(y=><g transform={`translate(0,${y})`}>
+      <path d="M-76 0 0-36 76 0v7L0 43-76 7Z" class="surface"/>
+      <path d="M-76 0 0 36 76 0M0 36v7"/>
+      <path d="M-37 0 0-18 37 0 0 18Z" class="accent"/>
+    </g>)}
+  </g>}
+  {shape==='flow' && <g>
+    <path d="M48 80h38c27 0 10-44 40-44h60c31 0 15 44 44 44h40M48 80h38c27 0 10 44 40 44h60c31 0 15-44 44-44h40M48 80H270"/>
+    {[48,270].map(x=><circle cx={x} cy="80" r="14" class="surface"/>)}
+    {[36,80,124].map(y=><rect x="139" y={y-13} width="42" height="26" rx="5" class={y===80?'accent':'surface'}/>)}
+    <path d="m100 75 6 5-6 5m100-10 6 5-6 5" />
+  </g>}
+</svg>
+<style>
+  svg { width:100%; height:auto; max-height:14rem; stroke:currentColor; color:rgb(var(--electric)); margin-bottom:1.5rem; }
+  .surface { fill:rgb(var(--ink-panel)); }
+  .accent { stroke:rgb(var(--clay)); fill:rgb(var(--clay) / .23); }
+</style>

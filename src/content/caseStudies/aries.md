@@ -3,10 +3,8 @@ client: Aries Outdoor Living
 kind: Custom decks, pergolas, outdoor structures
 location: Atlanta, GA
 year: 2026
-video: /videos/aries-showcase-adobe.mp4
-poster: /videos/aries-showcase-adobe.webp
-conceptCover: ../../assets/previews/aries-concept.webp
-conceptAlt: AI-generated concept of a cedar pergola and landscaped deck; not a completed Aries project.
+video: /videos/aries-design-tour.mp4
+poster: /videos/aries-design-studio.webp
 liveUrl: https://ariesoutdoorliving.com
 problem: >-
   Aries was booking jobs from Instagram DMs and word-of-mouth. Their old site

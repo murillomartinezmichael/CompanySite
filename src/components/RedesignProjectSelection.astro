@@ -1,6 +1,43 @@
 ---
 import { servedHref } from '@/lib/servedUrl';
-import {PUBLIC_PROJECTS, statusLabel} from '@/config/public-projects';
-const selected=[PUBLIC_PROJECTS[1],PUBLIC_PROJECTS[4],PUBLIC_PROJECTS[5]];
+import { PUBLIC_PROJECTS, statusLabel } from '@/config/public-projects';
+const selected = ['ariesoutdoorliving', 'michael-s-resume-career-site', 'siteguide'].map(slug => {
+  const project = PUBLIC_PROJECTS.find(p => p.slug === slug);
+  if (!project) throw new Error(`Missing public project: ${slug}`);
+  return project;
+});
 ---
-<div class="m3-grid">{selected.map(p=><article class="m3-card"><span class="m3-status" data-status={p.status}>{statusLabel(p.status)}</span><h3>{p.name}</h3><p>{p.blurb}</p><a class="m3-link" href={servedHref('/projects/'+p.slug)} data-cta="selected-project" data-section="projects">Explore the project →</a></article>)}</div>
+<div class="showcase">
+  {selected.map((p, index) => (
+    <article class="m3-card">
+      {index === 0 && <div class="project-window">
+        <img class="desktop" src="/videos/aries-design-studio.webp" alt="Aries Outdoor Living design studio and four planning steps" loading="lazy" decoding="async" width="1440" height="900" />
+        <img class="phone" src="/videos/aries-design-mobile.webp" alt="Aries mobile homepage with a free estimate link" loading="lazy" decoding="async" width="390" height="844" />
+      </div>}
+      <div class="description">
+        <span class="m3-status" data-status={p.status}>{statusLabel(p.status)}</span>
+        <h3>{p.name}</h3>
+        <p>{p.blurb}</p>
+        <a class="m3-link" href={servedHref('/projects/'+p.slug)} data-cta="selected-project" data-section="projects">{index === 0 ? 'View the walkthrough →' : 'Explore the project →'}</a>
+      </div>
+    </article>
+  ))}
+</div>
+<style is:global>
+  .showcase { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
+  .showcase article:first-child { grid-column:1/-1; display:grid; grid-template-columns:1.45fr 1fr; padding:0; overflow:hidden; }
+  .project-window {
+    position:relative;
+    display:grid;
+    align-items:center;
+    min-height:clamp(13rem,35vw,29rem);
+    background:radial-gradient(ellipse at 40% 35%,rgb(var(--electric) / .16),transparent 75%),rgb(var(--ink-panel));
+  }
+  .showcase img { height:auto; border-radius:8px; }
+  .showcase .desktop { margin: 9% 0 9% 6%; width:79%; border:1px solid rgb(var(--ink-outline)); }
+  .showcase .phone { position:absolute; width:20%; right:5%; bottom:8%; border:4px solid rgb(var(--ink)); border-radius:clamp(.6rem,1.4vw,1.3rem); box-shadow:0 8px 28px rgb(var(--ink) / .45); }
+  .showcase .description { display:flex; flex-direction:column; flex:1; }
+  .showcase article:first-child .description { padding:clamp(1.5rem,4vw,4rem); align-self:center; }
+  .showcase article:first-child h3 { font-size:clamp(1.45rem,3vw,2.45rem); letter-spacing:-.05em; overflow-wrap:anywhere; }
+  @media(max-width:750px) { .showcase,.showcase article:first-child { grid-template-columns:1fr; } }
+</style>

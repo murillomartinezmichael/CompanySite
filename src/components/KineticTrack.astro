@@ -20,12 +20,13 @@ const trails = Array.from({ length: 24 }, (_, i) => {
 </div>
 <style>
   .kinetic-track {
+    --orbit-ground: theme('colors.ink.DEFAULT');
     --orbit-blue: theme('colors.electric.DEFAULT');
     --orbit-lime: theme('colors.clay.DEFAULT');
     --orbit-white: theme('colors.bone.DEFAULT');
-    position: relative; width: 100%; aspect-ratio: 1.08; min-width: 0;
+    position: relative; width: 100%; aspect-ratio: 1.06; min-width: 0;
     isolation: isolate; overflow: hidden;
-    background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, theme('colors.electric.deep') 14%, transparent), transparent 66%);
+    background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, theme('colors.electric.deep') 25%, transparent), transparent 66%);
   }
   .orbit-canvas, .orbit-fallback { position: absolute; inset: 0; width: 100%; height: 100%; }
   .orbit-canvas { opacity: 0; }
@@ -35,5 +36,5 @@ const trails = Array.from({ length: 24 }, (_, i) => {
   .orbit-fallback .lime-trail { stroke: var(--orbit-lime); }
   .orbit-fallback circle { fill: var(--orbit-white); }
   .compact { max-width: 440px; margin-inline: auto; }
-  @media (max-width: 640px) { .kinetic-track { max-height: 330px; } }
+
 </style>
