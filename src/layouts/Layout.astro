@@ -294,12 +294,10 @@ const stickyIntakeHref = hasIntakeOnPage ? '#intake' : '/audit/#intake';
           }
           el.classList.toggle('is-visible', shouldShow);
           el.tabIndex = shouldShow ? 0 : -1;
-      import { wireReveals } from '@/lib/reveal';
           el.setAttribute('aria-hidden', String(!shouldShow));
         }
         tick();
         window.addEventListener('scroll', tick, { passive: true });
-      wireReveals();
         window.addEventListener('resize', tick, { passive: true });
       })();
     </script>
