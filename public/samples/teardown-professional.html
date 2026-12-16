@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Northwind Digital report — https://cobaltpine.example/</title>
 <style>
   * { box-sizing: border-box; }
@@ -59,6 +60,11 @@
 .skip-link{position:absolute;left:-9999px;top:0}.skip-link:focus{left:8px;top:8px;background:#fff;color:#000;padding:8px 12px;z-index:10;outline:3px solid #000}a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .noindex-notice{margin:16px 0;padding:10px 14px;border-left:4px solid #b91c1c;color:#7f1d1d;background:#fef2f2;font-weight:600;font-size:14px}
 .evaluation-notice{margin:16px 0;padding:10px 14px;border:2px dashed #b45309;color:#7c2d12;background:#fffbeb;font-weight:600;font-size:14px}
+@media screen and (max-width: 540px) {
+  body { padding: 16px; overflow-wrap: anywhere; }
+  header { flex-wrap: wrap; gap: 12px; }
+  .fix-body { min-width: 0; }
+}
 @media print{body{padding:0}.skip-link{display:none}.fix-row,.bar-row,.finding,.not-applicable,.screenshot{break-inside:avoid}h2{break-after:avoid}.screenshot{width:fit-content;max-width:100%;margin:16px auto}.screenshot img{width:auto;max-width:100%;max-height:150mm}}
 </style>
 </head>
