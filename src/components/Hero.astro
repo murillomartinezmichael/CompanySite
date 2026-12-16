@@ -14,13 +14,13 @@ const {
 } = Astro.props;
 ---
 
-<section class="sales-hero page-intro container-page m3-hero">
+<section class="sales-hero page-intro container-page m3-hero section-depth">
   <div class="m3-hero-visual" data-kinetic>
     <canvas id="kinetic-track-websites" class="kinetic-canvas" aria-hidden="true"></canvas>
   </div>
-  <div>
+  <div class="hero-content reveal" data-reveal="slide-up">
     <p class="m3-eyebrow"><span class="mono">&lt;websites&gt;</span> {eyebrow}</p>
-    <h1>Websites that<br/>get you customers.</h1>
+    <h1>Websites that<br/><span class="highlight-gradient">get you customers.</span></h1>
     <p class="m3-lede">A clear offer, credible work and an obvious next step. One engineer scopes the site, builds it and hands over the code—without an agency layer in between.</p>
     <div class="m3-actions">
       <a href={ctaHref} class="m3-button primary" data-cta="hero-review" data-section={source} data-intent="book:free-review">{ctaLabel} →</a>
@@ -28,7 +28,7 @@ const {
     </div>
     <p class="m3-lede"><span class="mono">2 min</span> · No sales call</p>
   </div>
-  <aside class="m3-manifesto" aria-label="Selected client evidence">
+  <aside class="m3-manifesto reveal" data-reveal="fade-in" style="--delay: 200ms" aria-label="Selected client evidence">
     <div><span class="mono">Client</span><strong>Aries Outdoor Living</strong><p>Deployed and sold · first quote request 3 days after handoff.</p></div>
     <div><span class="mono">Test</span><strong>Big 7 Construction</strong><p>Test deployment built · waiting on real jobsite photography.</p></div>
     <a class="m3-link" href="#proof" data-cta="hero-proof" data-section={source}>Read the case studies →</a>
@@ -55,22 +55,15 @@ const {
     font-weight: 600;
   }
 
-  .m3-hero-visual {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.15;
+  .highlight-gradient {
+    background: linear-gradient(135deg, theme('colors.clay.DEFAULT') 0%, theme('colors.electric.DEFAULT') 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
-  .kinetic-canvas {
-    width: 100%;
-    height: 100%;
-  }
-
-  @media (max-width: 768px) {
-    .m3-hero-visual {
-      opacity: 0.1;
-    }
+  .hero-content {
+    position: relative;
+    z-index: 1;
   }
 </style>

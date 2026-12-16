@@ -1,5 +1,5 @@
 // Enhanced IntersectionObserver-driven scroll reveals with animation types
-// Supports: fade-up, slide-in-left, slide-in-right, scale-up, stagger
+// Supports: fade-up, slide-in-left, slide-in-right, scale-up, stagger, blur-in
 // No-ops for users with `prefers-reduced-motion: reduce`.
 
 export function wireReveals() {
@@ -16,6 +16,10 @@ export function wireReveals() {
         if (entry.isIntersecting) {
           const el = entry.target as HTMLElement;
           const delay = parseFloat(el.style.getPropertyValue('--delay') || '0');
+          const animationType = el.dataset.reveal || 'fade-up';
+          
+          // Set animation class based on type
+          el.classList.add(`reveal-${animationType}`);
           
           setTimeout(() => {
             el.classList.add('is-visible');
