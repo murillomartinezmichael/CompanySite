@@ -1,0 +1,20 @@
+/* Keep the report's brand and printed sheet independent of the site frame. */
+@media screen {
+  body {
+    padding: clamp(8px, 3vw, 48px);
+    background-color: #080b0f;
+    background-image:
+      repeating-radial-gradient(ellipse 44% 34% at 0 12%, transparent 0 13px, #59beff38 14px, transparent 15px 18px),
+      radial-gradient(ellipse at 100% 8%, #b6ff3317, transparent 42%);
+    background-attachment: fixed;
+  }
+  body .wrap {
+    max-width: 800px;
+    padding: clamp(12px, 4vw, 40px);
+    background: white;
+    border-top: 4px solid #59beff;
+    border-radius: 12px;
+    box-shadow: 0 24px 72px #0007;
+    overflow-wrap: anywhere;
+  }
+}

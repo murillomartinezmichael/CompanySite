@@ -1,0 +1,80 @@
+/* Shared public page treatment. Leave the homepage and private workspace independent. */
+.m3-redesign .orbit-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(2.75rem, 5vw, 5rem);
+}
+.orbit-intro > div:first-child { min-width: 0 }
+.m3-redesign .orbit-intro h1 {
+  font-size: clamp(2.45rem, 5vw, 4.35rem);
+  letter-spacing: -.055em;
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+}
+.m3-redesign .orbit-intro h1:has(br) { color: rgb(var(--clay)) }
+.m3-redesign .orbit-intro h1::first-line { color: rgb(var(--bone)) }
+@media(min-width: 801px) {
+  #main:is([data-page="/projects"],[data-page="/roadmaps/infrastructure"]) .orbit-intro h1 {
+    font-size: clamp(2.15rem,4.55vw,3.85rem);
+  }
+  #main [aria-labelledby="process-title"] { padding-block: 1.5rem }
+}
+.orbit-intro .m3-status { margin-bottom: 1rem }
+.orbit-intro .m3-eyebrow, .orbit-intro .kicker {
+  font: 600 .76rem/1.6 ui-monospace, monospace;
+  letter-spacing: .11em;
+  color: rgb(var(--electric));
+}
+.orbit-intro .m3-eyebrow::before {
+  content: ""; display: inline-block; width: 2.5rem; height: 2px;
+  vertical-align: middle; margin-right: .85rem; background: currentColor;
+}
+.orbit-intro .m3-manifesto {
+  grid-column: 1/-1; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr));
+  align-items: center; gap: 1.5rem; padding: 1.6rem;
+  background: rgb(var(--ink-soft)); border: 1px solid rgb(var(--ink-line)); border-radius: var(--m3-radius);
+}
+.orbit-intro .m3-manifesto > div { display: block; padding: 0; border: 0 }
+.orbit-intro .m3-manifesto strong { font-size: 1.45rem; margin-block: .35rem }
+.orbit-intro .m3-manifesto span { display: block }
+#main:not([data-page="/"]) {
+  --edge: rgb(var(--electric) / .48);
+}
+#main:not([data-page="/"]) :is(.m3-card,.panel,.service-option,.m3-close,#intake form,.comparison .option) {
+  border-top-color: var(--edge);
+  box-shadow: inset 0 2px rgb(var(--bone) / .035), 0 10px 32px rgb(var(--ink) / .12);
+}
+#main:not([data-page="/"]) :is(.m3-card,.service-option,.comparison .option):nth-child(even) {
+  --edge: rgb(var(--clay) / .55);
+}
+#main[data-page="/services"] .m3-card > svg {
+  color: rgb(var(--electric)); width: 100%; max-height: 10rem; margin-bottom: 1.5rem;
+}
+#main:not([data-page="/"]) :is(.m3-project-row,.m3-roadmap-stages article,.m3-detail-meta) {
+  padding-inline: clamp(.75rem,2vw,1.6rem);
+  background-color: rgb(var(--ink));
+  border-inline-start: 2px solid var(--edge);
+}
+#main .m3-project-row:has(a:is(:hover,:focus-visible)) {
+  background-color: rgb(var(--ink-soft)); border-inline-start-color: rgb(var(--clay));
+}
+#main .m3-filter { padding: 1.25rem; background: rgb(var(--ink-soft)); border-block: 1px solid rgb(var(--ink-line)) }
+#main:not([data-page="/"]) :is(.reading-page,.receipt-page,#deposit-step,.page-intro:not(.orbit-intro)) {
+  border-top: 1px solid var(--edge);
+}
+#main:not([data-page="/"]) h1:not(.orbit-intro h1)::before {
+  content: ""; display: block; width: min(100%, 11rem); height: 1.8rem; margin-bottom: 1.3rem;
+  background: repeating-linear-gradient(115deg,transparent 0 5px, rgb(var(--electric)) 5px 6px, transparent 6px 10px),
+              linear-gradient(115deg, transparent 70%, rgb(var(--clay) / .3));
+  clip-path: polygon(0 50%, 70% 0, 100% 50%, 30% 100%);
+}
+@media(max-width: 800px) {
+  .m3-redesign .orbit-intro { grid-template-columns: minmax(0,1fr); padding-block: 2.25rem; gap: 1.25rem }
+  .orbit-intro .orbit-plate { max-width: 19rem; justify-self: center }
+  .m3-redesign .orbit-intro h1 { font-size: clamp(2.2rem,8.6vw,3.6rem) }
+  #main[data-page^="/projects/"] .orbit-intro h1 { font-size: min(8.6vw,3.6rem) }
+  .orbit-intro .m3-manifesto { padding: 1.25rem }
+}
+@media print { .m3-redesign .orbit-intro { display: block } }

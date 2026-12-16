@@ -1,4 +1,5 @@
 ---
+import OrbitPlate from '@/components/OrbitPlate.astro';
 import Layout from '@/layouts/Layout.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
@@ -30,10 +31,10 @@ const options = [
   breadcrumbs={[{ name: 'M3MM', url: '/' }, { name: 'Websites', url: '/websites/' }, { name: 'Website options', url: '/compare/website-options/' }]}>
   <Header slot="header" minimal={true} path="/compare/website-options" />
   <article class="comparison container-page" aria-labelledby="comparison-heading">
-    <p class="meta">By Michael Murillo-Martinez · Updated September 9, 2026</p>
+    <div class="orbit-intro"><div><p class="meta">By Michael Murillo-Martinez · Updated September 9, 2026</p>
     <h1 id="comparison-heading">Which website option fits your business?</h1>
     <p class="lede">Choose based on the work you need done, the time you can put in, and what you want to own when it is finished.</p>
-    <p class="disclosure">This guide is written by M3MM, one of the options below. The fit assessments are our perspective, not an independent ranking.</p>
+    <p class="disclosure">This guide is written by M3MM, one of the options below. The fit assessments are our perspective, not an independent ranking.</p></div><OrbitPlate shape="layers" /></div>
 
     <section aria-labelledby="short-answer">
       <h2 id="short-answer">Start with the job</h2>

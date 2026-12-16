@@ -1,0 +1,65 @@
+---
+interface Props {
+  shape: 'layers' | 'prism' | 'signal' | 'paths' | 'lens' | 'coil' | 'wave'
+}
+const { shape } = Astro.props
+const series = (n: number) => Array.from({ length: n }, (_, i) => i)
+const count = shape === 'layers' ? 28 : 56
+const round = (x: number) => Math.round(x * 10) / 10
+---
+<div class="orbit-plate" aria-hidden="true">
+  <svg viewBox="-270 -222 540 444" fill="none" stroke="currentColor" focusable="false">
+    <g opacity=".34" stroke-width=".7">
+      <circle r="205" stroke-dasharray="1 7" stroke-width="5"/>
+      <circle r="189"/>
+      <circle r="144" stroke-dasharray="2 6"/>
+      <path d="M-253 0H253M0-212V212" stroke-dasharray="6 5"/>
+      <path d="M-232-141h16m-8-8v16M216 141h16m-8-8v16M216-141h16m-8-8v16M-232 141h16m-8-8v16"/>
+    </g>
+    <g stroke-width="1.15" stroke-linejoin="round">
+      {series(count).map(i => {
+        const t = i / (count - 1)
+        const y = round(216 * t - 108)
+        const a = round(t * 180)
+        return <g class:list={{accent:t>.62 && t<.83}} opacity={i%7 === 0 ? 1 : .58}>
+          {shape === 'layers' && <path transform={`translate(0 ${y})`} d="M-173 0 0-72 173 0 0 72Z" fill="rgb(var(--ink))" fill-opacity=".24"/>}
+          {shape === 'prism' && <rect x="-124" y="-124" width="248" height="248" rx="24" transform={`rotate(${round(a*.54)}) scale(${round(100-t*76)/100})`}/>}
+          {shape === 'signal' && <ellipse rx="57" ry="171" transform={`rotate(${a})`}/>}
+          {shape === 'coil' && <ellipse rx="88" ry="119" transform={`rotate(-32) translate(${y} 0) rotate(${a})`}/>}
+          {shape === 'lens' && <ellipse rx="163" ry="65" transform={`rotate(${round(a*.53-70)}) translate(0 ${round(y*.55)})`}/>}
+          {(shape === 'paths' || shape === 'wave') && <path d={shape==='paths'
+            ? `M-183 ${y+62} Q0 ${y+62} 0 ${y} T183 ${y-62}`
+            : `M-222 ${round(y*.26)} C-95 ${y-257} 95 ${y+257} 222 ${round(y*-.26)}`}/>}
+        </g>
+      })}
+    </g>
+    <g class="satellite">
+      <path d="M0 -189 A189 189 0 0 1 189 0" stroke-width="1.5"/>
+      <circle class="accent" cx="189" r="5" fill="currentColor"/>
+      <circle class="accent" cx="189" r="11" opacity=".4"/>
+      <circle cx="-189" r="3" fill="currentColor"/>
+    </g>
+  </svg>
+</div>
+<style>
+  .orbit-plate {
+    color: rgb(var(--electric));
+    position: relative;
+    width: 100%;
+    background: radial-gradient(ellipse closest-side, rgb(var(--electric) / .12), transparent);
+  }
+  .orbit-plate::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(rgb(var(--electric) / .08) 1px, transparent 1px),
+                      linear-gradient(90deg,rgb(var(--electric) / .08) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse, black 32%, transparent 74%);
+  }
+  svg { width: 100%; display: block; position: relative; }
+  .accent { color: rgb(var(--clay)); }
+  @media (prefers-reduced-motion:no-preference) {
+    :global(html[data-motion="full"]) .satellite { animation: sweep 36s linear infinite; }
+  }
+  @keyframes sweep { to { transform: rotate(360deg) } }
+  @media print { .orbit-plate { display: none } }
+</style>
