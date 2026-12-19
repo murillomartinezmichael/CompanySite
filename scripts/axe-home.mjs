@@ -267,7 +267,7 @@ try {
       await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
       await page.evaluate(selector => document.querySelector(selector).scrollIntoView({ behavior: 'instant' }), releaseSelector);
       await page.screenshot({ path: join(artifacts, `${prefix}${viewport.name}-releases.png`) });
-      for (const section of (isHome ? ['#home-services', '#roadmap', 'footer'] : isRoadmap ? ['.roadmap-filters', '#quarter-2', '.signup', 'footer'] : isComparison ? ['#quote-heading', '.next-step', 'footer'] : isSales ? ['.section-nav', '#proof', '#intake', 'footer'] : ['footer'])) {
+      for (const section of (isHome ? ['#home-services', '#roadmap', '#intake', 'footer'] : isRoadmap ? ['.roadmap-filters', '#quarter-2', '.signup', 'footer'] : isComparison ? ['#quote-heading', '.next-step', 'footer'] : isSales ? ['.section-nav', '#proof', '#intake', 'footer'] : ['footer'])) {
         await page.evaluate(selector => document.querySelector(selector).scrollIntoView({ behavior: 'instant' }), section);
         await page.screenshot({ path: join(artifacts, `${prefix}${viewport.name}-${section.replace(/[.#]/g, '')}.png`) });
       }
