@@ -1,0 +1,33 @@
+---
+import {aiPackages,aiPrice} from '../config/ai-packages'
+interface Props { es:boolean; contact:string }
+const {es,contact}=Astro.props
+const j=es?1:0
+---
+<section id="packages" class="shell section ai-prices" aria-labelledby="ai-package-heading">
+<p class="kicker">{es?'Inversión inicial':'One-time setup'}</p>
+<h2 id="ai-package-heading">{es?'Paquetes y precios de IA':'AI packages & pricing'}</h2>
+<div class="tiers">
+{aiPackages.map((tier,k)=><article>
+<small>0{k+1}</small>
+<h3>{tier.name[j]}</h3>
+<strong>{aiPrice(tier.usd,es)}</strong>
+<p>{tier.scope[j]}</p>
+<ul>{tier.includes.map(pair=><li>{pair[j]}</li>)}</ul>
+<a class="solid" data-section="ai-packages" data-cta={'ai-'+tier.id} data-intent="book:project" href={contact+'?service=1&package='+k+'#intake'}>{es?'Consultar':'Discuss'} · {tier.name[j]} ↗</a>
+</article>)}
+</div>
+<p>{es?'Precios iniciales por proyecto. Confirmamos el presupuesto según el número de usuarios, integraciones y requisitos de seguridad. Las suscripciones, el consumo de modelos, el hardware, el alojamiento y el soporte continuo se cotizan aparte.':'These are starting prices per project. The final quote depends on users, integrations and security requirements. Subscriptions, model usage, hardware, hosting and ongoing support are separate.'}</p>
+</section>
+<style>
+.ai-prices{scroll-margin-top:6rem}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin:2rem 0}
+article{display:flex;flex-direction:column;background:var(--panel);border-radius:1rem;border:1px solid var(--rule);padding:clamp(1rem,2vw,2rem)}
+h3{margin:1rem 0;font-size:clamp(1.6rem,2vw,2rem)}
+strong{color:var(--lime);font-size:1.35rem}
+ul{list-style:disc;margin:1rem 0 2rem;padding-left:1.15rem}
+li{margin-bottom:.65rem;line-height:1.5}
+li::marker{color:var(--blue)}
+.solid{margin-top:auto;font-size:.94rem}
+@media(max-width:950px){.tiers{grid-template-columns:1fr}}
+</style>

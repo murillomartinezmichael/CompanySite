@@ -20,3 +20,15 @@ import Intake from '@/components/Intake.astro';
 
 <Footer slot="footer" path="/contact" />
 </Layout>
+<script>
+  import {aiPackages,aiPrice} from '../config/ai-packages'
+  const query = new URLSearchParams(location.search)
+  const key = query.get('package')
+  const field = document.querySelector<HTMLTextAreaElement>('textarea[name="frustration"]')
+  if (query.get('service') === '1' && field?.form) {
+    const tier = key && /^[012]$/.test(key) ? aiPackages[Number(key)] : null
+    const intent = field.form.querySelector<HTMLInputElement>('input[name="intent"]')
+    if (intent) intent.value = 'book:project'
+    if (!field.value) field.value = tier ? 'AI · '+tier.name[0]+' · '+aiPrice(tier.usd,false)+'\n' : 'AI implementation · '
+  }
+</script>

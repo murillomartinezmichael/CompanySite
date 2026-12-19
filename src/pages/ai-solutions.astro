@@ -1,0 +1,11 @@
+---
+import Header from '@/components/Header.astro'
+import Footer from '@/components/Footer.astro'
+import Layout from '@/layouts/Layout.astro'
+import AIPage from '@/components/AIPage.astro'
+---
+<Layout path="/ai-solutions" title="AI solutions & pricing — M3MM" description="Compare Claude and ChatGPT setup, connected workflows and company AI systems.">
+<Header slot="header" path="/ai-solutions"/>
+<AIPage es={false}/>
+<Footer slot="footer" path="/ai-solutions"/>
+</Layout>

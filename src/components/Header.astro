@@ -2,7 +2,7 @@
 import { servedHref } from '@/lib/servedUrl';
 interface Props {minimal?:boolean;path?:string;}
 const {path='/'}=Astro.props;
-const links=[['/','Home'],['/services','Services'],['/projects','Projects'],['/roadmaps','Roadmaps'],['/audit','Free review'],['/contact','Contact']];
+const links=[['/','Home'],['/services','Services'],['/ai-solutions','AI Solutions'],['/projects','Projects'],['/roadmaps','Roadmaps'],['/audit','Free review'],['/contact','Contact']];
 const active=(href:string)=>href==='/'?path==='/':href==='/services'?['/websites','/start'].includes(path)||path.startsWith('/for/')||path.startsWith('/services'):href==='/roadmaps'?path.startsWith('/roadmap'):path.startsWith(href);
 ---
 <header class="hub-header m3-header"><div class="container-page m3-header-inner">

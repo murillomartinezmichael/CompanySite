@@ -1,0 +1,34 @@
+---
+import AIScope from './AIScope.astro'
+interface Props {es:boolean}
+const {es}=Astro.props
+---
+<div class="ai-page" lang={es?'es':'en'}>
+<div class="shell intro"><a class="arrow" data-cta="ai-language" data-section="ai" data-intent="product:services" href={es?'/ai-solutions/':'/es/soluciones-ia/'}>{es?'English':'Español'}</a>
+<p class="kicker">{es?'Soluciones de IA':'AI Solutions'}</p>
+<h1>{es?'IA en las herramientas que ya usas.':'AI in the tools you already use.'}</h1></div>
+<AIScope es={es} contact="/contact/"/>
+</div>
+
+<style is:global>
+.ai-page{--panel:#12171d;--rule:#35424c;--blue:#48b8ff;--lime:#b6f542;--bg:#080b0e;color:#f1f4f6;background:var(--bg)}
+:root[data-theme=light] .ai-page{--panel:#e9edf0;--rule:#a9b7c0;--blue:#0067a8;--lime:#386900;--bg:#f3f5f6;color:#17232e}
+.ai-page .shell{width:min(88%,80rem);margin:auto}
+.ai-page .intro{padding-top:4rem}
+.ai-page .intro a{float:right}
+.ai-page .section{padding-block:clamp(3rem,6vw,6rem)}
+.ai-page .split{display:grid;gap:3rem}
+@media(min-width:900px){.ai-page .split{grid-template-columns:1fr 1fr}}
+.ai-page :is(h1,h2,h3){letter-spacing:-.045em;line-height:1.08;font-weight:600;overflow-wrap:anywhere}
+.ai-page h1{font-size:clamp(2.6rem,6vw,6rem);max-width:18ch}
+.ai-page h2{font-size:clamp(2rem,4vw,4rem)}
+.ai-page h3{font-size:1.7rem}
+.ai-page p{line-height:1.65;margin-block:1rem}
+.ai-page .lead{font-size:1.3rem}
+.ai-page :is(.kicker,small,.arrow){color:var(--blue)}
+.ai-page .kicker{font:600 .85rem monospace;text-transform:uppercase;letter-spacing:.09em}
+.ai-page .buttons{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.ai-page .solid{display:inline-flex;background:var(--lime);color:var(--bg);padding:1rem;border-radius:.4rem;font-weight:600}
+.ai-page .band{background:var(--panel)}
+.ai-page a:hover{text-decoration:underline}
+</style>

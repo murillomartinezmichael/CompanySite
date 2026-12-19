@@ -1,0 +1,52 @@
+---
+import AIPackages from './AIPackages.astro'
+interface Props {es:boolean;contact:string}
+const {es,contact}=Astro.props
+const t=(a:string,b:string)=>es?b:a
+const scope=[
+[t('Set up an assistant','Configurar un asistente'),t('Choose Claude, ChatGPT, another provider or a local model. M³MM configures the workspace, instructions and access to approved documents for one person or an entire team.','Elige Claude, ChatGPT, otro proveedor o un modelo local. M³MM configura el espacio de trabajo, las instrucciones y el acceso a documentos autorizados para una persona o todo un equipo.')],
+[t('Create reusable skills','Crear habilidades reutilizables'),t('Turn a recurring task into instructions, examples and a consistent output. A quoting skill can turn rough job notes into a draft estimate and flag missing measurements.','Convertimos tareas repetidas en instrucciones, ejemplos y un formato común. Una habilidad puede preparar un presupuesto a partir de notas y señalar las medidas que faltan.')],
+[t('Connect agents and bots','Conectar agentes y bots'),t('Add a bot to an existing chat, help desk or customer portal. Plugins, connectors and custom APIs let an agent look up records, draft replies and queue actions for approval.','Integramos bots en el chat, la mesa de ayuda o el portal actual. Los complementos, conectores y API permiten consultar registros, redactar respuestas y solicitar aprobación.')],
+[t('Build a complete system','Crear un sistema completo'),t('Combine models, databases, scheduled jobs and a review dashboard on local servers or in the cloud. M³MM also repairs broken integrations, tests permissions and sets up monitoring.','Combinamos modelos, bases de datos, tareas programadas y un panel de revisión en servidores locales o en la nube. También reparamos integraciones, comprobamos permisos y configuramos la supervisión.')]
+]
+const examples=[
+[t('Sales','Ventas'),t('A new inquiry arrives by email.','Llega una consulta por correo.'),t('An agent checks the CRM for an existing customer and drafts a reply with the missing questions.','Un agente busca al cliente en el CRM y prepara una respuesta con las preguntas pendientes.'),t('The owner reviews the reply. Once approved, the system sends it and schedules a follow-up.','El responsable revisa la respuesta. Tras su aprobación, el sistema la envía y programa el seguimiento.')],
+[t('Engineering','Ingeniería'),t('A tester reports a failed build in Jira.','Un tester registra un fallo de compilación en Jira.'),t('A bot compares the failure log with earlier tickets and links the most relevant matches.','Un bot compara el registro del fallo con incidencias anteriores y enlaza las más relevantes.'),t('An engineer checks the evidence and confirms who should investigate before the ticket is assigned.','Un ingeniero comprueba las pruebas y confirma quién debe investigar antes de asignar la incidencia.')],
+[t('Operations','Operaciones'),t('Every Friday, a scheduled task gathers open orders and invoices.','Cada viernes, una tarea recoge pedidos y facturas pendientes.'),t('An assistant groups overdue items by customer and flags conflicting totals for review.','Un asistente agrupa los atrasos por cliente y señala importes que no coinciden.'),t('A manager corrects any discrepancies and approves the weekly report for distribution.','La gerencia corrige las discrepancias y aprueba el envío del informe semanal.')]
+]
+---
+<section class="shell section split">
+<div><p class="lead">{t('M³MM sets up Claude, ChatGPT and other AI tools for the way your business runs. Start with a single assistant, connect an agent to software you already use or build a complete system.','M³MM configura Claude, ChatGPT y otras herramientas de IA para tu negocio. Empieza con un asistente, conecta un agente al software que ya usas o crea un sistema completo.')}</p>
+<div class="buttons"><a class="solid" data-cta="ai-discuss" data-section="ai" data-intent="book:project" href={contact+'?service=1'}>{t('Discuss your setup','Consultar tu caso')} ↗</a><a class="arrow" href="#packages" data-cta="ai-pricing" data-section="ai" data-intent="product:services">{t('AI packages & pricing','Paquetes y precios de IA')} →</a></div></div>
+<div class="demo"><p class="kicker">{t('Example workflows','Ejemplos de procesos')}</p>
+<div class="choices">{examples.map(([name],i)=><button data-choice={i} aria-pressed={i===0?'true':'false'}>{name}</button>)}</div>
+<div aria-live="polite">{examples.map(([, ...steps],i)=><ol data-example-flow hidden={i!==0}>{steps.map((step,j)=><li><small>{[t('Trigger','Inicio'),t('AI task','Tarea de IA'),t('Human review','Revisión humana')][j]}</small><p>{step}</p></li>)}</ol>)}</div></div>
+</section>
+<section class="band"><div class="shell section"><p class="kicker">{t('Implementation','Implementación')}</p><h2>{t('Where AI fits','Dónde integrar la IA')}</h2>
+<div class="scope">{scope.map(([title,copy],i)=><article><small>0{i+1}</small><h3>{title}</h3><p>{copy}</p></article>)}</div>
+</div></section>
+<AIPackages es={es} contact={contact}/>
+<script>
+const buttons=document.querySelectorAll<HTMLButtonElement>('[data-choice]')
+buttons.forEach((button,i)=>button.onclick=()=>{
+ buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))
+ document.querySelectorAll<HTMLElement>('[data-example-flow]').forEach((el,n)=>el.hidden=n!==i)
+})
+</script>
+<style>
+.lead{margin-top:0}
+.demo{padding:clamp(1rem,3vw,2.6rem);background:var(--panel);border:1px solid var(--rule);border-radius:1rem}
+.choices{display:flex;gap:.45rem;flex-wrap:wrap}
+button{padding:.7rem .9rem;min-height:44px;border:1px solid var(--rule);border-radius:2rem;font-size:.9rem}
+button[aria-pressed=true]{background:var(--lime);color:var(--bg)}
+ol{list-style:none;padding:0;margin:2rem 0 0 .4rem}
+li{position:relative;padding:0 0 1.35rem 1.5rem;border-left:1px solid var(--rule)}
+li:last-child{border-color:transparent;padding-bottom:0}
+li:before{content:'';position:absolute;left:-.36rem;top:.35rem;width:.65rem;height:.65rem;border-radius:50%;background:var(--blue)}
+li:last-child:before{background:var(--lime)}
+li p{margin:.3rem 0 0}
+.scope{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 5%;margin-top:3rem}
+article{border-top:1px solid var(--rule);padding-top:1rem}
+h3{margin-top:.75rem}
+@media(max-width:850px){.scope,.split{grid-template-columns:minmax(0,1fr)}}
+</style>
