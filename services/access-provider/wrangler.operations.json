@@ -1,0 +1,18 @@
+{
+  "name": "m3mm-access-provider-candidate",
+  "main": "worker.ts",
+  "account_id": "1b06481706ea484ca14fd79fe02d7cd4",
+  "compatibility_date": "2026-08-27",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [],
+  "observability": { "enabled": false },
+  "vars": {
+    "OWNER_ACCESS_PROVIDER_APPROVED": "true",
+    "OWNER_ISSUER": "https://noisy-wood-5721.cloudflareaccess.com",
+    "OWNER_AUDIENCE": "c0e07025796305b9cab4a335f75399ca5b07e5b72dddf89bedb2af96554391ad",
+    "OWNER_SUBJECT": "c91f9b04-20ae-58d0-b453-66585dbf95a1",
+    "CLOUDFLARE_ACCOUNT_ID": "1b06481706ea484ca14fd79fe02d7cd4",
+    "CLOUDFLARE_ACCESS_APP_ID": "50948082-d536-421d-b607-ed964a8e7353"
+  }
+}
