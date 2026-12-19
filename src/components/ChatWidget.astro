@@ -1,4 +1,5 @@
 ---
+import InquiryGuide from '@/components/InquiryGuide.astro';
 // Claude-powered assistant widget — replaces the SiteGuide embed (2026-08-20).
 // Owned end-to-end: UI here, backend at functions/api/chat.ts. Fixed
 // bottom-right, matching where the SiteGuide badge sat. The site's own
@@ -19,12 +20,17 @@ const { intakeHref = '/audit/#intake' } = Astro.props;
     class="chat-trigger"
     aria-expanded="false"
     aria-controls="chat-panel"
-    aria-label="Open assistant chat"
+    aria-label="Ask M3MM — open assistant chat"
     data-cta="chat-widget-open"
     data-section="chat-widget"
   >
-    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" class="chat-trigger-icon-open">
-      <path d="M3 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8l-4 3v-3H5a2 2 0 0 1-2-2V5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <span class="ask-label">Ask M3MM</span>
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" class="chat-trigger-icon-open" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M16 7V4M10 19v4q6 3 12 0v-4M10 20l-5 3M22 20l4-3 2-4"/>
+      <circle cx="16" cy="3" r="1" fill="currentColor"/>
+      <rect x="6" y="7" width="20" height="12" rx="5"/>
+      <path d="M12 12v2m8-2v2" stroke-width="3"/>
+      <path class="step" d="M13 25l-2 4H8"/><path class="step right" d="M19 25l2 4h3"/>
     </svg>
     <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" class="chat-trigger-icon-close">
       <path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
@@ -44,8 +50,9 @@ const { intakeHref = '/audit/#intake' } = Astro.props;
 
     <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-label="Conversation">
       <div class="chat-msg chat-msg-assistant">
-        Hey — I'm the M3MM assistant. Ask me about pricing, what a project looks like, or anything else. Want the fastest path in? Try the <a href={intakeHref} id="chat-review-link" data-cta="chat-widget-review-link" data-section="chat-widget" data-intent="book:free-review">free review</a>.
+        Choose a question for an instant answer, or type a message below. <a href={intakeHref} id="chat-review-link" data-cta="chat-widget-review-link" data-section="chat-widget" data-intent="book:free-review">Book a free review</a>
       </div>
+      <InquiryGuide compact />
     </div>
 
     <form id="chat-form" class="chat-form">
@@ -83,7 +90,18 @@ const { intakeHref = '/audit/#intake' } = Astro.props;
     background: theme('colors.clay.glow');
     border-color: theme('colors.clay.glow');
   }
+  .ask-label {display:none}
+  @media(min-width:1600px) {
+    .chat-widget:not(.is-open) .chat-trigger {width:auto;display:flex;gap:.55rem;padding-inline:1.15rem}
+    .chat-widget:not(.is-open) .ask-label {display:block;font-weight:650;font-size:.92rem}
+  }
   .chat-trigger svg { width: 22px; height: 22px; }
+  .chat-trigger .chat-trigger-icon-open {width:30px;height:30px}
+  @media (prefers-reduced-motion:no-preference) {
+    :global(html[data-motion="full"]) .step { animation: stride .55s ease-in-out 6 alternate; }
+    :global(html[data-motion="full"]) .step.right { animation-direction:alternate-reverse; }
+  }
+  @keyframes stride { to { transform:translateY(-3px) } }
   .chat-trigger-icon-close { display: none; }
   .chat-widget.is-open .chat-trigger-icon-open { display: none; }
   .chat-widget.is-open .chat-trigger-icon-close { display: block; }
@@ -93,7 +111,8 @@ const { intakeHref = '/audit/#intake' } = Astro.props;
     right: 0;
     bottom: 64px;
     width: min(360px, calc(100vw - 32px));
-    height: min(520px, calc(100vh - 120px));
+    height: min(610px, calc(100vh - 120px));
+    height: min(610px, calc(100dvh - 120px));
     display: flex;
     flex-direction: column;
     background: theme('colors.ink.soft');
@@ -230,7 +249,8 @@ const { intakeHref = '/audit/#intake' } = Astro.props;
       widget!.classList.add('is-open');
       trigger!.setAttribute('aria-expanded', 'true');
       panel!.hidden = false;
-      input!.focus();
+      if (matchMedia('(max-width: 640px)').matches) closeBtn!.focus();
+      else input!.focus();
     }
     function closePanel(keepFocus = false) {
       // The panel is non-modal: only pull focus back if it was inside the

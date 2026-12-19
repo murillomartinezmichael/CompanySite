@@ -19,7 +19,7 @@ interface Props {
 }
 const {
   eyebrow = 'Free site review',
-  headline = 'Tell me what\'s broken. I\'ll tell you what to fix.',
+  headline = 'What should the website do better?',
   sub = 'Two minutes. No sales call. Within 24 hours you get a 5-minute recorded video teardown of your site: what\'s working, what\'s costing you customers, and whether it needs a rebuild or just a fix.',
   source = 'homepage',
   // CONVERSION_STANDARDS.md § 4 — every intake_submit must carry intent.
@@ -63,14 +63,14 @@ const referralFieldLabel = REFERRAL_FIELD_LABEL;
         <li class="flex gap-4">
           <span class="mono flex h-9 w-9 flex-none items-center justify-center rounded-full border border-clay/40 bg-clay/10 text-xs text-clay">02</span>
           <div>
-            <p class="font-medium text-bone">{mode === 'project' ? 'I confirm the scope' : 'I actually look'}</p>
-            <p class="mt-1 text-sm text-bone-dim">{mode === 'project' ? 'I review the intake and confirm the build plan before work begins.' : 'Lighthouse, mobile, funnel, copy — all of it.'}</p>
+            <p class="font-medium text-bone">{mode === 'project' ? 'Michael confirms the scope' : 'Michael checks the site'}</p>
+            <p class="mt-1 text-sm text-bone-dim">{mode === 'project' ? 'Michael reviews the details and confirms the build plan before work begins.' : 'He checks speed, mobile navigation and the steps from first visit to inquiry.'}</p>
           </div>
         </li>
         <li class="flex gap-4">
           <span class="mono flex h-9 w-9 flex-none items-center justify-center rounded-full border border-clay/40 bg-clay/10 text-xs text-clay">03</span>
           <div>
-            <p class="font-medium text-bone">{mode === 'project' ? 'We start the build' : 'Video teardown + rough scope'}</p>
+            <p class="font-medium text-bone">{mode === 'project' ? 'The build begins' : 'Video teardown + rough scope'}</p>
             <p class="mt-1 text-sm text-bone-dim">{mode === 'project' ? `Your $${BASIC_SITE.depositUsd} down payment reserves the next confirmed build window.` : 'A 5-minute recorded walkthrough, emailed within 24 hours. Plain English, no jargon.'}</p>
           </div>
         </li>
@@ -173,7 +173,7 @@ const referralFieldLabel = REFERRAL_FIELD_LABEL;
       </div>
 
       <label class="flex flex-col gap-2">
-        <span class="field-label"><span>Biggest frustration</span><span class="text-clay mono" aria-hidden="true">04</span></span>
+        <span class="field-label"><span>What needs to change?</span><span class="text-clay mono" aria-hidden="true">04</span></span>
         <textarea
           name="frustration"
           rows="5"
@@ -181,7 +181,7 @@ const referralFieldLabel = REFERRAL_FIELD_LABEL;
           minlength={LIMITS.frustrationMin}
           maxlength={LIMITS.frustration}
           class="field-input resize-none"
-          placeholder="Site looks dated · doesn't rank · no one submits the form · phone doesn't ring after visits..."
+          placeholder="Example: Customers fill out the quote form, but the emails never arrive."
         ></textarea>
         <span class="mono text-[10px] uppercase tracking-[0.18em] text-bone-muted">
           The more specific, the more useful the review.
@@ -199,7 +199,7 @@ const referralFieldLabel = REFERRAL_FIELD_LABEL;
             <option value="No rush">No rush</option>
           </select>
           <span class="mono text-[10px] uppercase tracking-[0.18em] text-bone-muted">
-            This is a preference. I confirm the actual build week before work starts.
+            This is a preference. Michael confirms the actual build week before work starts.
           </span>
         </label>
       )}

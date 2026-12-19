@@ -64,7 +64,16 @@ describe('§ 1 — page anchors resolve to sections on the same page', () => {
     ).toEqual([]);
   });
 
-  it('the global header links to six real pages rather than absent in-page anchors',()=>{const header=read('src/components/Header.astro');for(const href of ['/','/services','/projects','/roadmaps','/about','/contact'])expect(header).toContain("['"+href+"',");expect(header).not.toMatch(/href=["']#(?:proof|services|intake)/);});
+  it('the global header links to six real pages rather than absent in-page anchors',()=>{const header=read('src/components/Header.astro');for(const href of ['/','/services','/projects','/roadmaps','/audit','/contact'])expect(header).toContain("['"+href+"',");expect(header).not.toMatch(/href=["']#(?:proof|services|intake)/);});
+
+  it('keeps About in the footer alongside policies and accessibility', () => {
+    const home = read('dist/index.html');
+    const top = home.match(/<nav[^>]*id="company-navigation"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
+    expect(top).toContain('href="/audit/"');
+    expect(top).not.toContain('href="/about/"');
+    const bottom = home.match(/<nav[^>]*aria-label="Company information"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
+    for (const path of ['about', 'policies', 'accessibility']) expect(bottom).toContain('href="/'+path+'/"');
+  });
 
   it('Hero.astro default ctaHref stays a same-page anchor (invariant this test relies on)', () => {
     // If Hero's default ctaHref ever changes to an absolute or cross-page

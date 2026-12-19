@@ -1,4 +1,6 @@
 ---
+import { BASIC_SITE } from '@/config/offers';
+import InquiryGuide from '@/components/InquiryGuide.astro';
 import Layout from '@/layouts/Layout.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
@@ -13,55 +15,40 @@ import KineticTrack from '@/components/KineticTrack.astro';
 <div class="stage">
 <section class="m3-hero home-hero container-page" aria-labelledby="home-title">
   <div class="hero-content">
-    <p class="m3-eyebrow">Independent engineering · Atlanta</p>
-    <h1 id="home-title">Good ideas.<br/>Working<br/><span>systems.</span></h1>
-    <p class="m3-lede">Business websites, software and automation. Work directly with the engineer who builds your system and hands it over.</p>
+    <p class="m3-eyebrow">M3MM · Digital studio in Atlanta</p>
+    <h1 id="home-title">More leads.<br/><span>Less admin.</span></h1>
+    <p class="m3-lede">M3MM helps local businesses turn visits into bookings. Michael works directly with each owner to build the website customers see and the tools the team uses behind the scenes.</p>
     <div class="m3-actions">
-      <a class="m3-button primary" href="/contact/" data-cta="home-start" data-section="hero">Start a project →</a>
+      <a class="m3-button primary" href="#home-services" data-cta="home-discover" data-intent="product:website-options" data-section="hero">See what M3MM does ↓</a>
       <a class="m3-button" href="/projects/" data-cta="hq-released" data-section="hero">Explore the work</a>
     </div>
   </div>
   <div class="hero-visual">
-    <div class="instrument" aria-hidden="true">
-      <svg viewBox="0 0 500 500" fill="none">
-        <circle cx="250" cy="250" r="222" stroke-dasharray="1 5" />
-        <circle cx="250" cy="250" r="214" />
-        <ellipse cx="250" cy="250" rx="243" ry="121" transform="rotate(-31 250 250)" />
-        <path d="M0 250H500M250 0V500" stroke-dasharray="2 6"/>
-        {Array.from({length:60}, (_,i)=><path d={i%5 ? 'M250 20v4':'M250 14v10'} transform={`rotate(${i*6} 250 250)`}/>)}
-        <g class="nodes"><circle cx="36" cy="250" r="3"/><circle cx="464" cy="250" r="3"/></g>
-      </svg>
-    </div>
     <KineticTrack />
   </div>
-  <aside class="m3-manifesto" aria-label="The M3MM approach">
-    <div><span class="mono">01</span><strong>Modernize.</strong><p>Make the experience clearer.</p></div>
-    <div><span class="mono">02</span><strong>Mobilize.</strong><p>Put useful tools to work.</p></div>
-    <div><span class="mono">03</span><strong>Multiply.</strong><p>Build on what proves its value.</p></div>
-  </aside>
 </section>
 </div>
-<div class="m3-band"><div class="container-page"><span>Business websites</span><span>Web applications</span><span>AI &amp; workflow automation</span><span>One engineer. Clear ownership.</span></div></div>
-<section class="m3-section container-page" aria-labelledby="home-services"><div class="m3-section-head"><div><p class="m3-eyebrow">Capabilities</p><h2 id="home-services">What we build.</h2></div><a class="m3-link" href="/services/" data-cta="home-services" data-section="services">Explore services →</a></div>
+<section class="m3-section container-page" aria-labelledby="home-services"><div class="m3-section-head"><div><p class="m3-eyebrow">Capabilities</p><h2 id="home-services">What M3MM builds.</h2></div><a class="m3-link" href="/services/" data-cta="home-services" data-section="services">Explore services →</a></div>
   <div class="m3-grid">
     <article class="m3-card service"><p class="m3-eyebrow"><span class="mono">01</span> / Websites</p><Blueprint shape="web"/>
-      <h3>A stronger first impression.</h3><p>Clear service pages, credible project work and a contact path that makes sense on a phone.</p></article>
+      <h3>Make booking easy.</h3><p>Customers can compare services, see completed projects and request a quote from their phone.</p></article>
     <article class="m3-card service"><p class="m3-eyebrow"><span class="mono">02</span> / Applications</p><Blueprint shape="app"/>
-      <h3>A tool for the actual work.</h3><p>Focused web apps and internal tools, with requirements and ownership defined before the build.</p></article>
+      <h3>Keep jobs in one place.</h3><p>A team can see open requests, assign each job and check its status without searching old messages.</p></article>
     <article class="m3-card service"><p class="m3-eyebrow"><span class="mono">03</span> / Automation</p><Blueprint shape="flow"/>
-      <h3>Less work on repeat.</h3><p>Connect steps, reduce manual handoffs and keep human approval where it belongs.</p></article></div>
+      <h3>Follow up on time.</h3><p>A new inquiry can create a task, notify the right person and flag a quote that still needs a reply.</p></article></div>
 </section>
-<section id="released" class="m3-section container-page" aria-labelledby="home-work"><div class="m3-section-head"><div><p class="m3-eyebrow">Selected work</p><h2 id="home-work">From the portfolio.</h2></div><p>See what shipped, what’s in testing and what each project does.</p></div>
-  <RedesignProjectSelection/><a class="m3-link directory" href="/projects/" data-cta="home-all-projects" data-section="projects">Browse all projects →</a>
+<section id="released" class="m3-section container-page" aria-labelledby="home-work"><div class="m3-section-head"><div><p class="m3-eyebrow">Selected work</p><h2 id="home-work">See the sites in action.</h2></div><p>Start with the 18-second tour of Aries Outdoor Living.</p></div>
+  <RedesignProjectSelection/><div class="m3-actions"><a class="m3-link directory" href="/projects/" data-cta="home-all-projects" data-section="projects">Browse all projects →</a> <a class="m3-button primary" href="/contact/" data-cta="home-start" data-section="projects">Start a project →</a></div>
 </section>
-<section id="roadmap" class="m3-section container-page" aria-labelledby="home-roadmaps"><div class="m3-section-head"><div><p class="m3-eyebrow">What comes next</p><h2 id="home-roadmaps">Projects and infrastructure.</h2></div><p>Follow product releases or explore the systems that keep them running.</p></div>
+<section id="roadmap" class="m3-section container-page" aria-labelledby="home-roadmaps"><div class="m3-section-head"><div><p class="m3-eyebrow">Roadmaps</p><h2 id="home-roadmaps">What’s live and what’s planned?</h2></div><p>Choose a project to follow by email, or see how M3MM plans to keep its services running.</p></div>
   <div class="m3-grid two">
     <article class="m3-card"><p class="m3-eyebrow">The work</p>
-      <h3>Project Roadmap</h3><p>Official releases, testing previews and proposed next steps.</p><a class="m3-link" href="/roadmap/" data-cta="hq-roadmap-full" data-section="roadmap">View project roadmap →</a></article>
+      <h3>Project Roadmap</h3><p>See which products are ready to use, which are being tested and which are still ideas.</p><a class="m3-link" href="/roadmap/" data-cta="hq-roadmap-full" data-section="roadmap">View project roadmap →</a></article>
     <article class="m3-card"><p class="m3-eyebrow">The foundation</p>
-      <h3>Infrastructure Roadmap</h3><p>A public view of reliability, recovery and capacity milestones.</p><a class="m3-link" href="/roadmaps/infrastructure/" data-cta="home-infrastructure" data-section="roadmap">View infrastructure →</a></article></div>
+      <h3>Infrastructure Roadmap</h3><p>See the plans for backups, restoring service after an outage and handling more traffic.</p><a class="m3-link" href="/roadmaps/infrastructure/" data-cta="home-infrastructure" data-section="roadmap">View infrastructure →</a></article></div>
 </section>
-<Intake source="homepage" compact eyebrow="A direct working relationship" headline="Start with the problem." sub="Tell Michael what you’re building, what isn’t working, and what a useful result looks like. Do not include passwords, account statements or confidential financial information.">
+<section id="questions" class="m3-section container-page m3-split" aria-labelledby="questions-title"><div><p class="m3-eyebrow">Common questions</p><h2 id="questions-title">Costs, timing and the first step.</h2><p class="m3-lede">A basic site starts at ${BASIC_SITE.priceUsd}. The first review is free.</p></div><InquiryGuide /></section>
+<Intake source="homepage" compact eyebrow="Book a free review" headline="Start with the problem." sub="Are customers leaving without requesting a quote? Do leads get lost between email and a spreadsheet? Describe one example so Michael can suggest a fix. Do not include passwords, account statements or confidential financial information.">
   <a slot="alternative" class="m3-link" href="/contact/" data-cta="home-contact" data-intent="book:project" data-section="closing">Open the full contact form →</a>
 </Intake>
 
@@ -80,10 +67,7 @@ import KineticTrack from '@/components/KineticTrack.astro';
     position: absolute;
     inset: -6% -15%;
     z-index: -1;
-    background-image: radial-gradient(ellipse at center, rgb(var(--electric) / .14), transparent 70%), linear-gradient(rgb(var(--electric) / .1) 1px, transparent 1px),
-                      linear-gradient(90deg, rgb(var(--electric) / .1) 1px, transparent 1px);
-    background-size: 100% 100%, 48px 48px, 48px 48px;
-    mask-image: radial-gradient(ellipse 50% 50% at center, black, transparent);
+    background: radial-gradient(ellipse at 58% 40%, rgb(var(--electric) / .32),transparent 56%), radial-gradient(ellipse at 38% 70%, rgb(var(--clay) / .16),transparent 46%);
   }
   .home-hero {
     grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
@@ -92,13 +76,13 @@ import KineticTrack from '@/components/KineticTrack.astro';
   }
   .hero-content { position: relative; z-index: 1; padding-block: 2rem 3rem; }
   .home-hero h1 {
-    font-size: clamp(3.7rem, 7.65vw, 6.4rem);
+    font-size: clamp(3rem, 2.1rem + 4.4vw, 6.1rem);
     font-weight: 600;
     letter-spacing: -.075em;
     line-height: .95;
   }
   .home-hero h1 span { color: rgb(var(--clay)); }
-  .home-hero .m3-lede { max-width: 42ch; font-size: clamp(1rem, 1.3vw, 1.125rem); }
+  .home-hero .m3-lede { max-width: 42ch; font-size: 1.125rem; }
   .home-hero .m3-eyebrow { display:flex; align-items:center; gap:.9rem; margin-bottom:1.75rem; }
   .home-hero .m3-eyebrow::before {
     content: "";
@@ -107,39 +91,11 @@ import KineticTrack from '@/components/KineticTrack.astro';
     background: currentColor;
   }
   .m3-eyebrow { font: 600 .74rem/1.5 ui-monospace, Consolas, monospace; letter-spacing:.12em; }
-  .hero-visual { position: relative; width: 108%; margin-left: -2%; }
-  .instrument { position: absolute; inset:0; pointer-events:none; }
-  .instrument svg { width:100%; height:100%; stroke:rgb(var(--electric) / .38); stroke-width:.65; }
-  .nodes { fill:rgb(var(--clay)); stroke:none; }
-  .home-hero .m3-manifesto {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap:0;
-    padding:0;
-    border:1px solid rgb(var(--ink-outline) / .56);
-    border-radius: var(--m3-radius);
-    background:rgb(var(--ink-panel));
-    margin: 1rem 0 2.75rem;
-  }
-  .m3-manifesto > div {
-    padding: clamp(1.2rem, 2.5vw, 2rem);
-    border:0;
-    display:grid;
-    grid-template-columns:auto 1fr;
-    align-items:baseline;
-    column-gap:1rem;
-  }
-  .m3-manifesto > div + div { border-left:1px solid rgb(var(--ink-line)); }
-  .m3-manifesto strong { font-size:clamp(1.3rem, 2.2vw, 1.85rem); letter-spacing:-.04em; }
-  .m3-manifesto p { grid-column:2; }
-  .m3-manifesto .mono { color:rgb(var(--electric)); }
-  .m3-band .container-page span { display:flex; align-items:center; gap:.8rem; }
-  .m3-band .container-page span::before { content:""; width:.4rem; height:.4rem; background:rgb(var(--clay)); transform:rotate(45deg); }
+  .hero-visual { position: relative; width: min(42rem, 12rem + 37vw); justify-self:center; }
   .m3-section + .m3-section { border-top:1px solid rgb(var(--ink-line)); }
-  .directory { margin-top:1.5rem; }
+  #home-services { scroll-margin-top: 1rem }
   .service { background: transparent; padding: 1.75rem 0 0; border:0; border-top:1px solid rgb(var(--ink-outline)); border-radius:0; }
-  .service h3 { font-size:clamp(1.35rem,2vw,1.7rem); letter-spacing:-.045em; }
+  .service h3 { font-size:clamp(1.35rem,1rem + .8vw,1.7rem); letter-spacing:-.045em; }
   .service p { max-width:38ch; }
   #roadmap .m3-card { border-left:3px solid rgb(var(--electric)); }
   #roadmap .m3-card + .m3-card { border-left-color:rgb(var(--clay)); }
@@ -154,17 +110,12 @@ import KineticTrack from '@/components/KineticTrack.astro';
   @media (max-width: 760px) {
     .home-hero { grid-template-columns: minmax(0,1fr); padding-top:0; }
     .hero-content { padding:2.5rem 0 0; }
-    .home-hero h1 { font-size:clamp(3.2rem,15vw,5rem); }
-    .hero-visual { width:min(110%, 28rem); justify-self:center; margin:0; }
+    .home-hero h1 { font-size:clamp(2.55rem,2rem + 5vw,4.2rem); }
+    .hero-visual { width:min(100%, 26rem); justify-self:center; margin:0; }
     .home-hero .m3-eyebrow { font-size:.68rem; letter-spacing:.08em; margin-bottom:1.25rem; }
     .home-hero .m3-eyebrow::before { width:1.3rem; }
     .home-hero .m3-actions { margin-top:1.5rem; }
     .home-hero .m3-actions a { width:auto; font-size:.87rem; }
-    .home-hero .m3-manifesto { grid-template-columns:1fr; margin:0 0 2rem; }
-    .m3-manifesto > div + div { border-left:0; border-top:1px solid rgb(var(--ink-line)); }
-    .m3-manifesto p { margin:0; }
-    .m3-band .container-page { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; font-size:.8rem; }
-    .m3-band .container-page span::before { flex-shrink:0; }
   }
   @media (max-width: 550px) {
     .service { display:flex; align-items:stretch; gap:0; }
@@ -174,4 +125,10 @@ import KineticTrack from '@/components/KineticTrack.astro';
     .home-hero .m3-actions a { flex:1; padding-inline:.35rem; font-size:.8rem; }
   }
 
+  .stage { background-color:color-mix(in srgb,rgb(var(--electric)) 9%,rgb(var(--ink))); border-bottom:1px solid rgb(var(--electric) / .28) }
+  :global(#main) .service { padding:clamp(1.25rem,2vw,1.85rem); border-radius:14px; border-top:3px solid rgb(var(--electric)); background-color:color-mix(in srgb,rgb(var(--electric)) 10%,rgb(var(--ink-soft))) }
+  :global(#main) .service:nth-child(2) {border-color:rgb(var(--clay)); background-color:color-mix(in srgb,rgb(var(--clay)) 9%,rgb(var(--ink-soft)))}
+  :global(#main) .service:nth-child(3) {border-color:var(--orchid);background-color:color-mix(in srgb,var(--orchid) 13%,rgb(var(--ink-soft)))}
+  #roadmap .m3-card {background:color-mix(in srgb,rgb(var(--electric)) 9%,rgb(var(--ink-soft)))}
+  #roadmap .m3-card + .m3-card {background:color-mix(in srgb,rgb(var(--clay)) 7%,rgb(var(--ink-soft)))}
 </style>

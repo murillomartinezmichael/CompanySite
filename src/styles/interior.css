@@ -1,4 +1,42 @@
 /* Shared public page treatment. Leave the homepage and private workspace independent. */
+.m3-redesign {
+  --orchid: #b48aff;
+  --nav-surface: color-mix(in srgb, rgb(var(--electric)) 16%, rgb(var(--ink)));
+  --footer-surface: color-mix(in srgb, var(--orchid) 14%, rgb(var(--ink)));
+  --brand-rule: linear-gradient(90deg, rgb(var(--electric)),var(--orchid) 54%,rgb(var(--clay)));
+}
+.m3-redesign .m3-header.hub-header,
+.m3-redesign #company-navigation { background: var(--nav-surface) }
+.m3-redesign .m3-header.hub-header { border-image: var(--brand-rule) 1; border-bottom-width: 2px }
+.m3-redesign #company-navigation a[data-active-section] {
+  color: rgb(var(--clay)); border-color: currentColor; font-weight: 600;
+}
+.m3-redesign .m3-header .m3-brand small,
+.m3-redesign .m3-header .theme-toggle { color: rgb(var(--bone)) }
+.m3-redesign .m3-header .m3-menu,
+.m3-redesign .m3-header .theme-toggle {
+  background: rgb(var(--ink)); border-color: rgb(var(--electric));
+}
+.m3-redesign footer.site-footer.m3-footer {
+  background: var(--footer-surface);
+  border-top: 4px solid transparent;
+  border-image: var(--brand-rule) 1;
+}
+.m3-redesign .m3-footer .m3-footer-grid nav h2 { color: rgb(var(--electric)) }
+.m3-redesign .m3-footer .m3-footer-grid nav:last-child h2,
+.m3-redesign .m3-footer .m3-footer-brand strong { color: rgb(var(--clay)) }
+.m3-redesign .m3-footer :is(p,a,button) { color: rgb(var(--bone)) }
+.m3-redesign .m3-footer a:is(:hover,:focus-visible) { color: rgb(var(--electric)); text-decoration: underline }
+.m3-redesign .m3-footer .m3-footer-bottom { border-color: rgb(var(--electric) / .45) }
+body.m3-redesign #main {
+  background-color: color-mix(in srgb, rgb(var(--electric)) 4%, rgb(var(--ink)));
+}
+.m3-redesign .orbit-intro .orbit-plate {
+  background: radial-gradient(ellipse closest-side, color-mix(in srgb, var(--orchid) 19%, transparent), transparent);
+}
+.m3-redesign #main .m3-card:nth-child(3n) {
+  background-color: color-mix(in srgb, var(--orchid) 9%, rgb(var(--ink-soft)));
+}
 .m3-redesign .orbit-intro {
   display: grid;
   grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
@@ -8,7 +46,7 @@
 }
 .orbit-intro > div:first-child { min-width: 0 }
 .m3-redesign .orbit-intro h1 {
-  font-size: clamp(2.45rem, 5vw, 4.35rem);
+  font-size: clamp(2.45rem, 1.7rem + 3vw, 4.35rem);
   letter-spacing: -.055em;
   line-height: 1.02;
   overflow-wrap: anywhere;
@@ -17,7 +55,7 @@
 .m3-redesign .orbit-intro h1::first-line { color: rgb(var(--bone)) }
 @media(min-width: 801px) {
   #main:is([data-page="/projects"],[data-page="/roadmaps/infrastructure"]) .orbit-intro h1 {
-    font-size: clamp(2.15rem,4.55vw,3.85rem);
+    font-size: clamp(2.15rem,1.35rem + 2.8vw,3.85rem);
   }
   #main [aria-labelledby="process-title"] { padding-block: 1.5rem }
 }
@@ -73,8 +111,8 @@
 @media(max-width: 800px) {
   .m3-redesign .orbit-intro { grid-template-columns: minmax(0,1fr); padding-block: 2.25rem; gap: 1.25rem }
   .orbit-intro .orbit-plate { max-width: 19rem; justify-self: center }
-  .m3-redesign .orbit-intro h1 { font-size: clamp(2.2rem,8.6vw,3.6rem) }
-  #main[data-page^="/projects/"] .orbit-intro h1 { font-size: min(8.6vw,3.6rem) }
+  .m3-redesign .orbit-intro h1 { font-size: clamp(2.2rem,1.7rem + 3vw,3.6rem) }
+  #main[data-page^="/projects/"] .orbit-intro h1 { font-size: clamp(1.7rem,1.15rem + 3vw,3.6rem) }
   .orbit-intro .m3-manifesto { padding: 1.25rem }
 }
 @media print { .m3-redesign .orbit-intro { display: block } }

@@ -1,4 +1,4 @@
-import { drawKnot } from './orbitKnot';
+import { drawLogo } from './logoField';
 /** Decorative, deterministic light field. No external assets or render library. */
 type Point = { x: number; y: number; z: number; size: number; tone: number; alpha: number };
 export function createOrbitalField(host: HTMLElement) {
@@ -92,7 +92,7 @@ export function createOrbitalField(host: HTMLElement) {
     }
     context.globalAlpha = 1;
     context.globalCompositeOperation = 'source-over';
-    drawKnot(context, width, height, time, easedX, easedY, colors);
+    drawLogo(context, width, height, time, easedX, easedY, colors);
     if (!host.dataset.rendered) host.dataset.rendered = 'true';
   }
   function tick(now: number) {
@@ -114,14 +114,17 @@ export function createOrbitalField(host: HTMLElement) {
     if (running) { last = 0; frame = requestAnimationFrame(tick); }
     else { cancelAnimationFrame(frame); frame = 0; }
   }
-  new ResizeObserver(() => {
+  const resize = () => {
     const bounds = host.getBoundingClientRect();
     width = bounds.width; height = bounds.height;
-    const ratio = Math.min(devicePixelRatio || 1, 1.5);
+    const ratio = Math.min(devicePixelRatio || 1, 2.5);
     surface.width = Math.round(width * ratio); surface.height = Math.round(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     draw();
-  }).observe(host);
+  };
+  new ResizeObserver(resize).observe(host);
+  // Browser zoom can change pixel density while the layout stays at its maximum width.
+  window.addEventListener('resize', resize);
   if (matchMedia('(pointer: fine)').matches) {
     host.addEventListener('pointermove', event => {
       if (!running) return;

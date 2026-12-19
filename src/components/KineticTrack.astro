@@ -1,20 +1,16 @@
 ---
-// Retain the component entry point; the visual is now an orbital light field.
+import { logoContour } from '@/lib/logoField';
 interface Props { compact?: boolean; }
 const { compact = false } = Astro.props;
-const trails = Array.from({ length: 24 }, (_, i) => {
-  const points = Array.from({ length: 100 }, (_, n) => {
-    const r = 18 + n * 1.7;
-    const a = n / 100 * 4.5 + i / 24 * Math.PI * 2;
-    return `${n ? 'L' : 'M'}${(250 + Math.cos(a) * r).toFixed(1)},${(230 + Math.sin(a) * r * .65).toFixed(1)}`;
-  });
-  return points.join(' ');
-});
+const trails = Array.from({ length: 21 }, (_, i) => logoContour(i / 20));
 ---
 <div class:list={['kinetic-track', { compact }]} data-kinetic aria-hidden="true">
-  <svg class="orbit-fallback" viewBox="0 0 500 460" fill="none" focusable="false">
-    {trails.map((path, i) => <path d={path} class:list={{ 'lime-trail': i % 7 === 0 }} />)}
-    <circle cx="250" cy="230" r="4" />
+  <svg class="orbit-fallback" viewBox="10 8 172 156" fill="none" focusable="false">
+    <linearGradient id="mark-ink" x1="30%" y1="0%" x2="65%" y2="100%">
+      <stop offset="44%" stop-color="var(--orbit-blue)" />
+      <stop offset="92%" stop-color="var(--orbit-lime)" />
+    </linearGradient>
+    {trails.map(d => <path d={d} />)}
   </svg>
   <canvas class="orbit-canvas" data-orbit-canvas></canvas>
 </div>
@@ -32,9 +28,7 @@ const trails = Array.from({ length: 24 }, (_, i) => {
   .orbit-canvas { opacity: 0; }
   [data-rendered="true"] .orbit-canvas { opacity: 1; }
   [data-rendered="true"] .orbit-fallback { visibility: hidden; }
-  .orbit-fallback path { stroke: var(--orbit-blue); stroke-width: .7; opacity: .4; }
-  .orbit-fallback .lime-trail { stroke: var(--orbit-lime); }
-  .orbit-fallback circle { fill: var(--orbit-white); }
+  .orbit-fallback path { stroke: url(#mark-ink); stroke-width: .48; opacity: .65; stroke-linejoin: round; }
   .compact { max-width: 440px; margin-inline: auto; }
 
 </style>

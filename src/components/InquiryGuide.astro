@@ -1,0 +1,36 @@
+---
+import { BASIC_SITE } from '@/config/offers';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const questions = [
+  ['How much does a website cost?', `A one-page website or refresh starts at $${BASIC_SITE.priceUsd}. A business website costs $1,000–$2,000. Larger builds over $2,000 get a custom quote. Michael confirms the scope and price before work begins.`],
+  ['What’s included in a free review?', 'Michael checks how the site works on a phone, how quickly it loads and how easily a visitor can request a quote. He emails a five-minute video within 24 hours. No sales call is required.'],
+  ['Can M3MM fix an existing website?', 'Yes. A slow page, broken form or hard-to-find booking button can be reviewed on its own. Include the page address and what happened when a customer tried to use it.'],
+  ['What if the business has no website?', 'Share the business name, the services it offers and how customers should get in touch. A social media page or a few photos of past work can help Michael recommend a starting point.'],
+  ['How does payment work?', `For a basic site, a $${BASIC_SITE.depositUsd} down payment reserves the build window. The down payment is non-refundable. Other payments are refundable before launch.`]
+];
+---
+<div class:list={['answers',{compact}]}>
+  {questions.map(([question,answer], i) => (
+    <details name={compact ? 'assistant-answers' : 'inquiry-answers'}>
+      <summary>{question}</summary>
+      <p>{answer}</p>
+      {i === 0 && <a href="/services/#packages" data-cta="faq-packages" data-intent="product:website-options" data-section="inquiries">Compare packages →</a>}
+    </details>
+  ))}
+  <a class="updates" href="/roadmap/#signup-heading" data-cta="faq-updates" data-section="inquiries" data-intent="book:roadmap-subscribe">Request project updates by email →</a>
+</div>
+<style>
+  .answers {min-width:0}
+  details {border-top:1px solid rgb(var(--ink-outline) / .6)}
+  summary {display:flex;gap:.8rem;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;padding:1.1rem 0;font-weight:600}
+  summary::-webkit-details-marker {display:none}
+  summary::after {content:'+';color:rgb(var(--electric));font-size:1.4em;line-height:1}
+  details[open] summary::after {content:'−'}
+  p {color:rgb(var(--bone-dim));max-width:60ch;margin:0 0 1rem}
+  a {display:inline-flex;align-items:center;min-height:44px;color:rgb(var(--electric));text-decoration:underline;text-underline-offset:.25em}
+  .updates {margin-top:.6rem}
+  .compact {font-size:.84rem;line-height:1.5;color:rgb(var(--bone))}
+  .compact summary {padding:.7rem 0;min-height:44px}
+  .compact a {margin:0}
+</style>

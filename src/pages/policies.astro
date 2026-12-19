@@ -6,7 +6,7 @@ import Footer from '@/components/Footer.astro';
 
 <Layout
   title="Company policies — M3MM"
-  description="M3MM company policies covering workplace vaccination, accessibility, and how policy updates are published."
+  description="M3MM company policies covering project inquiries, email updates, accessibility and workplace requirements."
   path="/policies"
   breadcrumbs={[
     { name: 'M3MM', url: '/' },
@@ -32,10 +32,9 @@ import Footer from '@/components/Footer.astro';
         Company policies,<br />
         <span class="text-bone-dim">written in plain English.</span>
       </h1>
-<nav class="m3-doc-nav" aria-label="On this page"><a href="#covid-policy-heading" data-cta="policies-section" data-section="policies">COVID-19 vaccination</a><a href="#accessibility-policy-heading" data-cta="policies-section" data-section="policies">Accessibility</a><a href="#updates-heading" data-cta="policies-section" data-section="policies">Updates and scope</a></nav>
+<nav class="m3-doc-nav" aria-label="On this page"><a href="#inquiries" data-cta="policies-inquiries" data-intent="product:company-policies" data-section="policies">Inquiries and email</a><a href="#covid-policy-heading" data-cta="policies-section" data-section="policies">COVID-19 vaccination</a><a href="#accessibility-policy-heading" data-cta="policies-section" data-section="policies">Accessibility</a><a href="#updates-heading" data-cta="policies-section" data-section="policies">Updates and scope</a></nav>
       <p class="mt-7 max-w-2xl text-lg leading-relaxed text-bone-dim">
-        The rules M3MM has formally adopted are published here so employees, contractors,
-        applicants, clients, and visitors know what to expect.
+        Find out what to include in a project request, how to ask for email updates and how to report a problem using the site. Workplace policies are listed below.
       </p>
 
       <div class="mt-14 grid gap-10 lg:grid-cols-[240px,minmax(0,1fr)] lg:gap-16">
@@ -49,6 +48,12 @@ import Footer from '@/components/Footer.astro';
         </aside>
 
         <div class="space-y-10">
+          <article id="inquiries" class="panel p-6 sm:p-9" aria-labelledby="inquiry-heading">
+            <h2 id="inquiry-heading">Project inquiries and email updates</h2>
+            <p class="mt-5 text-bone-dim">The inquiry form sends the business details, contact information and project description to M3MM so Michael can respond. A page address and an example of what went wrong are helpful. Keep passwords, payment details and confidential records out of forms and chat.</p>
+            <p class="mt-5 text-bone-dim">Project updates are optional. To request them, enter an email address on the <a class="m3-link" href="/roadmap/#signup-heading" data-cta="policy-updates" data-intent="book:roadmap-subscribe" data-section="policies">project roadmap</a> and list the projects of interest. To change or stop updates, contact Michael through the <a class="m3-link" href="/contact/#intake" data-cta="policy-contact" data-intent="product:company-policies" data-section="policies">contact form</a>.</p>
+            <p class="mt-5 text-bone-dim">M3MM responds to general questions as soon as possible. Free website reviews have a separate 24-hour turnaround.</p>
+          </article>
           <article id="covid-vaccination" class="panel relative overflow-hidden p-6 sm:p-9" aria-labelledby="covid-policy-heading">
             <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-clay to-transparent"></div>
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink-line pb-5">

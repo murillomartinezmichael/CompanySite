@@ -16,7 +16,7 @@ const grouped=DROPS.reduce<Record<string,typeof DROPS>>((a,d)=>{(a[d.quarter]||=
 <div class="container-page m3-section roadmap-scope"><RoadmapFilters/>{quarterOrder.map((q,index)=><section data-roadmap-quarter aria-labelledby={'quarter-'+index} class="m3-roadmap-group"><div class="m3-section-head"><h2 id={'quarter-'+index}>{q}</h2><p>{grouped[q].length} {grouped[q].length===1?'build':'builds'}</p></div><RoadmapTimeline drops={grouped[q]}/></section>)}
 <section class="signup" aria-labelledby="signup-heading">
         <h2 id="signup-heading" class="section-head">Follow a build</h2>
-        <p class="signup-copy">Leave your email and the builds you’re interested in. Your request goes directly to M3MM.</p>
+        <p class="signup-copy">Where should Michael send project updates? Enter an email address and, optionally, the projects to follow. This request is separate from a free review.</p>
 
         <form
           id="roadmap-signup"

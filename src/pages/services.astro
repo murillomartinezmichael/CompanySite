@@ -15,6 +15,23 @@ import { BASIC_SITE } from '@/config/offers';
   <OrbitPlate shape="layers" />
 </section>
 <section class="m3-section container-page"><div class="m3-grid"><article class="m3-card"><Blueprint shape="web" /><p class="m3-eyebrow">01 / Customer experience</p><h2>Websites</h2><p>New business sites, focused repairs and complete rebuilds. Mobile-first layouts, service pages, proof and lead capture.</p><p><strong>Basic sites from ${BASIC_SITE.priceUsd}.</strong> Business packages and custom scopes stay clearly separated.</p><a class="m3-link" href="/websites/" data-cta="services-websites" data-section="services">See website packages &amp; examples →</a></article><article class="m3-card"><Blueprint shape="app" /><p class="m3-eyebrow">02 / Useful software</p><h2>Web applications</h2><p>Focused tools for a specific workflow: information, records, approvals and the work between systems.</p><p>Scope and delivery requirements are agreed before pricing. Preview products are labeled honestly.</p><a class="m3-link" href="/contact/?intent=tier:custom:scoped-project#intake" data-cta="services-apps" data-section="services" data-intent="tier:custom:scoped-project">Discuss an application →</a></article><article class="m3-card"><Blueprint shape="flow" /><p class="m3-eyebrow">03 / Repeatable work</p><h2>Automation &amp; AI</h2><p>Connect repetitive steps, surface useful information and preserve the approval points that matter.</p><p>Access, data handling and provider costs are reviewed before a live connection is enabled.</p><a class="m3-link" href="/contact/?intent=tier:custom:scoped-project#intake" data-cta="services-automation" data-section="services" data-intent="tier:custom:scoped-project">Map an automation →</a></article></div></section>
+<section id="packages" class="m3-section container-page" aria-labelledby="package-title">
+  <div class="m3-section-head">
+    <div><p class="m3-eyebrow">Website packages</p><h2 id="package-title">What does a website cost?</h2></div>
+    <a class="m3-link" href="/websites/#services" data-cta="package-details" data-intent="product:website-options" data-section="services">See everything included →</a>
+  </div>
+  <div class="m3-grid">
+    <article class="m3-card"><h3>Basic site or refresh</h3><p class="rate">From ${BASIC_SITE.priceUsd}</p><p>A single page for a local business, with a phone-friendly layout, contact options and search basics.</p><a class="m3-link" href="/start/" data-cta="basic-package" data-section="services" data-intent="tier:website:starter">See the ${BASIC_SITE.depositUsd} deposit terms →</a></article>
+    <article class="m3-card"><h3>Business website</h3><p class="rate">$1,000–$2,000</p><p>A homepage, service sections, examples of past work, customer reviews and a form for new inquiries.</p><a class="m3-link" href="/contact/?intent=tier:website:business#intake" data-cta="business-package" data-section="services" data-intent="tier:website:business">Discuss a business site →</a></article>
+    <article class="m3-card"><h3>Custom website</h3><p class="rate">Over $2,000</p><p>A tailored quote for multiple locations, a customer portal or connections to booking and business software.</p><a class="m3-link" href="/contact/?intent=tier:custom:scoped-project#intake" data-cta="custom-package" data-section="services" data-intent="tier:custom:scoped-project">Request a quote →</a></article>
+  </div>
+  <p class="m3-lede">Michael confirms the scope and price before work begins. The first site review is free.</p>
+</section>
+<style>
+  #packages { border-block:1px solid rgb(var(--ink-line));scroll-margin-top:6rem }
+  #packages .rate {font:600 clamp(1.6rem,2.65vw,2.3rem)/1.1 'Space Grotesk',sans-serif;color:rgb(var(--electric));letter-spacing:-.05em}
+  #packages article:nth-child(2) .rate {color:rgb(var(--clay))}
+</style>
 <section class="m3-section container-page m3-split"><div><p class="m3-eyebrow">How it works</p><h2>Scope. Build.<br/>Verify. Hand over.</h2></div><div class="m3-reading"><p>Start with a concrete problem, existing tools and the people who will use the result. We agree what belongs in the build—and what does not.</p><p>Then we implement and test the actual workflow, including mobile use, forms and the handoff. Launch requirements and third-party costs stay explicit.</p><div class="m3-actions"><a class="m3-button primary" href="/audit/#intake" data-cta="services-review" data-section="services" data-intent="book:free-review">Get a free site review</a><a class="m3-link" href="/projects/" data-cta="services-projects" data-section="services">Explore the work →</a></div></div></section>
 
 <Footer slot="footer" path="/services" />
