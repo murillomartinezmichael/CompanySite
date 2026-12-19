@@ -1,4 +1,5 @@
 ---
+import { logoContour } from '@/lib/logoField';
 import { servedHref } from '@/lib/servedUrl';
 import { emailUser, emailHost } from '@/config/contact';
 interface Props {
@@ -19,7 +20,33 @@ const intakeHref = hasIntakeOnPage ? '#intake' : '/audit/#intake';
 const EMAIL_SUBJECT = 'Free site review request — m3mm.net';
 const EMAIL_BODY = "Hey Mike,\n\nBusiness: \nCurrent site: \nWhat's frustrating me: \n\n— sent from m3mm.net footer";
 ---
-<footer class="site-footer m3-footer"><div class="container-page m3-footer-grid"><div><a href="/" class="m3-footer-brand" data-cta="footer-home" data-section="footer"><img src="/official-logo-192.png" alt="" width="52" height="52" loading="lazy"/><strong>M3MM</strong></a><p>Modernize. Mobilize. Multiply.</p><p>Websites, software, and practical automation.<br/>Built in Atlanta.</p></div><nav aria-label="Explore M3MM"><h2>Explore</h2><a href="/services/" data-cta="footer-services" data-section="footer">Services</a><a href="/process/" data-cta="footer-process" data-intent="product:process" data-section="footer">How we work</a><a href="/projects/" data-cta="footer-projects" data-section="footer">Projects</a><a href="/roadmaps/" data-cta="footer-roadmaps" data-section="footer">Both roadmaps</a></nav><nav aria-label="Get started"><h2>Let’s build</h2><a href="/contact/" data-cta="footer-contact" data-section="footer">Start a conversation</a><a href={servedHref(intakeHref)} data-cta="footer-intake" data-section="footer" data-intent="book:free-review">Free site review</a><a href="/audit/#intake" data-cta="footer-email" data-section="footer" data-intent="book:free-review" data-em-u={emailUser} data-em-h={emailHost} data-em-sub={EMAIL_SUBJECT} data-em-body={EMAIL_BODY}>Email Michael</a><a
+<footer class="site-footer m3-footer">
+  <div class="container-page m3-footer-grid">
+    <div class="invitation">
+      <p class="studio">M3MM · Atlanta, Georgia</p>
+      <h2>Have a project<br/><span>in mind?</span></h2>
+      <div class="actions">
+        <a href="/contact/" data-cta="footer-contact" data-section="footer">Start a conversation ↗</a>
+        <a href={servedHref(intakeHref)} data-cta="footer-intake" data-section="footer" data-intent="book:free-review">Free site review →</a>
+      </div>
+      <a href="/audit/#intake" data-cta="footer-email" data-section="footer" data-intent="book:free-review" data-em-u={emailUser} data-em-h={emailHost} data-em-sub={EMAIL_SUBJECT} data-em-body={EMAIL_BODY}>Email Michael</a>
+    </div>
+    <a class="signature" href="/" data-cta="footer-home" data-section="footer" aria-label="M3MM home">
+      <svg viewBox="10 8 172 156" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round">
+        {Array.from({length:16},(_,i)=><path d={logoContour(i/15)} opacity={.36+i*.035} stroke-width=".65"/>)}
+      </svg>
+      <strong>M3MM</strong>
+    </a>
+    <nav aria-label="Explore M3MM">
+      <h2>Explore</h2>
+      <a href="/services/" data-cta="footer-services" data-section="footer">Services</a>
+      <a href="/projects/" data-cta="footer-projects" data-section="footer">Projects</a>
+      <a href="/process/" data-cta="footer-process" data-intent="product:process" data-section="footer">How we work</a>
+      <a href="/roadmaps/" data-cta="footer-roadmaps" data-section="footer">Roadmaps</a>
+    </nav>
+    <nav aria-label="Resources">
+      <h2>Resources</h2>
+      <a
         href="https://siteguide-production.up.railway.app/demos?utm_source=m3mm&utm_medium=footer&utm_campaign=downshift&utm_content=footer-link"
         target="_blank"
         rel="noopener"
@@ -27,7 +54,15 @@ const EMAIL_BODY = "Hey Mike,\n\nBusiness: \nCurrent site: \nWhat's frustrating 
         data-cta="footer-siteguide"
         data-section="footer"
         data-intent="product:siteguide"
-      >Templates ↗</a><a href="/resume/" data-cta="footer-resume" data-section="footer">Experience &amp; resume</a></nav></div><div class="container-page m3-footer-bottom"><p>© {year} Michael Murillo-Martinez</p><nav aria-label="Company information"><a href="/about/" data-cta="footer-about" data-section="footer">About M3MM</a><a href="/policies/" data-cta="footer-policies" data-section="footer">Policies</a><a href="/accessibility/" data-cta="footer-a11y" data-section="footer">Accessibility</a></nav><button type="button" class="motion-toggle" data-motion-toggle hidden aria-pressed="false" data-cta="footer-motion-toggle" data-section="footer">Pause motion</button></div></footer><script is:inline>
+      >Templates ↗</a>
+      <a href="/resume/" data-cta="footer-resume" data-section="footer">Résumé</a>
+      <a href="/services/#packages" data-cta="footer-packages" data-section="footer" data-intent="product:website-options">Packages</a>
+      <a href="/roadmap/#signup-heading" data-cta="footer-updates" data-section="footer" data-intent="book:roadmap-subscribe">Email updates</a>
+    </nav>
+  </div>
+  <div class="container-page m3-footer-bottom"><p><img src="/official-logo-192.png" width="32" height="32" alt="" loading="lazy" />© {year} Michael Murillo-Martinez</p><nav aria-label="Company information"><a href="/about/" data-cta="footer-about" data-section="footer">About M3MM</a><a href="/policies/" data-cta="footer-policies" data-section="footer">Policies</a><a href="/accessibility/" data-cta="footer-a11y" data-section="footer">Accessibility</a></nav><button type="button" class="motion-toggle" data-motion-toggle hidden aria-pressed="false" data-cta="footer-motion-toggle" data-section="footer">Pause motion</button></div>
+</footer>
+<script is:inline>
   // Hydrate the footer email link to a real mailto: without leaving the
   // address in HTML source. A raw address trips Cloudflare's Email Address
   // Obfuscation, which injects a render-blocking cdn-cgi email-decode script
@@ -45,10 +80,37 @@ const EMAIL_BODY = "Hey Mike,\n\nBusiness: \nCurrent site: \nWhat's frustrating 
     a.textContent = addr;
   })();
 </script>
-<style>.m3-footer{border-top:1px solid rgb(var(--ink-line));margin-top:var(--m3-gap);background:rgb(var(--ink-soft))}.m3-footer-grid{display:grid;grid-template-columns:1.35fr .8fr 1.1fr;gap:var(--m3-gap);padding-block:3.5rem}.m3-footer-brand{display:inline-flex;gap:1rem;align-items:center}.m3-footer-brand img{object-fit:contain}.m3-footer-brand strong{font:600 1.5rem/1 'Space Grotesk',sans-serif}.m3-footer p{font-size:.875rem;color:rgb(var(--bone-muted));margin-top:1rem}.m3-footer nav{display:flex;flex-direction:column}.m3-footer h2{font:600 .8rem/1.5 Inter,sans-serif;text-transform:uppercase;color:rgb(var(--electric));letter-spacing:.08em;margin-bottom:.8rem}.m3-footer nav a{font-size:.875rem;color:rgb(var(--bone-dim));display:flex;align-items:center;min-height:44px;overflow-wrap:anywhere}.m3-footer nav a:hover{color:rgb(var(--electric))}.m3-footer-bottom{border-top:1px solid rgb(var(--ink-line));padding-block:1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}.m3-footer-bottom p{margin:0;font-size:.8rem}.m3-footer-bottom nav{flex-direction:row;gap:1.5rem;flex-wrap:wrap}.m3-footer-bottom nav a{font-size:.8rem}@media(max-width:750px){.m3-footer-grid{grid-template-columns:1fr 1fr;gap:2rem}.m3-footer-grid>div{grid-column:1/-1}.m3-footer-bottom{align-items:start;flex-direction:column}}
-@media(max-width:480px) {
-  .m3-footer-grid { grid-template-columns: 1fr; gap: 1.5rem; padding-block: 2rem; }
-  .m3-footer-grid nav { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; }
-  .m3-footer-grid h2, .m3-footer-grid [data-cta="footer-email"] { grid-column: 1 / -1; }
-}
+<style>
+  .m3-footer-grid {display:grid;grid-template-columns:2.3fr 1.15fr .8fr .8fr;gap:clamp(1rem,3vw,3rem);align-items:center;padding-block:clamp(3rem,6vw,5rem)}
+  .studio,nav h2 {font:600 .78rem/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem}
+  .m3-footer .invitation .studio {color:rgb(var(--electric))}
+  .invitation h2 {font-size:clamp(2.65rem,2rem + 2.3vw,4.6rem);line-height:1;letter-spacing:-.06em}
+  .invitation h2 span {color:rgb(var(--clay))}
+  .actions,.m3-footer-bottom,.m3-footer-bottom nav {display:flex;align-items:center;gap:.5rem 1.4rem;flex-wrap:wrap}
+  .actions {margin:1.7rem 0 .45rem}
+  a,button {display:inline-flex;align-items:center;min-height:44px;font-size:.94rem}
+  .m3-footer .actions a:first-child {color:rgb(var(--ink));background:rgb(var(--clay));padding:.7rem 1rem;border-radius:.55rem;font-weight:650}
+  .invitation > a {overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:5px;max-width:100%}
+  .m3-footer .signature {display:grid;justify-items:center;color:rgb(var(--electric));max-width:14rem}
+  .signature strong {font:650 1.8rem/1 'Space Grotesk',sans-serif;letter-spacing:-.06em}
+  .signature svg {width:100%;transition:transform .25s}
+  .signature:hover svg {transform:translateY(-5px)}
+  .m3-footer-grid nav {display:flex;align-items:flex-start;flex-direction:column}
+  .m3-footer-bottom {border-top:1px solid;padding-block:1.1rem;justify-content:space-between;padding-right:4.5rem}
+  .m3-footer-bottom :is(a,p,button) {font-size:.84rem}
+  .m3-footer-bottom p {display:flex;align-items:center;gap:.7rem}
+  .m3-footer-bottom img {border-radius:6px}
+  .motion-toggle {text-decoration:underline;text-underline-offset:4px}
+  @media(max-width:1050px) {
+    .m3-footer-grid {grid-template-columns:1fr 1fr}
+    .signature {justify-self:center;width:75%}
+    .m3-footer-bottom {padding-bottom:5rem}
+  }
+  @media(max-width:650px) {
+    .m3-footer-grid {grid-template-columns:1fr 1fr;row-gap:2rem}
+    .invitation {grid-column:1/-1;min-width:0}
+    .m3-footer .signature {grid-column:1/-1;grid-row:3;display:flex;width:auto;gap:.5rem;justify-self:start}
+    .signature svg {width:4rem}
+    .m3-footer-bottom nav {gap:.75rem}
+  }
 </style>
