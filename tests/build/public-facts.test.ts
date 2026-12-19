@@ -73,12 +73,12 @@ it('resolves published project links to registry pages and labels featured proje
       expect(page(`projects/${slug}/`)).toContain('class="m3-detail-meta"');
     }
   }
-  const directory = page('projects/');
+  const directory = page('release-directory/');
   for (const status of ['released', 'next', 'upcoming']) {
     expect(directory).toContain(`<option value="${status}">${statusLabel(status)}</option>`);
   }
-  const featured = [...page('').matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)]
-    .map(match => match[1]).filter(card => card.includes('data-cta="selected-project"'));
+  const featured = [...page('roadmaps/').matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)]
+    .map(match => match[1].replace(/ data-astro-cid-[a-z0-9]+/g,'')).filter(card => card.includes('data-cta="selected-project"'));
   expect(featured).toHaveLength(3);
   for (const card of featured) {
     const slug = card.match(/href="\/projects\/([^"/]+)\/?"/)![1];

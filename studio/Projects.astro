@@ -1,0 +1,11 @@
+---
+const {es}=Astro.props
+const t=(a:string,b:string)=>es?b:a
+---
+<section class="work" id="work"><div class="shell section">
+<p class="kicker">{t('Selected work','Proyectos destacados')}</p>
+<div class="split introWork"><h2><a href="https://ariesoutdoorliving.com/">Aries Outdoor Living ↗</a></h2><p>{t('A homeowner can compare deck designs, see a finished pergola and request an estimate in one visit. Watch the 18-second walkthrough.','En una sola visita se pueden comparar diseños de terrazas, ver una pérgola terminada y pedir un presupuesto. Recorrido de 18 segundos.')}</p></div>
+<video controls playsinline preload="none" poster="/videos/aries-design-studio.webp" width="1440" height="900" aria-label={t('Aries website tour','Recorrido por el sitio de Aries')} src="/videos/aries-design-tour.mp4">
+<track default kind="captions" srclang={es?'es':'en'} label={es?'Español':'English'} src={es?'/aries-es.vtt':'/videos/aries-design-tour.en.vtt'}/></video>
+<div class="base"><span>{t('Client website · Released','Sitio de cliente · Publicado')}</span><a href="https://ariesoutdoorliving.com/">{t('Visit Aries','Visitar Aries')} ↗</a></div>
+</div></section>

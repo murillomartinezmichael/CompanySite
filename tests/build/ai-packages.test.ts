@@ -11,7 +11,7 @@ for (const [route,es] of [['ai-solutions',false],['es/soluciones-ia',true]] as c
       const card=html.split('<article').find(tag=>tag.includes('data-cta="ai-'+tier.id+'"'))
       expect(card).toContain(tier.name[es?1:0])
       expect(card).toContain(aiPrice(tier.usd,es))
-      expect(card?.replaceAll('&amp;','&')).toContain('/contact/?service=1&package='+i+'#intake')
+      expect(card?.replaceAll('&amp;','&')).toContain((es?'/es/contacto/':'/contact/')+'?service=1&package='+i+'#intake')
     })
   })
 }

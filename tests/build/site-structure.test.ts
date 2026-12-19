@@ -36,14 +36,14 @@ describe('rendered site structure', () => {
     expect(nav).toBeDefined();
     const links = anchors(nav!);
     const current = links.filter(tag => tag.includes('aria-current="page"'));
-    const exact = route === '/services' || route === '/audit' ? [route + '/'] : [];
+    const exact = route === '/services' || route === '/about' ? [route + '/'] : [];
     expect(current.map(hrefOf)).toEqual(exact);
     expect(links.filter(tag => tag.includes('data-active-section')).map(hrefOf))
       .toEqual(route === '/websites' ? ['/services/'] : exact);
   });
 
   it('hides project filters and shows all project rows before JavaScript runs', () => {
-    const html = pages.find(page => page.route === '/projects/')!.html;
+    const html = pages.find(page => page.route === '/release-directory/')!.html;
     const controls = html.match(/<div\b[^>]*class="m3-filter"[^>]*>/)?.[0];
     expect(controls).toMatch(/\shidden(?=[\s=>])/);
     const rows = html.match(/<article\b[^>]*\sdata-project-row\b[^>]*>/g) ?? [];

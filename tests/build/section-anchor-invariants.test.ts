@@ -68,9 +68,10 @@ describe('§ 1 — page anchors resolve to sections on the same page', () => {
 
   it('keeps About in the footer alongside policies and accessibility', () => {
     const home = read('dist/index.html');
-    const top = home.match(/<nav[^>]*id="company-navigation"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
-    expect(top).toContain('href="/audit/"');
-    expect(top).not.toContain('href="/about/"');
+    const top = home.match(/<nav[^>]*id="menu"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
+    expect(top).toContain('href="/contact/"');
+      expect(top).toContain('href="/roadmaps/"');
+    expect(top).toContain('href="/about/"');
     const bottom = home.match(/<nav[^>]*aria-label="Company information"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
     for (const path of ['about', 'policies', 'accessibility']) expect(bottom).toContain('href="/'+path+'/"');
   });

@@ -123,53 +123,44 @@ it('sticky mobile CTA is at least 48px tall (Google tap size)', () => {
   expect(rule).toMatch(/min-height:\s*48px/);
 });
 
-describe('homepage carries the intake form', () => {
-  const home = read('dist/index.html');
-  it('renders the form with homepage attribution', () => {
-    expect(home).toMatch(/<section[^>]*id="intake"/);
-    expect(home).toMatch(/name="source"[^>]*value="homepage"|value="homepage"[^>]*name="source"/);
-    expect(home).toContain('Start with the problem.');
-  });
-  it('sticky button and footer link jump to the on-page form', () => {
-    expect(home.match(/<a[^>]*id="sticky-cta"[^>]*>/)?.[0]).toContain('href="#intake"');
-    expect(home.match(/<a\b[^>]*data-cta="footer-intake"[^>]*>/)?.[0]).toContain('href="#intake"');
-  });
-  it('/contact links its own form, not /audit', () => {
-    const contact = read('dist/contact/index.html');
-    expect(contact.match(/<a[^>]*id="sticky-cta"[^>]*>/)?.[0]).toContain('href="#intake"');
-  });
-});
-
-describe('homepage form is the compact 4-field version', () => {
-  const visible = (html: string) => {
-    const form = html.match(/<form[^>]*id="intake-form"[\s\S]*?<\/form>/)?.[0] ?? '';
-    return [...form.matchAll(/<(input|textarea|select)\b[^>]*>/g)]
-      .map((m) => m[0])
-      .filter((t) => !/type="hidden"/.test(t) && !/name="company_website"/.test(t))
-      .map((t) => t.match(/name="([^"]+)"/)?.[1]);
-  };
-  it('shows name, email, business type and frustration only', () => {
-    expect(visible(read('dist/index.html'))).toEqual(['name', 'email', 'businessType', 'frustration']);
-  });
-  it('keeps currentUrl and referredBy as hidden inputs so ?url= / ?ref= prefill still submits', () => {
-    const home = read('dist/index.html');
-    expect(home).toMatch(/<input type="hidden" name="currentUrl"/);
-    expect(home).toMatch(/<input type="hidden" name="referredBy"/);
-  });
-  it('other pages keep the full form', () => {
-    expect(visible(read('dist/contact/index.html'))).toEqual(
-      ['name', 'email', 'businessType', 'currentUrl', 'frustration', 'referredBy']);
-  });
-});
-
+describe('Studio routes visitors to one inquiry form per language', () => {
+  for (const [prefix,contact,audit] of [['','contact','audit'],['es/','contacto','revision']]) {
+    const home=read('dist/'+prefix+'index.html')
+    const dest='/'+prefix+contact+'/'
+    const review='/'+prefix+audit+'/'
+    it('keeps forms and prices off '+prefix+'home and links directly to contact',()=>{
+      expect(home).not.toContain('action="/api/lead"')
+      expect(home.split('<main')[1].split('</main>')[0]).not.toContain('$500')
+      for(const cta of ['home-contact','footer-intake']){
+        expect(home.match(new RegExp('<a[^>]*data-cta="'+cta+'"[^>]*>'))?.[0]).toContain('href="'+dest+'"')
+      }
+    })
+    for(const route of [dest,review]){
+      const page=read('dist'+route+'index.html')
+      it(route+' provides one attributed intake with a working jump link',()=>{
+        expect(page.match(/<form id="intake-form"/g)).toHaveLength(1)
+        expect(page).toContain('id="intake"')
+        expect(page).toContain('name="source" value="contact-page"')
+        expect(page.match(/<a[^>]*id="sticky-cta"[^>]*>/)?.[0]).toContain('href="#intake"')
+      })
+      it(route+' supports all inquiry modes and referral fields',()=>{
+        const form=page.match(/<form id="intake-form"[\s\S]*?<\/form>/)?.[0]||''
+        for(const name of ['name','email','businessType','currentUrl','frustration','referredBy','service'])expect(form).toContain('name="'+name+'"')
+        for(const value of ['book:project','book:free-review','general'])expect(form).toContain('value="'+value+'"')
+        expect(form).toMatch(/<textarea[^>]*name="frustration"[^>]*required/)
+        expect(form).toContain('action="/api/lead"')
+      })
+    }
+  }
+})
 describe('chat widget review link follows the page', () => {
   const link = (page: string) => read(page).match(/<a[^>]*data-cta="chat-widget-review-link"[^>]*>/)?.[0] ?? '';
   it('jumps to the on-page form where there is one', () => {
-    for (const page of ['dist/index.html', 'dist/contact/index.html', 'dist/start/index.html', 'dist/for/roofing/index.html'])
+    for (const page of ['dist/audit/index.html', 'dist/start/index.html', 'dist/for/roofing/index.html'])
       expect(link(page), page).toContain('href="#intake"');
   });
   it('goes to /audit#intake elsewhere', () => {
-    for (const page of ['dist/services/index.html', 'dist/about/index.html'])
+    for (const page of ['dist/index.html','dist/contact/index.html','dist/services/index.html', 'dist/about/index.html'])
       expect(link(page), page).toContain('href="/audit/#intake"');
   });
 });

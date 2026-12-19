@@ -6,6 +6,6 @@
       "@/*": ["src/*"]
     }
   },
-  "include": ["src/**/*", ".astro/types.d.ts"],
+  "include": ["src/**/*", "studio/**/*", ".astro/types.d.ts"],
   "exclude": ["dist", "legacy"]
 }

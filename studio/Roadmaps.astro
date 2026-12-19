@@ -1,0 +1,174 @@
+---
+import {DROPS} from './data'
+import {PUBLIC_PROJECTS,statusLabel} from '../src/config/public-projects'
+import {ENVIRONMENT_AREAS as areas,INFRASTRUCTURE_PHASES as phases,INFRASTRUCTURE_MILESTONES as milestones,infrastructureStatusLabel} from '../src/config/environment'
+import {url,routes} from './data'
+const {i,es}=Astro.props
+const t=(a:string,b:string)=>es?b:a
+const link=(n:number)=>url(n,es)
+const first=12+areas.length
+const area=areas[i-12],project=DROPS[i-first]
+const status={released:t('Released','Publicado'),next:t('Next release','Próximo lanzamiento'),testing:t('Testing','En pruebas'),upcoming:t('Planned','En planificación')}
+const target=(d:typeof DROPS[number])=>d.dateLabel==='WAITING'?t('Waiting','En espera'):d.status==='upcoming'?t('Target · ','Objetivo · ')+d.date:d.status==='released'?d.date:''
+const next=DROPS.findIndex(d=>d.status==='next')
+const destination=project?.url==='/websites/'?link(1)+'#packages':project?.url==='/'?link(0):project?.url
+---
+<section class="shell maps">
+<nav class="buttons" aria-label={t('Roadmaps','Planes')}>{[9,10,11].map(n=><a href={link(n)} aria-current={i===n?'page':undefined}>{routes[n][es?3:2]}</a>)}</nav>
+{(i===9||i===10)&&next>=0&&<a class="row" href={link(first+next)}><h2>{DROPS[next].name} ↗</h2><p>{t('30 mobile website checks in one report. See a sample.','30 comprobaciones web para móviles en un informe. Ver ejemplo.')}</p><small>{status.next}</small></a>}
+{i===9&&<div class="tracks">{[10,11].map((n,k)=><a href={link(n)}>
+<p class="kicker">0{k+1} / {k?t('Systems','Sistemas'):t('Products','Productos')}</p>
+<h2>{routes[n][es?3:2]} ↗</h2>
+<p>{k?t('Explore the systems behind the studio, from backup recovery to local AI capacity.','Explora los sistemas del estudio, desde la recuperación de datos hasta la IA local.'):t('See what has shipped, try previews and follow the next builds.','Consulta los lanzamientos, prueba las versiones preliminares y sigue los próximos proyectos.')}</p>
+<strong>{k?areas.length+t(' areas · ',' áreas · ')+milestones.length+t(' milestones',' hitos'):DROPS.length+t(' projects · ',' proyectos · ')+DROPS.filter(d=>d.status==='released').length+t(' released',' publicados')}</strong>
+</a>)}</div>}
+{i===9&&<section class="featured"><h2>{t('Release highlights','Lanzamientos destacados')}</h2>
+{PUBLIC_PROJECTS.filter(p=>['ariesoutdoorliving','teardown','siteguide'].includes(p.slug)).map(p=><article><a href={'/projects/'+p.slug+'/'} data-cta="selected-project"><h3>{p.name}</h3><span lang="en" data-status={p.status}>{statusLabel(p.status)}</span></a></article>)}</section>}
+{i===10&&<><a class="arrow" href="/release-directory/">{t("Browse the full release registry","Consultar el registro de lanzamientos")} →</a>
+<p>{t('Dates for planned projects are targets. A past date alone does not confirm a release.','Las fechas previstas son orientativas. Solo los lanzamientos confirmados aparecen como publicados.')}</p>
+<label class="roadmap-filters" hidden>{t('Filter by status','Filtrar por estado')}<select id="filter"><option value="">{t('All projects','Todos los proyectos')}</option>{Object.entries(status).map(([key,name])=><option value={key}>{name}</option>)}</select></label>
+{Object.entries(status).map(([key,name],idx)=><section id={'quarter-'+idx} data-track={key}>
+<h2>{name}</h2>
+{DROPS.map((d,n)=>d.status===key&&<a class="row" href={link(first+n)}><h3>{d.name}</h3><p lang="en">{d.blurb}</p><small>{target(d)} ↗</small></a>)}
+</section>)}</>}
+{project&&<article><p class="kicker">{status[project.status]} {target(project)}</p><p class="lead" lang="en">{project.blurb}</p>
+<div class="buttons">{destination&&<a class="solid" data-resume={project.category==='Career'?true:undefined} href={destination}>{project.category==='Career'?t('Full résumé (EN)','Currículum completo (EN)'):project.status==='released'?t('Visit project','Ver proyecto'):t('View preview','Ver avance')} ↗</a>}<a href={link(10)+'?project='+(i-first)+'#follow'}>{t('Follow a build','Seguir un proyecto')} ↓</a></div></article>}
+{i===10&&<section id="follow" class="signup"><h2 id="signup-heading">{t('Follow a build','Seguir un proyecto')}</h2>
+<form id="roadmap-signup" data-success-path="/roadmap/thanks/" action="/api/lead" method="post">
+<input type="hidden" name="source" value="roadmap"/><input type="hidden" name="intent" value="book:roadmap-subscribe"/>
+<input type="hidden" name="name" value="Roadmap subscriber"/><input type="hidden" name="businessType" value="roadmap-subscriber"/>
+<input type="hidden" name="frustration" value="Roadmap subscriber update request."/>
+{['source','medium','campaign','content','term'].map(key=><input type="hidden" name={'utm_'+key}/>)}
+<input hidden tabindex="-1" autocomplete="off" name="company_website"/>
+<label>{t('Project or topic','Proyecto o tema')}<input name="topics" list="project-list" maxlength="200"/></label>
+<datalist id="project-list">{DROPS.map(d=><option value={d.name}/>)}</datalist>
+<label>{t('Email','Correo electrónico')}<input type="email" name="email" required/></label>
+<button type="submit" class="solid" data-cta="roadmap-subscribe" data-intent="book:roadmap-subscribe">{t('Request updates','Solicitar novedades')}</button>
+<p id="roadmap-status" role="status" hidden></p></form></section>}
+{i===11&&<>
+<p>{t('These stages describe proposed work. Purchases and installation dates remain unconfirmed.','Estas etapas son propuestas. Las compras y fechas de instalación siguen sin confirmar.')}</p>
+<div class="tracks areas">{areas.map((a,n)=><a lang="en" href={link(12+n)}><small>0{n+1}</small><h2>{a.title} ↗</h2><p>{a.summary}</p></a>)}</div>
+<h2>{t('Milestones','Hitos')}</h2>
+{phases.map(phase=><details lang="en"><summary>{phase.name}</summary>{milestones.filter(m=>m.phase===phase.id).map(m=><article><small>{infrastructureStatusLabel[m.status]}</small><h3>{m.title}</h3><p>{m.detail}</p><p>Depends on {m.dependency}</p><p>{m.cost}</p></article>)}</details>)}</>}
+{area&&<article lang="en"><p class="lead">{area.summary}</p><ul>{area.focus.map(f=><li>{f}</li>)}</ul><h2>Next verification step</h2><p>{area.next}</p></article>}
+</section>
+<script>
+const filter=document.querySelector<HTMLSelectElement>('#filter')
+if(filter)filter.parentElement!.hidden=false
+if(filter)filter.onchange=()=>document.querySelectorAll<HTMLElement>('[data-track]').forEach(s=>s.hidden=!!filter.value&&filter.value!==s.dataset.track)
+const topic=document.querySelector<HTMLInputElement>('[name=topics]')
+const projectId=new URLSearchParams(location.search).get('project')
+if(topic&&projectId)topic.value=document.querySelectorAll<HTMLOptionElement>('#project-list option')[Number(projectId)]?.value||''
+
+  import { track } from '@/lib/track';
+  import { fillUtmFields } from '@/lib/prefill';
+  import { createInquirySubmission, isInquiryAccepted, InquiryRetryError, inquiryErrorMessage, showInquiryRecovery } from '@/lib/inquiry-submission';
+
+  const form = document.getElementById('roadmap-signup') as HTMLFormElement | null;
+  const status = document.getElementById('roadmap-status') as HTMLParagraphElement | null;
+
+  const DEFAULT_NOTE = 'Roadmap subscriber update request.';
+
+  if (form) fillUtmFields(form);
+  if (form && status) {
+    const submission = createInquirySubmission(undefined, { scope: 'roadmap' });
+    let sending = false;
+    let accepted = false;
+    const show = (text: string, kind: 'pending' | 'ok' | 'error') => {
+      status.textContent = text;
+      status.classList.remove('is-ok', 'is-error');
+      if (kind !== 'pending') status.classList.add(kind === 'ok' ? 'is-ok' : 'is-error');
+      status.hidden = false;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (sending || accepted) return;
+      const submitBtn = form.querySelector<HTMLButtonElement>('button[type=submit]');
+      const originalLabel = submitBtn?.textContent;
+      const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+
+      if (data.company_website) {
+        show('Sent — check your inbox.', 'ok');
+        return;
+      }
+
+      // The endpoint's note field has a 10-character floor, so the optional
+      // "only tell me about" box is folded into a sentence rather than sent raw.
+      const topics = String(data.topics || '').trim();
+      delete data.topics;
+      data.frustration = topics ? `Roadmap subscriber wants: ${topics}` : DEFAULT_NOTE;
+
+      sending = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+      }
+      show('Sending…', 'pending');
+
+      try {
+        const attempt = await submission.prepare(data);
+        if (attempt.accepted) throw new InquiryRetryError('confirmed');
+        const res = await fetch('/api/lead', {
+          method: 'POST',
+          redirect: 'error',
+          headers: {
+            'Content-Type': 'application/json',
+            'Idempotency-Key': attempt.key,
+          },
+          body: JSON.stringify(data),
+        });
+        if (!(await isInquiryAccepted(res))) throw new Error(`Unconfirmed inquiry: HTTP ${res.status}`);
+        accepted = true;
+        const recoverySaved = submission.markAccepted(attempt.key);
+
+        track({
+          name: 'intake_submit',
+          section: 'roadmap',
+          intent: 'book:roadmap-subscribe',
+          meta: { source: 'roadmap', has_prefill: false, message_length: topics.length },
+        });
+        show(recoverySaved ? 'Got it. Redirecting…' : 'Got it. Your inquiry was confirmed, but this browser could not save its retry reference. Do not resend. Redirecting…', 'ok');
+        form.reset();
+        const destination = form.dataset.successPath || '/thanks/';
+        setTimeout(() => { window.location.href = destination; }, 450);
+      } catch (error) {
+        track({
+          name: 'intake_error',
+          section: 'roadmap',
+          intent: 'book:roadmap-subscribe',
+          meta: { source: 'roadmap', has_prefill: false, message_length: topics.length },
+        });
+        show(inquiryErrorMessage(error), 'error');
+        showInquiryRecovery(form, status, error, () => {
+          const current = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+          const selectedTopics = String(current.topics || '').trim();
+          delete current.topics;
+          current.frustration = selectedTopics ? `Roadmap subscriber wants: ${selectedTopics}` : DEFAULT_NOTE;
+          return submission.allowSeparate(current);
+        });
+      } finally {
+        sending = false;
+        if (!accepted && submitBtn && originalLabel) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+        }
+      }
+    });
+  }
+
+</script>
+<style>
+.maps{padding-bottom:6rem;overflow-wrap:anywhere}
+.maps nav{margin:2rem 0;flex-wrap:wrap}
+.maps nav a[aria-current],strong,.row small{color:var(--lime)}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));gap:1rem;margin:3rem 0}
+.tracks a,article,#follow{background:var(--panel);padding:clamp(1.25rem,4vw,4rem);border-top:2px solid var(--rule)}
+.tracks a:hover,article,.row:hover{border-color:var(--blue)}
+.maps h2{font-size:clamp(2rem,4vw,4rem);margin:2rem 0}
+.maps h3{font-size:clamp(1.35rem,2vw,2rem)}
+.maps label{max-width:26rem}
+#follow{margin-top:3rem}
+li{margin-block:1rem}
+.maps .areas h2,.maps .row h2{font-size:1.7rem;margin:0}
+</style>

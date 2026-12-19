@@ -1,0 +1,21 @@
+---
+const {n}=Astro.props
+---
+<svg viewBox="0 0 260 146" fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<g opacity=".25" stroke-width=".8">{Array.from({length:13},(_,j)=><path d={'M'+(10+20*j)+' 12v122'}/>)}{Array.from({length:7},(_,j)=><path d={'M10 '+(13+20*j)+'h240'}/>)}</g>
+{n===0&&<g transform="translate(8 0) skewY(-5)">
+<rect x="44" y="36" width="135" height="90" rx="6" class="paper"/><path d="M44 52h135M82 52v74M54 65h18m-18 9h12m-12 9h14"/>
+<rect x="98" y="65" width="102" height="48" rx="4" class="paper"/><path class="accent" d="M110 98l18-15 13 9 19-12 10 5 18-12"/><path d="M55 44h1m6 0h1m6 0h1"/></g>}
+{n===1&&<g>{[0,30,60,90,120,150].map(r=><ellipse cx="130" cy="73" rx="59" ry="21" transform={'rotate('+r+' 130 73)'}/>)}<circle class="accent" cx="130" cy="73" r="12"/><circle cx="189" cy="73" r="4" fill="var(--lime)"/></g>}
+{n===2&&<g><path d="M52 73h36q10 0 10-10V45q0-10 10-10h90M78 73h54q10 0 10 10v18q0 10 10 10h46"/>{[[52,73],[198,35],[198,111]].map(([x,y])=><rect class="paper" x={x-17} y={y-17} width="34" height="34" rx="8"/>)}<path class="accent" d="M44 73h16m-6-6 6 6-6 6M191 35l5 5 10-11m-15 82 5 5 10-11"/><circle cx="78" cy="73" r="4" fill="var(--lime)"/></g>}
+{n===3&&<g><rect class="paper" x="45" y="24" width="148" height="95" rx="5"/><path d="M45 40h148M57 32h2m6 0h2m6 0h2M60 56h48m-48 9h33m-33 9h42M115 97l25-35 20 27 9-10 13 18Z"/><rect class="accent" x="60" y="90" width="29" height="9" rx="4"/><rect class="paper" x="166" y="54" width="44" height="76" rx="6"/><path class="accent" d="M175 95l12-18 14 18ZM181 120h14"/></g>}
+{n===4&&<g>{[60,35,10].map(y=><g transform={'translate(130 '+y+')'}><path class="paper" d="M-66 27 0 0 66 27v13L0 68l-66-28Z"/><path d="M-66 27 0 55 66 27M0 55v13"/><path class="accent" d="M12 56l6-2m6-3 6-2"/></g>)}</g>}
+{n===5&&<g><rect class="paper" x="70" y="23" width="111" height="100" rx="5"/>{[47,73,99].map(y=><g transform={'translate(85 '+y+')'}><path class="accent" d="M0 0l5 5L15-6"/><path d="M27-3h47m-47 7h31"/></g>)}<circle cx="178" cy="95" r="24" class="paper"/><path class="accent" d="M166 95l8 8 15-17M196 112l16 16"/></g>}
+{n===6&&<g><circle cx="130" cy="73" r="54" class="paper"/><circle cx="130" cy="73" r="44" stroke-dasharray="1 6"/><path d="M130 11v16m0 92v16M68 73h16m92 0h16M101 102l19-39 39-19-19 39Z"/><path class="accent" d="M120 63l39-19-19 39Z"/></g>}
+{n===7&&<g>{[20,34,53,69,92].map((h,j)=><rect x={52+j*31} y={120-h} width="18" height={h} class="paper"/>)}<path class="accent" d="M50 86l42-31 26 4 54-41m-16 0h16v16"/><circle cx="170" cy="82" r="26" class="paper"/><path class="accent" d="M190 101l23 23M159 91l11-9 10-12"/></g>}
+</svg>
+<style>
+svg{display:block;width:100%;max-height:22rem}
+.paper{fill:var(--panel)}
+.accent{stroke:var(--lime);stroke-width:3}
+</style>

@@ -1,0 +1,44 @@
+---
+import {plans,terms} from './pricing'
+import {capabilities,questions} from './data'
+const {es,review}=Astro.props
+const t=(a:string,b:string)=>es?b:a
+---
+<section class="shell section contact" id="intake">
+<form id="intake-form" method="post" action="/api/lead">
+<fieldset class="intent"><legend>{t('Choose a request','Elige una opción')}</legend>
+{[['book:project','Start a project','Iniciar proyecto'],['book:free-review','Free website review','Revisión web gratis'],['general','Ask a question','Hacer una pregunta']].map(([value,en,sp],k)=><label><input type="radio" name="intent" value={value} checked={k===(review?1:0)}/><span>{t(en,sp)}</span></label>)}</fieldset>
+<div data-project>
+<div data-selection hidden><strong></strong><button type="button">{t('Clear','Quitar')}</button></div>
+<details class="optional"><summary>{t('Choose a service (optional)','Elegir un servicio (opcional)')}</summary>
+<label>{t('Service','Servicio')}<select name="service"><option value="">{t('Help me decide','Necesito orientación')}</option>{capabilities.map((a,n)=><option value={n}>{a[es?1:0]}</option>)}</select></label></details></div>
+<label data-url hidden>{t('Website to review','Sitio web para revisar')}<input type="url" placeholder="https://" name="currentUrl" maxlength="2048"/></label>
+<label><span data-prompt>{t('What would you like to build or fix?','¿Qué quieres crear o reparar?')}</span><textarea name="frustration" required minlength="10" maxlength="3600" rows="4"></textarea></label>
+<div class="pair"><label>{t('Your name','Nombre')}<input name="name" maxlength="120" autocomplete="name" required/></label><label>{t('Email','Correo electrónico')}<input name="email" type="email" autocomplete="email" maxlength="254" required/></label></div>
+<details class="optional"><summary>{t('Additional details (optional)','Otros datos (opcional)')}</summary>
+<label>{t('Business or industry','Empresa o sector')}<input name="businessType" maxlength="120" autocomplete="organization"/></label>
+<label><span>{t('Referred by','Recomendado por')}</span><input name="referredBy" maxlength="120"/></label></details>
+{['source','medium','campaign','content','term'].map(k=><input type="hidden" name={'utm_'+k}/>)}
+<input type="hidden" name="source" value="contact-page"/>
+<input type="text" name="company_website" tabindex="-1" hidden autocomplete="off"/>
+<p>{t('Please leave out passwords, payment details and confidential information.','No incluyas contraseñas, datos de pago ni información confidencial.')}</p>
+<button type="submit" class="solid" disabled>{t('Send inquiry','Enviar consulta')} ↗</button>
+<p role="status"></p>
+</form>
+<div class="faq">
+<p class="kicker">{t('Budget','Presupuesto')}</p>
+<h2>{t('Packages & pricing','Paquetes y precios')}</h2>
+<p>{terms(es)}</p>
+{capabilities.map((service,n)=><details name="price-guide"><summary>{service[es?1:0]}</summary>
+{plans(n,es).map((plan,k)=><button class="pick" type="button" data-plan={k} data-area={n}><strong>{plan.name}</strong><small>{plan.price} ↗</small><span>{plan.scope}</span></button>)}
+</details>)}
+<p class="kicker more">{t('FAQ','Preguntas y respuestas')}</p><h2>{t('Common questions','Preguntas frecuentes')}</h2>
+{questions.slice(1).map(q=><details><summary>{q[es?1:0]}</summary><p>{q[es?3:2]}</p></details>)}</div>
+</section>
+<style>
+.more{margin-top:3rem}
+.pick{display:grid;text-align:left;width:100%;gap:.4rem;padding:1rem;border-left:2px solid var(--rule);margin-bottom:.65rem;background:var(--bg)}
+.pick:hover,.pick:focus-visible{border-color:var(--lime)}
+.pick span{color:var(--dim);line-height:1.5}
+.pick small{color:var(--lime)}
+</style>

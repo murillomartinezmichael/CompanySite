@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 
-const policies = readFileSync(new URL('../../dist/policies/index.html', import.meta.url), 'utf8');
+const policies = readFileSync(new URL('../../dist/policies/full/index.html', import.meta.url), 'utf8');
 
 it('defers the below-fold footer logo', () => {
   const footer = policies.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];

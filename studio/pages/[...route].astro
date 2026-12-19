@@ -1,0 +1,128 @@
+---
+import StudioClient from '../StudioClient.astro'
+import ChatWidget from '../../src/components/ChatWidget.astro'
+import {emailUser,emailHost} from '../../src/config/contact'
+import {BASIC_SITE} from '../../src/config/offers'
+import Experience from '../Experience.astro'
+import Packages from '../Packages.astro'
+import Slider from '../Slider.astro'
+import ServicePage from '../ServicePage.astro'
+import {serviceStart} from '../data'
+import {products} from '../products'
+import Roadmaps from '../Roadmaps.astro'
+import {routes,url,capabilities} from '../data'
+import {logoContour} from '../../src/lib/logoField'
+import KineticTrack from '../../src/components/KineticTrack.astro'
+import AIScope from '../../src/components/AIScope.astro'
+import Blueprint from '../../src/components/Blueprint.astro'
+import Contact from '../Contact.astro'
+import Projects from '../Projects.astro'
+import '../studio.css'
+export function getStaticPaths(){
+ return routes.flatMap((_,i)=>[false,true].map(es=>({params:{route:url(i,es).slice(1,-1)||undefined},props:{i,es}})))
+}
+const {i,es}=Astro.props
+const t=(a:string,b:string)=>es?b:a
+const link=(j:number)=>url(j,es)
+const label=(j:number)=>routes[j][es?3:2]
+const home=i===0
+const headings=[
+['',''],['What can M³MM build?','¿Qué puede crear M³MM?'],['AI in the tools you already use.','IA en las herramientas que ya usas.'],['Completed projects','Proyectos terminados'],['About M³MM','Sobre M³MM'],['How can we help?','¿Cómo podemos ayudarte?'],['Company policies','Políticas de la empresa'],['Accessibility','Accesibilidad'],['Request a free review','Solicita una revisión gratuita'],['Roadmaps','Planes'],['Project releases','Lanzamientos'],['Infrastructure','Infraestructura']]
+const principles=[['Modernize','Modernizar','Replace a dated booking page with a clear path from interest to appointment.','Renueva una página de reservas para facilitar el paso del interés a la cita.'],['Mobilize','Movilizar','Put schedules and customer details in the hands of the team out in the field.','Lleva horarios y datos de clientes al equipo que trabaja fuera de la oficina.'],['Multiply','Multiplicar','Use one booking to update the calendar, notify the team and prepare a follow-up.','Con una reserva, actualiza el calendario, avisa al equipo y prepara el seguimiento.']]
+const title=(home?'M³MM Digital Technology':label(i)+' — M³MM')+' · Atlanta'
+const desc=t('From Atlanta, M³MM builds software, AI systems, automation and websites for solo founders and established teams worldwide.','Desde Atlanta, M³MM desarrolla software, sistemas de IA, automatizaciones y sitios web para profesionales independientes y empresas de todo el mundo.')
+---
+<!doctype html>
+<html lang={t('en','es')}>
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{title}</title><meta name="description" content={desc}/><link rel="icon" href="/official-logo-192.png"/>
+<meta property="og:url" content={new URL(link(i),Astro.site).href}/><meta property="og:title" content={title}/><meta property="og:image" content={new URL('/official-logo.png',Astro.site).href}/>
+<link rel="canonical" href={new URL(link(i),Astro.site)}/>
+{[false,true].map(lang=><link rel="alternate" hreflang={lang?'es':'en'} href={new URL(url(i,lang),Astro.site)}/>)}
+{home&&<script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:'M3MM',url:'https://m3mm.net/',logo:'https://m3mm.net/official-logo.png',hasOfferCatalog:{'@type':'OfferCatalog',itemListElement:[{'@type':'Offer',name:'Basic site or cleanup',priceSpecification:{'@type':'PriceSpecification',price:BASIC_SITE.priceUsd,minPrice:BASIC_SITE.priceUsd,priceCurrency:'USD'}}]}})}/>}
+<script is:inline>
+try {
+ const root=document.documentElement, query=new URLSearchParams(location.search)
+ const incoming=query.get('theme')
+ if(['system','dark','light'].includes(incoming))localStorage.setItem('studio-theme',incoming)
+ const mode=localStorage.getItem('studio-theme')
+ if(mode==='light'||mode==='dark')root.dataset.theme=mode
+ const concept=query.get('concept')||sessionStorage.getItem('concept')||'studio'
+ if(['studio','precision','cinematic','signature'].includes(concept)){
+ root.dataset.concept=concept;sessionStorage.setItem('concept',concept)}
+ if(location.pathname==='/'&&!query.has('lang')&&localStorage.getItem('studio-language')==='es')location.replace('/es/'+location.search)
+} catch {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">{t('Skip to content','Ir al contenido')}</a>
+<header><div class="shell bar">
+<a href={link(0)} class="m3-brand brand" aria-label={`M³MM Digital Technology · ${label(0)}`}><svg viewBox="15 13 162 146" aria-hidden="true"><path d={logoContour(0)} /><path d={logoContour(1)}/></svg><span>M³MM <small>Digital Technology</small></span></a>
+<nav id="menu" aria-label="Primary">{[1,2,3,9,4,5].map(j=><a href={link(j)} aria-current={j===i?'page':undefined} data-active-section={j===i||(j===9&&i>=10&&i<serviceStart)||(j===1&&i>=serviceStart)?'':undefined}>{label(j)}</a>)}</nav>
+<div class="tools">
+<a id="language" href={url(i,!es)+(es?'?lang=en':'')} aria-label={t('ES · Cambiar a español','EN · Switch to English')}>{t('ES','EN')}</a>
+<button id="theme" aria-label={t('Theme','Tema')} title={t('Theme','Tema')}><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button>
+<button id="menuButton" aria-controls="menu" aria-expanded="false" hidden>{t('Menu','Menú')}</button>
+</div></div></header>
+<main id="main" tabindex="-1">
+{home ? <section class="shell hero">
+<div class="intro">
+<p class="kicker">{t('Independent engineering studio','Estudio independiente de ingeniería')}</p>
+<h1 id="home-title">{t('What if it','¿Y si fuera')}<br/>{t('could be','posible')}<br/><em>{t('built?','crearlo?')}</em></h1>
+<p class="lead">{desc}</p>
+<div class="buttons"><a class="solid" data-cta="home-contact" href={link(5)}>{t('Start your project','Inicia tu proyecto')} ↗</a><a href={link(3)}>{t('Explore our work','Ver proyectos')} →</a></div>
+</div>
+<div class="art"><KineticTrack/></div>
+</section> : <section class:list={["shell pagehead",{detail:i>=12}]}><p class="kicker">{i>=serviceStart?label(1):i>=12?label(i>=18?10:11):i>=9?label(3):label(i)}</p><h1>{headings[i]?.[es?1:0] ?? label(i)}</h1></section>}
+{home&&<section class="band" id="principles"><div class="shell principles">
+<div><p class="kicker">{t('The three M’s','Las tres emes')}</p><h2>{t('One name.','Un nombre.')} {t('Three principles.','Tres principios.')}</h2>
+<p>{t('The three Ms describe how the studio approaches a project.','Las tres emes describen cómo trabaja el estudio.')}</p></div>
+<div class="three">{principles.map((a,n)=><div class="principle"><small>0{n+1}</small><div><h3>{a[es?1:0]}.</h3><p>{a[es?3:2]}</p></div></div>)}</div>
+</div></section>}
+{(i===5||i===8)&&<div class="shell"><a id="sticky-cta" class="arrow" href="#intake">{t('Go to the inquiry form','Ir al formulario')} ↓</a></div>}
+{i===1&&<section class="shell products" aria-label={t('Product types','Tipos de productos')}>
+{products.map((p,n)=><article data-card={n}><h2><a href={'#service-'+n}><small>0{n+1} ↘</small>{p[es?1:0]}</a></h2><Slider n={n} es={es} compact/></article>)}
+</section>}
+{home&&<Experience es={es}/>}
+{i===1&&<>
+<section class="shell section" id="capabilities"><p class="kicker">{label(1)}</p><h2>{t('The hats we wear','Nuestros roles')}</h2>
+<div class="directory"><div>{capabilities.map((a,n)=><details id={'service-'+n} name="cap" open={n===0} data-service={n}><summary><small>0{n+1}</small>{a[es?1:0]}</summary><p data-description>{products[n][es?3:2]}</p><p><strong>{t("Example","Ejemplo")} · </strong><span data-example>{a[es?3:2]}</span></p><code>{a[4]}</code><div class="service-links"><a data-product-link={n} href={link(serviceStart+n)}>{t('Products, packages & pricing','Productos, paquetes y precios')} →</a><a data-product-link={n===1?undefined:n} href={n===1?link(2):link(5)+'?service='+n}>{n===1?label(2):t('Discuss this service','Consultar este servicio')} ↗</a></div></details>)}</div>
+<div class="diagram">{capabilities.map((a,n)=><div hidden={n!==0}><Slider n={n} es={es}/></div>)}</div></div>
+<div id="packages">{products.map((_,n)=><Packages es={es} n={n} hidden={n!==0}/>)}</div>
+<details class="industries"><summary>{t('Websites by industry','Sitios por sector')}</summary>
+{['construction','home-services','hvac','landscaping','outdoor-living','roofing'].map((slug,n)=><a class="arrow" href={'/for/'+slug+'/'}>{(es?['Construcción','Servicios a domicilio','Climatización','Jardinería','Exteriores','Tejados']:['Construction','Home services','HVAC','Landscaping','Outdoor living','Roofing'])[n]} ↗</a>)}</details>
+</section></>}
+{i===2&&<AIScope es={es} contact={link(5)}/>}
+{i===2&&<section class="shell section split"><div><h2>{t('Start with one task.','Empieza por una tarea.')}</h2><p>{t('A consultant might spend an hour looking for an answer in old contracts. A software team might search hundreds of support notes. Both can start with a small pilot using approved documents.','Un consultor puede perder una hora buscando una respuesta en contratos antiguos. Un equipo de desarrollo puede revisar cientos de notas de soporte. Ambos pueden empezar con una prueba limitada a documentos aprobados.')}</p><Blueprint shape="flow"/></div><div>
+{[[t('Find the bottleneck','Identificar el problema'),t('Measure the time, cost and common errors in the existing workflow.','Mide el tiempo, el coste y los errores frecuentes del proceso actual.')],[t('Choose where it runs','Elegir el entorno'),t('Compare local models and cloud services against privacy needs, hardware and recurring costs.','Compara los modelos locales y la nube según la privacidad, el equipo y los costes mensuales.')],[t('Test before rollout','Probar antes de ampliar'),t('Check answers against known examples. Decide when the assistant should stop and ask a person to review.','Compara las respuestas con ejemplos conocidos. Define cuándo debe intervenir una persona.')]].map(([a,b],n)=><article class="principle"><small>0{n+1}</small><div><h3>{a}</h3><p>{b}</p></div></article>)}
+<a class="solid" href={link(5)+'?service=1'}>{t('Discuss an AI pilot','Consultar un piloto de IA')} ↗</a></div></section>}
+{i>=serviceStart&&<ServicePage n={i-serviceStart} es={es}/>}
+{i>=9&&i<serviceStart&&<Roadmaps i={i} es={es}/>}
+{i===3&&<Projects es={es}/>}
+{i===4&&<section class="shell section split founder">
+<div><p class="kicker">Atlanta · {t('Worldwide','Todo el mundo')}</p><h2>{t('Independent engineering studio','Estudio independiente de ingeniería')}</h2></div>
+<div><p>{t('M³MM builds software for people who run businesses, from independent contractors to engineering teams. The studio works worldwide in English and Spanish.','M³MM desarrolla software para profesionales independientes y equipos de ingeniería. El estudio trabaja en inglés y español con clientes de todo el mundo.')}</p>
+<p class="kicker">{t('Engineering experience','Experiencia técnica')}</p>
+{[
+ t('4+ years in regulated gaming and financial software','Más de 4 años en software financiero y juegos regulados'),
+ t('Release tooling across platform, DevOps and operating systems','Herramientas de publicación para plataforma, DevOps y sistemas operativos'),
+ t('700+ self-tests for a hardware testing tool','Más de 700 autopruebas para una herramienta de verificación de hardware'),
+ t('380+ pages of technical documentation','Más de 380 páginas de documentación técnica')
+].map(line=><p class="highlight">{line}</p>)}
+<div class="buttons"><a class="solid" data-resume href={import.meta.env.PUBLIC_RESUME_URL||'/resume/'}>{t('Full résumé','Currículum completo')} (EN) ↗</a><a href="/resume.pdf" download>{t('Download PDF','Descargar PDF')} ↓</a></div>
+</div></section>}
+{(i===5||i===8)&&<Contact es={es} review={i===8}/>}
+{i===6&&<section class="shell section prose"><h2>{t('Project inquiries','Consultas de proyectos')}</h2><p>{t('M³MM uses the details in the form to respond to the request. Keep passwords, confidential records and payment information out of the form. Project updates require a separate request.','M³MM utiliza los datos del formulario para responder a la consulta. No incluyas contraseñas, documentos confidenciales ni datos de pago. Las novedades requieren una solicitud aparte.')}</p><h3>{t('Workplace policy','Política laboral')}</h3><p>{t('COVID-19 vaccination is voluntary at M³MM. Client sites may have their own requirements.','La vacunación contra la COVID-19 es voluntaria en M³MM. Los centros de los clientes pueden aplicar requisitos propios.')}</p><a href="/policies/full/">{t('Full published policies','Políticas completas publicadas')} (EN) ↗</a></section>}
+{i===7&&<section class="shell section prose"><h2>{t('Using the site','Uso del sitio')}</h2><p>{t('The studio aims to meet WCAG 2.1 AA. Use the header to change contrast themes or the footer to pause motion. Report a barrier with the page address and what happened. M³MM will reply as soon as possible.','El objetivo es cumplir las WCAG 2.1 AA. Cambia el tema en el encabezado o pausa las animaciones en el pie de página. Para informar de una barrera indica la página y qué ocurrió. M³MM responderá lo antes posible.')}</p><a href={link(5)}>{label(5)} →</a> · <a href={link(5)} data-cta="access-email" data-em-u={emailUser} data-em-h={emailHost}>{t("Email support","Correo de soporte")}</a></section>}
+</main>
+<footer><div class="shell closing">
+<div><p class="kicker">Atlanta · {t('Worldwide','Todo el mundo')}</p>
+<h2>{i===5||i===8?t('Explore the work.','Explora los proyectos.'):t('Have an idea?','¿Tienes una idea?')}</h2>
+<a class="solid" data-cta="footer-intake" href={link(i===5||i===8?3:5)}>{i===5||i===8?label(3):t('Start a conversation','Inicia una conversación')} ↗</a></div>
+<a href={link(0)} aria-label={label(0)} class="seal"><svg viewBox="0 0 192 192" stroke="currentColor" fill="none" aria-hidden="true">{Array.from({length:18},(_,n)=><path d={logoContour(n/17)} stroke-width=".7"/>)}</svg></a>
+<nav aria-label={t('Company information','Empresa')}>{[1,2,3,9,4,5,6,7].map(j=><a href={link(j)}>{label(j)}</a>)}</nav>
+</div><div class="shell base"><span>© {new Date().getFullYear()} M³MM Digital Technology</span><a href={link(5)} data-cta="footer-email" data-em-u={emailUser} data-em-h={emailHost}>{t('Email M³MM','Correo de M³MM')}</a><button data-motion-toggle hidden></button></div></footer>
+<ChatWidget intakeHref={i===8?'#intake':link(8)+'#intake'}/>
+<StudioClient/>
+</body></html>

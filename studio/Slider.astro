@@ -1,0 +1,40 @@
+---
+import ProductArt from './ProductArt.astro'
+import {catalog} from './catalog'
+import {products} from './products'
+const {n,es,compact=false}=Astro.props
+const j=es?1:0
+const paths=[
+['M67 45l33-18 33 18-33 18zM67 45v38l33 19 33-19V45M100 63v39M148 59h44m-44 16h44m-44 16h26','M73 30h114v89H73zM73 52h114M99 19v22m62-22v22M90 70h12m15 0h12m15 0h20M90 91h12m15 0h12m15 0 8 8 18-20'],
+['M59 29h110v58h-69l-22 19V87H59zM169 52h32v59h-18v13l-22-13h-42V87M82 50h63m-63 15h42','M90 16h80v112l-10-7-10 7-10-7-10 7-10-7-10 7-10-7-10 7zM104 36h52m-52 16h20m20 0h12m-52 16h20m20 0h12M70 85h120m-59 17h25'],
+['M62 42h40l12 12h75v57H62zM104 79l12 12 31-27M170 22v24m-12-12h24','M67 25v90h129M85 101V73h16v28m14 0V56h16v45m14 0V40h16v61m14 0V21h16v80'],
+['M72 119V27h116v92zM118 72V57a12 12 0 0 1 24 0v15m-33 0h42v29h-42zM130 83v7','M56 31h22l13 60h84l18-42H82M112 50v41m33-41v41M87 70h97M108 110a7 7 0 1 1-14 0 7 7 0 1 1 14 0M176 110a7 7 0 1 1-14 0 7 7 0 1 1 14 0'],
+['M80 25h100v92H80zM80 56h100M80 87h100M94 41h6m8 0h6m-20 31h6m8 0h6m-20 31h6m8 0h6','M62 27h136v83H62zM130 110v14m-30 0h60M73 74h25l13-23 18 41 14-30 9 12h33'],
+['M95 44L61 73l34 29m70-58 34 29-34 29M141 32l-22 82','M94 50V18h72v32M94 98H68V50h124v48h-26M94 81h72v46H94zM109 96h42m-42 14h28M80 64h5'],
+['M58 36h46v75H58zM156 36h46v75h-46zM85 74h89m-13-14 14 14-14 14','M130 31v83M80 47h100M80 47L54 92h52zM180 47l-26 45h52zM96 114h68'],
+['M61 30h138v86H61zM61 51h138M80 72h40M80 88h29M169 80a16 16 0 1 1-32 0 16 16 0 1 1 32 0M165 92l22 21','M63 22v96h136M78 98l32-38 28 19 46-45m-22 0h22v22']
+]
+---
+<div class:list={['deck',{compact}]} data-deck={n} role="group" aria-label={products[n][j]}>
+<div aria-live="polite" aria-atomic="true">
+{catalog[n].map((item,k)=><div data-slide hidden={k!==0}>
+{k===0?<ProductArt n={n}/>:<svg viewBox="0 0 260 146" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{Array.from({length:7},(_,r)=><path opacity=".22" stroke-width=".7" d={'M10 '+(13+r*20)+'h240M'+(10+r*40)+' 13v120'}/>)}
+<circle cx="130" cy="73" r="68" stroke-dasharray="1 6" stroke="var(--lime)"/><path d={paths[n][k-1]}/><path d={paths[n][k-1]} pathLength="100" stroke-dasharray="23 77" stroke="var(--lime)"/></svg>}
+{compact?<a href={'#service-'+n}>{item[j]} ↘</a>:<><h3>{item[j]}</h3><p>{item[2+j]}</p><p><strong>{es?'Ejemplo':'Example'} · </strong>{item[4+j]}</p></>}
+</div>)}
+</div>
+<div class="rail"><button type="button" data-step="-1" aria-label={es?'Producto anterior':'Previous product'}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><small data-count>01 / 03</small><button type="button" data-step="1" aria-label={es?'Producto siguiente':'Next product'}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+</div>
+<style>
+.deck{touch-action:pan-y pinch-zoom;overflow-wrap:anywhere}
+.deck :global(svg){display:block;width:100%;height:clamp(8rem,21vh,15rem);margin-bottom:1rem}
+.compact :global(svg){height:auto;margin:1rem 0}
+.rail{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;border-top:1px solid var(--rule);padding-top:.6rem}
+.rail button{width:44px;height:44px;border:1px solid var(--rule);border-radius:50%;font-size:1.4rem}
+.rail button:hover{border-color:var(--lime);color:var(--lime)}
+.compact a{display:block;color:var(--blue);min-height:3em;line-height:1.45}
+.compact a:hover{text-decoration:underline}
+.deck p{margin:.8rem 0 0}
+.rail button svg{stroke:currentColor;fill:none;stroke-width:1.7;width:22px;height:22px;margin:auto}
+</style>

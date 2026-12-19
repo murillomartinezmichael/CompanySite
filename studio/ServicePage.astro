@@ -1,0 +1,21 @@
+---
+import {url} from './data'
+import {products} from './products'
+import Slider from './Slider.astro'
+const {es,n}=Astro.props
+const t=(a:string,b:string)=>es?b:a
+import Packages from './Packages.astro'
+---
+<section class="shell">
+<nav class="buttons"><a data-product-link={n} href={url(1,es)+'#service-'+n}>← {t('Services','Servicios')}</a><a href="#main">{t('Overview','Resumen')}</a><a href="#products">{t('Products','Productos')}</a><a href="#packages">{t('Packages & pricing','Paquetes y precios')}</a></nav>
+<div class="split section" id="products"><div><p class="kicker">{t('Products','Productos')}</p><h2>{products[n][es?1:0]}</h2><p class="lead">{products[n][es?3:2]}</p>
+{n===1&&<a class="arrow" href={url(2,es)}>{t('Explore AI solutions','Explorar soluciones de IA')} →</a>}
+<a data-product-link={n} class="solid" href={url(5,es)+'?service='+n}>{t('Discuss a project','Consultar un proyecto')} ↗</a></div>
+<div class="showcase"><Slider n={n} es={es}/></div></div>
+<div id="packages"><Packages n={n} es={es}/></div></section>
+<style>
+nav{margin-top:2rem;flex-wrap:wrap}
+.showcase{background:var(--panel);padding:1.5rem;border:1px solid var(--rule);border-radius:1rem}
+#packages{padding-bottom:5rem;margin:0}
+.arrow{display:block}
+</style>

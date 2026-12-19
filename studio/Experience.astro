@@ -1,0 +1,28 @@
+---
+import {url} from './data'
+const {es}=Astro.props
+const t=(a:string,b:string)=>es?b:a
+const work=[
+[t('Quality engineering','Control de calidad'),t('Designing test suites','Diseño de pruebas'),t('Manual testing on gaming machines shaped reusable test suites for game features, hardware and firmware.','Las pruebas manuales en máquinas de juego sirvieron de base para crear conjuntos de pruebas reutilizables de software, hardware y firmware.')],
+[t('Test automation','Automatización'),t('Replay tools and AI bots','Repetición y bots de IA'),t('A recording tool turns a tester’s actions into scripts that adapt to each machine’s screen. The work also includes building AI bots for software testing.','Una herramienta convierte las acciones de quien prueba el sistema en guiones adaptados a cada pantalla. El trabajo también incluye crear bots de IA para probar software.')],
+[t('Release engineering','Gestión de versiones'),t('From code to release','Del código a la entrega'),t('Jira tickets tracked handoffs across development teams, developer QA, the team building the system image and the software quality assurance team (SQA) testing the release.','Los tickets de Jira permitían coordinar a los equipos de desarrollo, pruebas iniciales, creación de imágenes del sistema y control de calidad final (SQA).')],
+[t('Global support','Soporte global'),t('Field issues and fixes','Incidencias en campo'),t('When problems surfaced after installation, engineering support helped game studios around the world investigate failures and coordinate fixes.','Cuando surgían problemas después de una instalación, el soporte técnico ayudaba a estudios de juegos de todo el mundo a investigar fallos y coordinar soluciones.')],
+[t('Hardware & firmware','Hardware y firmware'),t('Testing real devices','Pruebas en equipos reales'),t('Work for international installations included checking storage and card readers, verifying printer and bill acceptor firmware, and training QA staff on installation.','El trabajo para instalaciones internacionales incluía probar unidades de almacenamiento y lectores de tarjetas, verificar el firmware de impresoras y validadores de billetes y formar al equipo de pruebas.')],
+[t('Operating systems','Sistemas operativos'),t('Building system images','Imágenes del sistema'),t('Operating system scripts and a rebuilt Jenkins pipeline let the release team prepare multiple software images in parallel.','Los scripts del sistema operativo y la renovación del proceso de compilación en Jenkins permitieron preparar varias imágenes de software en paralelo.')],
+[t('Product engineering','Ingeniería de producto'),t('Unity and platform software','Unity y software de plataforma'),t('Hands-on work spans products built in Unity, gaming platform software and internal tools that developers use to test and release changes.','La experiencia abarca productos creados con Unity, plataformas de juego y herramientas internas para probar y publicar cambios.')],
+[t('Infrastructure','Infraestructura'),t('Servers and the home lab','Servidores y laboratorio'),t('Experience with servers and databases extends into a home lab built to run virtual machines, connect services and experiment with local AI models.','La experiencia con servidores y bases de datos se amplía en un laboratorio propio para ejecutar máquinas virtuales, conectar servicios y probar modelos locales de IA.')]
+]
+---
+<section class="shell principles experience">
+<div><p class="kicker">{t('Engineering experience','Experiencia técnica')}</p>
+<h2>{t('Behind the work','Detrás del trabajo')}</h2>
+<p>{t('M³MM brings four years of engineering experience to projects ranging from customer portals and databases to automated testing, hardware integration and worldwide release support.','M³MM aporta cuatro años de experiencia en ingeniería a proyectos que abarcan portales de clientes, bases de datos, pruebas automatizadas, integración de hardware y soporte internacional de lanzamientos.')}</p>
+</div>
+<div class="three experience-grid">{work.map(([field,title,copy],i)=><article class="principle"><small>0{i+1} · {field}</small><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div>
+<a class="arrow" href={url(1,es)}>{t('Explore services','Explorar servicios')} ↗</a>
+</section>
+<style>
+.experience-grid{grid-template-columns:repeat(4,minmax(0,1fr));overflow-wrap:anywhere}
+@media(max-width:1150px){.experience-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem}}
+@media(max-width:680px){.experience-grid{grid-template-columns:1fr}}
+</style>

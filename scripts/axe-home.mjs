@@ -21,7 +21,7 @@ const silentReelVerified = createHash('sha256')
 
 const ROUTES = ['/', '/process/', '/roadmap/', '/websites/', '/compare/website-options/',
   '/audit/', '/start/', '/start/thanks/', '/thanks/', '/resume/', '/policies/',
-  '/accessibility/', '/roadmap/thanks/', '/for/construction/', '/for/home-services/', '/for/outdoor-living/', '/for/roofing/', '/for/landscaping/', '/for/hvac/', '/services/', '/projects/', '/roadmaps/', '/about/', '/contact/', '/roadmaps/infrastructure/', '/roadmaps/infrastructure/hardware/'];
+  '/accessibility/', '/roadmap/thanks/', '/for/construction/', '/for/home-services/', '/for/outdoor-living/', '/for/roofing/', '/for/landscaping/', '/for/hvac/', '/services/', '/projects/', '/roadmaps/', '/about/', '/contact/', '/ai-solutions/', '/es/soluciones-ia/', '/roadmaps/infrastructure/', '/roadmaps/infrastructure/hardware/'];
 const VIEWPORTS = [
   { name: 'narrow', width: 320, height: 812, deviceScaleFactor: 1, isMobile: true },
   { name: 'tablet', width: 768, height: 1024, deviceScaleFactor: 1, isMobile: true },
@@ -262,12 +262,12 @@ try {
         console.error('FAIL chat open', viewport.name, JSON.stringify([...chat.violations, ...chat.incomplete].map(v => ({ id: v.id, nodes: v.nodes.map(n => ({ target: n.target, summary: n.failureSummary })) }))));
       } else console.log(`PASS chat open @ ${viewport.name} — 0 violations; greeting review ${greetingReview.textRatio.toFixed(2)}:1 text, ${greetingReview.linkRatio.toFixed(2)}:1 link`);
       await page.click('#chat-close');
-      const releaseSelector = isHome ? '#released' : isRoadmap ? '#quarter-0' : isComparison ? '#options-heading' : isSales ? '#services' : 'main h1';
+      const releaseSelector = isHome ? '#principles' : isRoadmap ? '#quarter-0' : isComparison ? '#options-heading' : isSales ? '#services' : 'main h1';
       // Avoid the global smooth-scroll transition in the screenshot.
       await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
       await page.evaluate(selector => document.querySelector(selector).scrollIntoView({ behavior: 'instant' }), releaseSelector);
       await page.screenshot({ path: join(artifacts, `${prefix}${viewport.name}-releases.png`) });
-      for (const section of (isHome ? ['#home-services', '#roadmap', '#intake', 'footer'] : isRoadmap ? ['.roadmap-filters', '#quarter-2', '.signup', 'footer'] : isComparison ? ['#quote-heading', '.next-step', 'footer'] : isSales ? ['.section-nav', '#proof', '#intake', 'footer'] : ['footer'])) {
+      for (const section of (isHome ? ['.experience', '.experience-grid', '.closing', 'footer'] : isRoadmap ? ['.roadmap-filters', '#quarter-2', '.signup', 'footer'] : isComparison ? ['#quote-heading', '.next-step', 'footer'] : isSales ? ['.section-nav', '#proof', '#intake', 'footer'] : ['footer'])) {
         await page.evaluate(selector => document.querySelector(selector).scrollIntoView({ behavior: 'instant' }), section);
         await page.screenshot({ path: join(artifacts, `${prefix}${viewport.name}-${section.replace(/[.#]/g, '')}.png`) });
       }
