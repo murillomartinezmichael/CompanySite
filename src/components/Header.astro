@@ -3,7 +3,7 @@ import { servedHref } from '@/lib/servedUrl';
 interface Props {minimal?:boolean;path?:string;}
 const {path='/'}=Astro.props;
 const links=[['/','Home'],['/services','Services'],['/ai-solutions','AI Solutions'],['/projects','Projects'],['/roadmaps','Roadmaps'],['/audit','Free review'],['/contact','Contact']];
-const active=(href:string)=>href==='/'?path==='/':href==='/services'?['/websites','/start'].includes(path)||path.startsWith('/for/')||path.startsWith('/services'):href==='/roadmaps'?path.startsWith('/roadmap'):path.startsWith(href);
+const active=(href:string)=>href==='/'?path==='/':href==='/services'?['/compare/website-options','/start'].includes(path)||path.startsWith('/for/')||path.startsWith('/services'):href==='/roadmaps'?path.startsWith('/roadmap'):path.startsWith(href);
 ---
 <header class="hub-header m3-header"><div class="container-page m3-header-inner">
 <a class="m3-brand" href="/" aria-label="M3MM Modernize. Mobilize. Multiply. Home" data-cta="logo" data-section="header"><img src="/official-logo-192.png" width="44" height="44" alt="" decoding="async"/><span>M3MM <small>Modernize. Mobilize. Multiply.</small></span></a>

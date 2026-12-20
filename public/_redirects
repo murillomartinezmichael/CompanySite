@@ -1,4 +1,15 @@
 # Cloudflare Pages redirect table.
+/resume.pdf https://resumesite.murillomartinezmichael.workers.dev/resume.pdf 302
+/resume https://resumesite.murillomartinezmichael.workers.dev/resume/ 302
+/resume/ https://resumesite.murillomartinezmichael.workers.dev/resume/ 302
+/projects/m3mm-websites /services/web/ 301
+/projects/m3mm-websites/ /services/web/ 301
+/websites /services/web/ 301
+/websites/ /services/web/ 301
+/roadmap/m3mm-websites /services/web/ 301
+/roadmap/m3mm-websites/ /services/web/ 301
+/es/proyectos/plan/m3mm-websites /es/servicios/web/ 301
+/es/proyectos/plan/m3mm-websites/ /es/servicios/web/ 301
 # Keep this list short — most routing is file-based, from the pages tree.
 # Sources match exactly, so each one is listed with and without its trailing slash.
 

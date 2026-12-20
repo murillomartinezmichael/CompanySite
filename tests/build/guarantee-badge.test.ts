@@ -16,7 +16,7 @@ describe('pricing-card payment-policy badge', () => {
   const services = read('src/components/Services.astro');
 
   it('exactly the two build-lane tiers carry the owner-confirmed policy', () => {
-    const html = read('dist/websites/index.html');
+    const html = read('dist/compare/website-options/index.html');
     for (const tier of ['site-that-books', 'business-website', 'siteguide-setup', 'custom-builds']) {
       const card = html.match(new RegExp(`data-cta="service-${tier}"[\\s\\S]*?</a>`))?.[0];
       expect(card).toBeDefined();
@@ -32,7 +32,7 @@ describe('pricing-card payment-policy badge', () => {
   it('pins the 20% down payment as the only non-refundable payment before launch', () => {
     // Prevent the superseded full-refund claim from silently returning.
     expect(services).not.toContain('Full refund any time before launch.');
-    expect(read('dist/websites/index.html').match(/20% down to start\./g)).toHaveLength(2);
+    expect(read('dist/compare/website-options/index.html').match(/20% down to start\./g)).toHaveLength(2);
     expect(services.match(/The down payment is non-refundable;/g)).toHaveLength(2);
     expect(services.match(/all other payments are refundable before launch\./g)).toHaveLength(2);
   });

@@ -15,7 +15,7 @@ it('publishes the configured basic price in discovery, comparison, and intake pr
   const comparison = page('compare/website-options/');
   expect(comparison).toContain(`Basic site or cleanup: ${price}.`);
   expect(comparison).toContain(`work starts after ${percent} down.`);
-  const websites = page('websites/');
+  const websites = page('compare/website-options/');
   for (const copy of [
     `Custom site, one engineer, from ${price}`, `${price} for simple`,
     `Budget under ${price}?`, `What can I get for ${price}?`,

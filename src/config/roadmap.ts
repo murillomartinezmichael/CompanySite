@@ -72,17 +72,6 @@ export const DROPS: Drop[] = [
     category: 'Product',
   },
   {
-    name: 'M3MM Websites',
-    blurb: 'The website-services department is deployed for testing: client work, bounded pricing, free site reviews, and the intake path for businesses ready to build.',
-    quarter: 'Preview lab — deployed for testing',
-    dateLabel: 'TEST',
-    year: '2026',
-    date: '2026-07-16',
-    url: '/websites/',
-    status: 'testing',
-    category: 'Company',
-  },
-  {
     name: 'Michael\'s Resume + Career Site',
     blurb: 'The career surface is deployed for testing: current software-engineering experience, verified work, case studies, and a downloadable resume.',
     quarter: 'Preview lab — deployed for testing',

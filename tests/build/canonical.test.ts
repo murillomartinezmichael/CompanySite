@@ -55,7 +55,6 @@ const PAGE_EXPECTATIONS: ReadonlyArray<{
   { file: 'src/pages/accessibility.astro', path: '/accessibility' },
   { file: 'src/pages/policies.astro', path: '/policies' },
   { file: 'src/pages/roadmap.astro', path: '/roadmap' },
-  { file: 'src/pages/websites.astro', path: '/websites' },
   { file: 'src/pages/compare/website-options.astro', path: '/compare/website-options' },
   { file: 'src/pages/for/construction.astro', path: '/for/construction' },
   { file: 'src/pages/for/hvac.astro', path: '/for/hvac' },
@@ -96,7 +95,7 @@ describe('canonical URL wiring', () => {
     for (const path of [
       'src/layouts/Layout.astro',
       'src/pages/index.astro',
-      'src/pages/websites.astro',
+      'src/pages/compare/website-options.astro',
       'src/pages/audit.astro',
       'src/pages/thanks.astro',
       'src/pages/accessibility.astro',

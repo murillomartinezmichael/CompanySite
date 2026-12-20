@@ -313,6 +313,6 @@ describe('optional $100/month hosting + help plan', () => {
   it('keeps the plan optional and ownership intact in public copy', () => {
     expect(start).toContain('you still own the code');
     expect(faq).toContain('no monthly retainer is required');
-    expect(read('dist/websites/index.html')).toContain('optional $100/month hosting + help plan');
+    expect(read('dist/compare/website-options/index.html')).toContain('optional $100/month hosting + help plan');
   });
 });

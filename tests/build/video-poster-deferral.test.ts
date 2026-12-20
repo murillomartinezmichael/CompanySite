@@ -1,12 +1,12 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { expect, it } from 'vitest';
 
-// The /websites Proof video sits well below the mobile fold, but a `poster`
+// The /compare/website-options Proof video sits well below the mobile fold, but a `poster`
 // attribute is fetched eagerly at full size (no srcset, no lazy loading).
 // Posters ship as data-poster-srcset and src/lib/lazyVideo.ts sets the
 // smallest candidate that fits once the video nears the viewport.
 const dist = new URL('../../dist/', import.meta.url);
-const html = readFileSync(new URL('websites/index.html', dist), 'utf8');
+const html = readFileSync(new URL('compare/website-options/index.html', dist), 'utf8');
 const videos = html.match(/<video\b[^>]*>/g) ?? [];
 
 it('ships at least one proof video', () => {

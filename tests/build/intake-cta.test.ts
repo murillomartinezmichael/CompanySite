@@ -22,7 +22,7 @@ describe('Header + Footer thread `path` so intake CTAs never dead-end', () => {
   it('Header uses a real Contact destination rather than a missing intake fragment',()=>{expect(read('src/components/Header.astro')).toContain("['/contact','Contact']");expect(read('src/pages/contact.astro')).toContain('<Intake');});
 
   it('Footer derives an intakeHref from the current path', () => {
-    for (const [page, href] of [['websites', '#intake'], ['thanks', '/audit/#intake']]) {
+    for (const [page, href] of [['compare/website-options', '#intake'], ['thanks', '/audit/#intake']]) {
       const html = read(`dist/${page}/index.html`);
       const anchor = html.match(/<a\b[^>]*\sdata-cta="footer-intake"[^>]*>/)?.[0];
       expect(anchor, page).toContain(` href="${href}"`);
@@ -35,7 +35,7 @@ describe('Header + Footer thread `path` so intake CTAs never dead-end', () => {
     // dead-end on pages like /thanks and /accessibility.
     const pages: Array<{ file: string; expected: string }> = [
       { file: 'src/pages/index.astro', expected: '/' },
-      { file: 'src/pages/websites.astro', expected: '/websites' },
+      { file: 'src/pages/compare/website-options.astro', expected: '/compare/website-options' },
       { file: 'src/pages/audit.astro', expected: '/audit' },
       { file: 'src/pages/start.astro', expected: '/start' },
       { file: 'src/pages/thanks.astro', expected: '/thanks' },
@@ -88,7 +88,7 @@ describe('Header + Footer thread `path` so intake CTAs never dead-end', () => {
     // visitor directly in the form.
     const src = read('src/layouts/Layout.astro');
     const pages = src.match(/const\s+hasIntakeOnPage\s*=([^;]+);/)?.[1] ?? '';
-    for (const p of ['/', '/contact', '/websites', '/audit', '/start']) {
+    for (const p of ['/', '/contact', '/compare/website-options', '/audit', '/start']) {
       expect(pages, p).toMatch(new RegExp(`path\\s*===\\s*['"]${p.replace('/', '\\/')}['"]`));
     }
     expect(pages).toMatch(/path\.startsWith\(['"]\/for\/['"]\)/);

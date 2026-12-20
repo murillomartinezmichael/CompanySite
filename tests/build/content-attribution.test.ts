@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 
 // A content-loader migration can build successfully while replacing the old
 // slug with undefined. Check the shipped links, not the implementation name.
-const html = readFileSync(new URL('../../dist/websites/index.html', import.meta.url), 'utf8');
+const html = readFileSync(new URL('../../dist/compare/website-options/index.html', import.meta.url), 'utf8');
 
 describe('built case-study attribution survives content-loader upgrades', () => {
   it.each(['aries', 'big7'])('%s retains its CTA, intent and outbound attribution', slug => {

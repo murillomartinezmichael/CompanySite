@@ -9,7 +9,7 @@ import {plans,terms} from './pricing'
 <p class="kicker">{t('Packages & pricing','Paquetes y precios')}</p>
 <div aria-live="polite">{catalog[n].map((entry,k)=><div data-offer hidden={k!==0}><h2>{entry[es?1:0]}</h2><p>{entry[es?3:2]}</p></div>)}</div>
 <p>{terms(es)}</p>
-{n===3&&<p>{es?'Sitios básicos desde $500.':'Basic sites from $500.'} <a class="arrow" href="/websites/">{es?'Opciones web':'Website options'} ↗</a> · <a class="arrow" href="/compare/website-options/">{es?'Comparar':'Compare'} →</a></p>}
+{n===3&&<p>{es?'Sitios básicos desde $500.':'Basic sites from $500.'} <a class="arrow" href={url(3,es)+'#work'}>{t('See client websites','Ver sitios de clientes')} →</a> · <a class="arrow" href="/compare/website-options/">{es?'Comparar':'Compare'} →</a></p>}
 {n===1&&<a class="arrow" href={url(2,es)+'#packages'}>{t('Compare AI packages','Comparar paquetes de IA')} →</a>}
 {plans(n,es).map((item,k)=><a class="row" data-product-link={n} href={url(5,es)+'?service='+n+'&package='+k}><h3>{item.name}</h3><p>{item.scope}</p><small>{item.price} ↗</small></a>)}
 {n===3&&<a class="arrow" href={url(5,es)+'?review=1'}>{t('Request a free review','Solicitar revisión gratuita')} →</a>}

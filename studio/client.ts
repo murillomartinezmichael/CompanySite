@@ -12,9 +12,9 @@ const save=(k:string,v:string)=>{try{localStorage.setItem(k,v)}catch{}}
 const theme=get('theme')
 function themeLabel(){
  const mode=root.dataset.theme||'system'
- document.querySelectorAll<HTMLAnchorElement>('a[data-resume]').forEach(a=>{
+ document.querySelectorAll<HTMLAnchorElement>('a[data-resume],a[data-department]').forEach(a=>{
  const dest=new URL(a.href)
- if(dest.origin!==location.origin){dest.searchParams.set('theme',mode);a.href=dest.href}
+ if(dest.origin!==location.origin){dest.searchParams.set('theme',mode);dest.searchParams.set('lang',root.lang);a.href=dest.href}
  })
  theme.title=text('Theme','Tema')+' · '+(es?({light:'Claro',dark:'Oscuro',system:'Sistema'}[mode]||mode):mode)
  theme.setAttribute('aria-label',theme.title)
@@ -25,7 +25,7 @@ theme.onclick=()=>{
  const dark=matchMedia('(prefers-color-scheme:dark)').matches
  const order=dark?['system','light','dark']:['system','dark','light']
  root.dataset.theme=order[(order.indexOf(root.dataset.theme||'system')+1)%3]
- save('studio-theme',root.dataset.theme);themeLabel()
+ window.dispatchEvent(new Event('studio:selected'));themeLabel()
 }
 get('language').onclick=()=>save('studio-language',es?'en':'es')
 const toggle=get('menuButton'),menu=get('menu')
@@ -34,6 +34,7 @@ toggle.hidden=false
 root.classList.add('enhanced')
 toggle.onclick=()=>open(!menu.classList.contains('shown'))
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('shown')){open(false);toggle.focus()}})
+window.addEventListener('studio:restored',themeLabel)
 wireMotion();themeLabel();wireCTAs()
 document.querySelectorAll<HTMLAnchorElement>('a[data-em-u]').forEach(email=>{email.href='mailto:'+email.dataset.emU+'@'+email.dataset.emH})
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',themeLabel)

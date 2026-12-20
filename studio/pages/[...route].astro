@@ -1,4 +1,5 @@
 ---
+import {careerResume,careerOrigin} from '../departments'
 import StudioClient from '../StudioClient.astro'
 import ChatWidget from '../../src/components/ChatWidget.astro'
 import {emailUser,emailHost} from '../../src/config/contact'
@@ -44,10 +45,39 @@ const desc=t('From Atlanta, M³MM builds software, AI systems, automation and we
 <script is:inline>
 try {
  const root=document.documentElement, query=new URLSearchParams(location.search)
- const incoming=query.get('theme')
- if(['system','dark','light'].includes(incoming))localStorage.setItem('studio-theme',incoming)
- const mode=localStorage.getItem('studio-theme')
- if(mode==='light'||mode==='dark')root.dataset.theme=mode
+ ;(() => {
+  const root = document.documentElement
+  const url = new URL(location.href)
+  const incoming = url.searchParams.get('theme')
+  const valid = mode => ['system','light','dark'].includes(mode)
+  // Local previews share a hostname but have separate localStorage per port.
+  const local = ['localhost','127.0.0.1'].includes(location.hostname)
+  function remember(mode) {
+    try { localStorage.setItem('studio-theme',mode) } catch {}
+    if (local) {
+      try { document.cookie = 'm3mm_theme='+mode+'; Path=/; SameSite=Lax; Max-Age=31536000' } catch {}
+    }
+  }
+  function restore() {
+    let mode
+    try {
+      if (local) mode = document.cookie.match(/(?:^|; *)m3mm_theme=(light|dark|system)(?:;|$)/)?.[1]
+      mode ||= localStorage.getItem('studio-theme')
+    } catch {}
+    if (!valid(mode) || mode === root.dataset.theme) return
+    root.dataset.theme = mode
+    window.dispatchEvent(new Event('studio:restored'))
+  }
+  if (valid(incoming)) {
+    root.dataset.theme = incoming
+    remember(incoming)
+    url.searchParams.delete('theme')
+    history.replaceState(history.state,'',url.href)
+  } else restore()
+  window.addEventListener('studio:selected', () => remember(root.dataset.theme))
+  for (const event of ['pageshow','focus','storage']) window.addEventListener(event,restore)
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) restore() })
+})()
  const concept=query.get('concept')||sessionStorage.getItem('concept')||'studio'
  if(['studio','precision','cinematic','signature'].includes(concept)){
  root.dataset.concept=concept;sessionStorage.setItem('concept',concept)}
@@ -110,7 +140,7 @@ try {
  t('700+ self-tests for a hardware testing tool','Más de 700 autopruebas para una herramienta de verificación de hardware'),
  t('380+ pages of technical documentation','Más de 380 páginas de documentación técnica')
 ].map(line=><p class="highlight">{line}</p>)}
-<div class="buttons"><a class="solid" data-resume href={import.meta.env.PUBLIC_RESUME_URL||'/resume/'}>{t('Full résumé','Currículum completo')} (EN) ↗</a><a href="/resume.pdf" download>{t('Download PDF','Descargar PDF')} ↓</a></div>
+<div class="buttons"><a class="solid" data-resume href={careerResume}>{t('Full résumé','Currículum completo')} (EN) ↗</a><a data-department href={careerOrigin+'/'}>{t('Career portfolio','Trayectoria profesional')} ↗</a><a href={careerOrigin+'/resume.pdf'} download>{t('Download PDF','Descargar PDF')} ↓</a></div>
 </div></section>}
 {(i===5||i===8)&&<Contact es={es} review={i===8}/>}
 {i===6&&<section class="shell section prose"><h2>{t('Project inquiries','Consultas de proyectos')}</h2><p>{t('M³MM uses the details in the form to respond to the request. Keep passwords, confidential records and payment information out of the form. Project updates require a separate request.','M³MM utiliza los datos del formulario para responder a la consulta. No incluyas contraseñas, documentos confidenciales ni datos de pago. Las novedades requieren una solicitud aparte.')}</p><h3>{t('Workplace policy','Política laboral')}</h3><p>{t('COVID-19 vaccination is voluntary at M³MM. Client sites may have their own requirements.','La vacunación contra la COVID-19 es voluntaria en M³MM. Los centros de los clientes pueden aplicar requisitos propios.')}</p><a href="/policies/full/">{t('Full published policies','Políticas completas publicadas')} (EN) ↗</a></section>}

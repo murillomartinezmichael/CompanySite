@@ -1,7 +1,8 @@
+import {careerOrigin} from './departments'
 import {ENVIRONMENT_AREAS} from '../src/config/environment'
 import {DROPS as releases} from '../src/config/roadmap'
 export const DROPS = releases.map(d => d.category === 'Career'
- ? {...d, name:'Résumé & career site', url:import.meta.env.PUBLIC_RESUME_URL||'/resume.pdf'}
+ ? {...d, name:'Résumé & career site', url:careerOrigin+'/'}
  : d)
 export const routes = [
   ['', '', 'Home', 'Inicio'],['services','servicios','Services','Servicios'],['ai-solutions','soluciones-ia','AI Solutions','Soluciones IA'],['projects','proyectos','Projects','Proyectos'],['about','nosotros','About','Nosotros'],['contact','contacto','Contact','Contacto'],['policies','politicas','Policies','Políticas'],['accessibility','accesibilidad','Accessibility','Accesibilidad'],['audit','revision','Free review','Revisión gratis'],['roadmaps','planes','Roadmaps','Planes'],

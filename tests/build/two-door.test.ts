@@ -15,13 +15,13 @@ const read = (path: string) => readFileSync(root + path, 'utf8');
 // pricing claim the Services ladder doesn't back).
 
 describe('two-door chooser under the Hero', () => {
-  const websites = read('src/pages/websites.astro');
+  const websites = read('src/pages/compare/website-options.astro');
   const twoDoor = read('src/components/TwoDoor.astro');
 
   it('renders between Hero and Proof in the website department', () => {
     expect(websites).toMatch(/import TwoDoor from ['"]@\/components\/TwoDoor\.astro['"]/);
-    expect(websites).toContain('<Hero />');
-    expect(websites.indexOf('<Hero />')).toBeLessThan(websites.indexOf('<TwoDoor />'));
+    expect(websites).toContain('<h1 id="comparison-heading">');
+    expect(websites.indexOf('<h1 id="comparison-heading">')).toBeLessThan(websites.indexOf('<TwoDoor />'));
     expect(websites.indexOf('<TwoDoor />')).toBeLessThan(websites.indexOf('<Proof />'));
   });
 
@@ -30,7 +30,7 @@ describe('two-door chooser under the Hero', () => {
   });
 
   it('template door routes to SiteGuide on its own UTM lane, in a new tab', () => {
-    const html = read('dist/websites/index.html');
+    const html = read('dist/compare/website-options/index.html');
     const anchor = html.match(/<a\b[^>]*\sdata-cta="door-siteguide"[^>]*>/)?.[0];
     const href = anchor?.match(/\shref="([^"]+)"/)?.[1].replaceAll('&amp;', '&');
     expect(href).toBe(
@@ -43,7 +43,7 @@ describe('two-door chooser under the Hero', () => {
   });
 
   it('price framing matches the Services ladder (no invented numbers)', () => {
-    const html = read('dist/websites/index.html');
+    const html = read('dist/compare/website-options/index.html');
     expect(html).toContain('Custom site, one engineer, from $500');
     expect(html).toContain('Off-the-shelf template, under $500');
     // Established storefront fact (mirrors /thanks): twelve templates in a

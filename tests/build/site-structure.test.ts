@@ -30,7 +30,7 @@ describe('rendered site structure', () => {
     expect(idsOf("<div class=\"x\" id='proof'></div>").has('proof')).toBe(true);
   });
 
-  it.each(['/services', '/audit', '/websites', '/about'])('marks only exact primary navigation matches on %s', route => {
+  it.each(['/services', '/audit', '/compare/website-options', '/about'])('marks only exact primary navigation matches on %s', route => {
     const page = pages.find(p => p.route === route + '/');
     const nav = page?.html.match(/<nav\b[^>]*aria-label="Primary"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
     expect(nav).toBeDefined();
@@ -39,7 +39,7 @@ describe('rendered site structure', () => {
     const exact = route === '/services' || route === '/about' ? [route + '/'] : [];
     expect(current.map(hrefOf)).toEqual(exact);
     expect(links.filter(tag => tag.includes('data-active-section')).map(hrefOf))
-      .toEqual(route === '/websites' ? ['/services/'] : exact);
+      .toEqual(route === '/compare/website-options' ? ['/services/'] : exact);
   });
 
   it('hides project filters and shows all project rows before JavaScript runs', () => {

@@ -86,11 +86,11 @@ describe('§ 1 — page anchors resolve to sections on the same page', () => {
   });
 
   it('sales section jumps preserve proof, services and intake destinations', () => {
-    const src = read('src/pages/websites.astro');
+    const src = read('src/pages/compare/website-options.astro');
     for (const anchor of ['#proof', '#services', '#intake']) expect(src).toContain(`href: '${anchor}'`);
     // The global navigation now travels between pages; rendered reachability
     // and fragment validity are checked across every route in site-structure.
-    expect(read('src/pages/services.astro')).toContain('href="/websites/"');
+    expect(read('src/pages/services.astro')).toContain('href="/services/web/"');
     expect(read('src/pages/roadmaps/index.astro')).toContain('href="/roadmap/"');
   });
 });

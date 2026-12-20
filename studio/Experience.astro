@@ -1,28 +1,80 @@
 ---
 import {url} from './data'
+import {careerResume} from './departments'
 const {es}=Astro.props
 const t=(a:string,b:string)=>es?b:a
 const work=[
-[t('Quality engineering','Control de calidad'),t('Designing test suites','Diseño de pruebas'),t('Manual testing on gaming machines shaped reusable test suites for game features, hardware and firmware.','Las pruebas manuales en máquinas de juego sirvieron de base para crear conjuntos de pruebas reutilizables de software, hardware y firmware.')],
-[t('Test automation','Automatización'),t('Replay tools and AI bots','Repetición y bots de IA'),t('A recording tool turns a tester’s actions into scripts that adapt to each machine’s screen. The work also includes building AI bots for software testing.','Una herramienta convierte las acciones de quien prueba el sistema en guiones adaptados a cada pantalla. El trabajo también incluye crear bots de IA para probar software.')],
-[t('Release engineering','Gestión de versiones'),t('From code to release','Del código a la entrega'),t('Jira tickets tracked handoffs across development teams, developer QA, the team building the system image and the software quality assurance team (SQA) testing the release.','Los tickets de Jira permitían coordinar a los equipos de desarrollo, pruebas iniciales, creación de imágenes del sistema y control de calidad final (SQA).')],
-[t('Global support','Soporte global'),t('Field issues and fixes','Incidencias en campo'),t('When problems surfaced after installation, engineering support helped game studios around the world investigate failures and coordinate fixes.','Cuando surgían problemas después de una instalación, el soporte técnico ayudaba a estudios de juegos de todo el mundo a investigar fallos y coordinar soluciones.')],
-[t('Hardware & firmware','Hardware y firmware'),t('Testing real devices','Pruebas en equipos reales'),t('Work for international installations included checking storage and card readers, verifying printer and bill acceptor firmware, and training QA staff on installation.','El trabajo para instalaciones internacionales incluía probar unidades de almacenamiento y lectores de tarjetas, verificar el firmware de impresoras y validadores de billetes y formar al equipo de pruebas.')],
-[t('Operating systems','Sistemas operativos'),t('Building system images','Imágenes del sistema'),t('Operating system scripts and a rebuilt Jenkins pipeline let the release team prepare multiple software images in parallel.','Los scripts del sistema operativo y la renovación del proceso de compilación en Jenkins permitieron preparar varias imágenes de software en paralelo.')],
-[t('Product engineering','Ingeniería de producto'),t('Unity and platform software','Unity y software de plataforma'),t('Hands-on work spans products built in Unity, gaming platform software and internal tools that developers use to test and release changes.','La experiencia abarca productos creados con Unity, plataformas de juego y herramientas internas para probar y publicar cambios.')],
-[t('Infrastructure','Infraestructura'),t('Servers and the home lab','Servidores y laboratorio'),t('Experience with servers and databases extends into a home lab built to run virtual machines, connect services and experiment with local AI models.','La experiencia con servidores y bases de datos se amplía en un laboratorio propio para ejecutar máquinas virtuales, conectar servicios y probar modelos locales de IA.')]
+ [
+  t('Full-stack development','Desarrollo full stack'),
+  t('Two portals for engineers','Dos portales para ingeniería'),
+  t('Engineers could check dependencies before starting a four-hour build. The second portal had more than 400 automated tests.','Los equipos podían detectar dependencias incorrectas antes de iniciar una compilación de cuatro horas. El segundo portal contaba con más de 400 pruebas automatizadas.'),
+  t('Both portals brought release tools and documentation together. The first used C#, Razor Pages and PostgreSQL. The second paired ASP.NET Core APIs with React, TypeScript, Entity Framework Core and Docker.','Ambos portales reunían herramientas de entrega y documentación. El primero usaba C#, Razor Pages y PostgreSQL. El segundo combinaba API de ASP.NET Core con React, TypeScript, Entity Framework Core y Docker.')
+ ],
+ [
+  t('DevOps & releases','DevOps y entregas'),
+  t('Linux builds in half the time','Compilaciones en la mitad del tiempo'),
+  t('Running builds in parallel on an upgraded server cut delivery time in half for the Linux images installed on gaming machines.','Al ejecutar compilaciones en paralelo en un servidor mejorado, el tiempo de entrega de las imágenes de Linux para máquinas de juego se redujo a la mitad.'),
+  t('Jenkins ran PHP, Perl and Bash scripts. Custom SVN tools automated branching and change reports. Release coordination covered Jira defects, QA handoffs, smoke tests and status updates in Confluence.','Jenkins ejecutaba scripts de PHP, Perl y Bash. Herramientas de SVN automatizaban la creación de ramas y los informes de cambios. La coordinación abarcaba incidencias en Jira, entregas a QA, pruebas básicas e informes en Confluence.')
+ ],
+ [
+  t('Applied AI','IA aplicada'),
+  t('Who should investigate a bug?','¿Quién debería investigar el fallo?'),
+  t('A tool used code changes and review history to suggest developers. In a review of about 200 past defects, the right person appeared in the top three 85% of the time.','Una herramienta sugería responsables según los cambios y las revisiones de código. En unos 200 casos históricos, el responsable figuró entre las tres primeras sugerencias el 85 % de las veces.'),
+  t('Related diagnostic tools analyzed support logs and matched known issues against SQL Server records. A separate Python workflow examined machine logs for early signs of failure.','Otras herramientas analizaban registros de soporte y buscaban fallos conocidos en SQL Server. Un proceso en Python examinaba los registros de las máquinas para detectar señales tempranas de avería.')
+ ],
+ [
+  t('Test automation','Automatización de pruebas'),
+  t('Record once, replay without AI','Grabar una vez y repetir sin IA'),
+  t('AI converted a recorded manual test into a script for review. After approval, each run produced an HTML report without another model call.','La IA convertía una prueba manual grabada en un script para revisión. Una vez aprobado, cada ejecución generaba un informe HTML sin volver a consultar al modelo.'),
+  t('A .NET client and server coordinated Python tests over SSH. In a separate QA project, AI helped turn more than 2,300 historical defects into 50 tests for risk-based checks across three product lines.','Un cliente y un servidor .NET coordinaban pruebas en Python por SSH. En otro proyecto, la IA ayudó a convertir más de 2.300 incidencias en 50 pruebas para evaluar riesgos en tres líneas de producto.')
+ ],
+ [
+  t('AI systems','Sistemas de IA'),
+  t('One search across a team’s tools','Una búsqueda en varias herramientas'),
+  t('Claude Code could pull together a ticket, related code reviews and build results. People kept control of commits, review posts and outgoing messages.','Claude Code podía reunir una incidencia, sus revisiones de código y los resultados de compilación. El equipo conservaba el control de los cambios, comentarios y mensajes salientes.'),
+  t('MCP connectors and REST APIs linked Jira, Confluence, Jenkins, Review Board, SVN and Microsoft 365. Custom skills, agents and scheduled reports ran with access limits, cost tracking and checks for missed jobs.','Conectores MCP y API REST enlazaban Jira, Confluence, Jenkins, Review Board, SVN y Microsoft 365. Los agentes, las funciones personalizadas y los informes programados incluían límites de acceso, control de costes y detección de tareas pendientes.')
+ ],
+ [
+  t('Embedded software','Software embebido'),
+  t('From Unity to the device','De Unity al dispositivo'),
+  t('C++ plugins and C# interfaces connected games on embedded Linux to printers, bill validators, memory and accounting servers.','Complementos de C++ e interfaces de C# conectaban juegos en Linux embebido con impresoras, validadores de billetes, memoria y servidores de contabilidad.'),
+  t('The shared platform supported poker, bingo, slots and skill games. Field investigations traced failures across Unity logs, persistent memory, firmware and SAS device communications for studios worldwide.','La plataforma común admitía póquer, bingo, tragamonedas y juegos de habilidad. El soporte a estudios de distintos países rastreaba fallos en registros de Unity, memoria persistente, firmware y comunicaciones SAS.')
+ ],
+ [
+  t('Hardware & firmware','Hardware y firmware'),
+  t('A test lab for real machines','Un laboratorio con equipos reales'),
+  t('Long-running tests checked operating system images, storage, card readers and printer firmware. Vendors received the findings before components entered production.','Las pruebas prolongadas evaluaban imágenes del sistema, almacenamiento, lectores de tarjetas y firmware de impresoras. Los proveedores recibían los resultados antes de pasar a producción.'),
+  t('Python and Bash scripts exercised devices on Linux. Printer integration also covered local currencies, ticket layouts, translations and accented characters for markets including France, Argentina and the Philippines.','Scripts de Python y Bash probaban dispositivos en Linux. La integración de impresoras también abarcaba monedas, formatos de recibos, traducciones y acentos para mercados como Francia, Argentina y Filipinas.')
+ ],
+ [
+  t('Backend & infrastructure','Servicios e infraestructura'),
+  t('Tools for release teams','Herramientas para preparar versiones'),
+  t('A file-processing service and a Windows desktop tool helped release engineers inspect encrypted build files. Shared .NET libraries handled queues and email notifications.','Un servicio de archivos y una aplicación de Windows ayudaban a inspeccionar archivos de compilación cifrados. Bibliotecas de .NET gestionaban colas y avisos por correo.'),
+  t('The service used ASP.NET Core and the desktop tool used WPF. Outside AGS, the studio’s own Linux lab runs virtual machines, databases and local AI models to test how services work together.','El servicio usaba ASP.NET Core y la aplicación de escritorio, WPF. Fuera de AGS, el laboratorio Linux del estudio permite probar máquinas virtuales, bases de datos y modelos locales de IA en conjunto.')
+ ]
 ]
 ---
-<section class="shell principles experience">
+<section id="experience" class="shell principles experience">
 <div><p class="kicker">{t('Engineering experience','Experiencia técnica')}</p>
 <h2>{t('Behind the work','Detrás del trabajo')}</h2>
-<p>{t('M³MM brings four years of engineering experience to projects ranging from customer portals and databases to automated testing, hardware integration and worldwide release support.','M³MM aporta cuatro años de experiencia en ingeniería a proyectos que abarcan portales de clientes, bases de datos, pruebas automatizadas, integración de hardware y soporte internacional de lanzamientos.')}</p>
+<p>{t('M³MM draws on four years of engineering experience at American Gaming Systems (AGS). The same skills that helped teams ship regulated gaming software can connect a company’s tools, automate repetitive checks and trace failures from a customer’s screen to a device or server.','M³MM cuenta con cuatro años de experiencia en ingeniería en American Gaming Systems (AGS). Las técnicas utilizadas para lanzar software de juego regulado también permiten conectar herramientas de empresa, automatizar comprobaciones y rastrear fallos desde la pantalla del cliente hasta un dispositivo o servidor.')}</p>
 </div>
-<div class="three experience-grid">{work.map(([field,title,copy],i)=><article class="principle"><small>0{i+1} · {field}</small><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div>
+<div class="three experience-grid">{work.map(([field,title,copy,detail],i)=><article class="principle">
+ <small>0{i+1} · {field}</small>
+ <h3>{title}</h3><p>{copy}</p>
+ <details><summary>{t('Technical details','Detalles técnicos')}<span class="sr-only"> · {field}</span></summary><p>{detail}</p></details>
+</article>)}</div>
+<div class="buttons">
 <a class="arrow" href={url(1,es)}>{t('Explore services','Explorar servicios')} ↗</a>
+<a class="arrow" data-resume href={careerResume}>{t('Full engineering résumé','Currículum de ingeniería (inglés)')} ↗</a>
+</div>
 </section>
 <style>
-.experience-grid{grid-template-columns:repeat(4,minmax(0,1fr));overflow-wrap:anywhere}
+.experience-grid{grid-template-columns:repeat(4,minmax(0,1fr));overflow-wrap:anywhere;align-items:start}
+.experience details{margin-top:1rem}
+.experience summary{cursor:pointer;color:var(--blue);padding-block:.5rem}
+.experience summary:hover{text-decoration:underline}
+.experience .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:1150px){.experience-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem}}
 @media(max-width:680px){.experience-grid{grid-template-columns:1fr}}
 </style>

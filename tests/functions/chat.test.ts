@@ -7,6 +7,7 @@
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { __resetBuckets } from '../../functions/_lib/rate';
+import { onRequest as preflightHandler } from '../../functions/api/chat';
 
 const ALLOWED_ORIGIN = 'https://m3mm.net';
 const EVIL_ORIGIN = 'https://evil.example.com';
@@ -29,8 +30,7 @@ const validBody = { messages: [{ role: 'user', content: 'What does a basic site 
 
 describe('/api/chat — method routing', () => {
   it('OPTIONS defers to the shared CORS preflight', async () => {
-    const { onRequest } = await import('../../functions/api/chat');
-    const res = await onRequest(ctx(new Request('https://m3mm.net/api/chat', { method: 'OPTIONS', headers: { Origin: ALLOWED_ORIGIN, 'Access-Control-Request-Method': 'POST' } })));
+    const res = await preflightHandler(ctx(new Request('https://m3mm.net/api/chat', { method: 'OPTIONS', headers: { Origin: ALLOWED_ORIGIN, 'Access-Control-Request-Method': 'POST' } })));
     expect(res.status).toBe(204);
     expect(res.headers.get('Access-Control-Allow-Origin')).toBe(ALLOWED_ORIGIN);
   });

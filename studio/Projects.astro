@@ -1,4 +1,6 @@
 ---
+import {Image} from 'astro:assets'
+import big7 from '../src/assets/big7-live-site.jpg'
 const {es}=Astro.props
 const t=(a:string,b:string)=>es?b:a
 ---
@@ -8,4 +10,7 @@ const t=(a:string,b:string)=>es?b:a
 <video controls playsinline preload="none" poster="/videos/aries-design-studio.webp" width="1440" height="900" aria-label={t('Aries website tour','Recorrido por el sitio de Aries')} src="/videos/aries-design-tour.mp4">
 <track default kind="captions" srclang={es?'es':'en'} label={es?'Español':'English'} src={es?'/aries-es.vtt':'/videos/aries-design-tour.en.vtt'}/></video>
 <div class="base"><span>{t('Client website · Released','Sitio de cliente · Publicado')}</span><a href="https://ariesoutdoorliving.com/">{t('Visit Aries','Visitar Aries')} ↗</a></div>
+<div class="split introWork"><h2><a href="https://big7construction.com/">Big 7 Construction ↗</a></h2><p>{t('Building a home and fixing a roof start with different questions. Big 7 gives each visitor a separate path and sends both kinds of requests to one team.','Construir una casa y reparar un techo requieren preguntas distintas. Big 7 ofrece un recorrido para cada caso y envía ambas solicitudes al mismo equipo.')}</p></div>
+<a href="https://big7construction.com/"><Image style="width:100%;height:auto" src={big7} alt={t('Big 7 Construction homepage','Página de inicio de Big 7 Construction')}/></a>
+<div class="base"><a href={es?'/es/servicios/web/':'/services/web/'}>{t('Website packages','Paquetes web')} →</a><a href={es?'/es/contacto/?review=1':'/contact/?review=1'}>{t('Free website review','Revisión web gratuita')} ↗</a></div>
 </div></section>

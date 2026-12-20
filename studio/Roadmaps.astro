@@ -1,4 +1,5 @@
 ---
+import {careerOrigin} from './departments'
 import {DROPS} from './data'
 import {PUBLIC_PROJECTS,statusLabel} from '../src/config/public-projects'
 import {ENVIRONMENT_AREAS as areas,INFRASTRUCTURE_PHASES as phases,INFRASTRUCTURE_MILESTONES as milestones,infrastructureStatusLabel} from '../src/config/environment'
@@ -11,7 +12,7 @@ const area=areas[i-12],project=DROPS[i-first]
 const status={released:t('Released','Publicado'),next:t('Next release','Próximo lanzamiento'),testing:t('Testing','En pruebas'),upcoming:t('Planned','En planificación')}
 const target=(d:typeof DROPS[number])=>d.dateLabel==='WAITING'?t('Waiting','En espera'):d.status==='upcoming'?t('Target · ','Objetivo · ')+d.date:d.status==='released'?d.date:''
 const next=DROPS.findIndex(d=>d.status==='next')
-const destination=project?.url==='/websites/'?link(1)+'#packages':project?.url==='/'?link(0):project?.url
+const destination=project?.url==='/'?link(0):project?.url
 ---
 <section class="shell maps">
 <nav class="buttons" aria-label={t('Roadmaps','Planes')}>{[9,10,11].map(n=><a href={link(n)} aria-current={i===n?'page':undefined}>{routes[n][es?3:2]}</a>)}</nav>
@@ -32,7 +33,7 @@ const destination=project?.url==='/websites/'?link(1)+'#packages':project?.url==
 {DROPS.map((d,n)=>d.status===key&&<a class="row" href={link(first+n)}><h3>{d.name}</h3><p lang="en">{d.blurb}</p><small>{target(d)} ↗</small></a>)}
 </section>)}</>}
 {project&&<article><p class="kicker">{status[project.status]} {target(project)}</p><p class="lead" lang="en">{project.blurb}</p>
-<div class="buttons">{destination&&<a class="solid" data-resume={project.category==='Career'?true:undefined} href={destination}>{project.category==='Career'?t('Full résumé (EN)','Currículum completo (EN)'):project.status==='released'?t('Visit project','Ver proyecto'):t('View preview','Ver avance')} ↗</a>}<a href={link(10)+'?project='+(i-first)+'#follow'}>{t('Follow a build','Seguir un proyecto')} ↓</a></div></article>}
+<div class="buttons">{destination&&<a class="solid" data-department={project.category==='Career'?true:undefined} href={destination}>{project.category==='Career'?t('Open career site','Ver trayectoria profesional'):project.status==='released'?t('Visit project','Ver proyecto'):t('View preview','Ver avance')} ↗</a>}{project.category==='Career'&&<><a data-department href={careerOrigin+'/resume/'}>{t('Full résumé','Currículum completo')} ↗</a><a href={careerOrigin+'/resume.pdf'} download>PDF ↓</a></>}<a href={link(10)+'?project='+(i-first)+'#follow'}>{t('Follow a build','Seguir un proyecto')} ↓</a></div></article>}
 {i===10&&<section id="follow" class="signup"><h2 id="signup-heading">{t('Follow a build','Seguir un proyecto')}</h2>
 <form id="roadmap-signup" data-success-path="/roadmap/thanks/" action="/api/lead" method="post">
 <input type="hidden" name="source" value="roadmap"/><input type="hidden" name="intent" value="book:roadmap-subscribe"/>

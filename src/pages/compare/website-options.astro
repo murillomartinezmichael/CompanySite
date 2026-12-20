@@ -5,6 +5,14 @@ import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import { BASIC_SITE } from '@/config/offers';
 
+import WebsiteProcess from '@/components/WebsiteProcess.astro';
+import TwoDoor from '@/components/TwoDoor.astro';
+import Proof from '@/components/Proof.astro';
+import Services from '@/components/Services.astro';
+import Faq from '@/components/Faq.astro';
+import Intake from '@/components/Intake.astro';
+import SectionNav from '@/components/SectionNav.astro';
+import { trades } from '@/data/trades';
 const options = [
   { name: 'Build it yourself with Wix', fit: 'You want to edit pages yourself and can spend time on content, layout and setup.',
     cost: 'Compare the current plan, renewal price, domain and paid apps. Include the time you will spend building it.',
@@ -28,7 +36,7 @@ const options = [
 <Layout title="Website options for small businesses in 2026 — M3MM"
   description="Compare website builders, freelancers, M3MM and agencies by scope, time, ownership and ongoing cost. Choose the website approach that fits your business."
   path="/compare/website-options"
-  breadcrumbs={[{ name: 'M3MM', url: '/' }, { name: 'Websites', url: '/websites/' }, { name: 'Website options', url: '/compare/website-options/' }]}>
+  breadcrumbs={[{ name: 'M3MM', url: '/' }, { name: 'Websites', url: '/services/web/' }, { name: 'Website options', url: '/compare/website-options/' }]}>
   <Header slot="header" minimal={true} path="/compare/website-options" />
   <article class="comparison container-page" aria-labelledby="comparison-heading">
     <div class="orbit-intro"><div><p class="meta">By Michael Murillo-Martinez · Updated September 9, 2026</p>
@@ -83,10 +91,29 @@ const options = [
       <p>If you already have a website, it may need a focused repair rather than a rebuild. Bring the URL and the problem you want it to solve.</p>
       <div class="actions">
         <a class="primary" href="/audit/#intake" data-cta="compare-review" data-section="comparison" data-intent="book:free-review">Request a free site review</a>
-        <a href="/websites/#proof" data-cta="compare-proof" data-section="comparison" data-intent="product:case-studies">See M3MM’s project examples</a>
+        <a href="/projects/#work" data-cta="compare-proof" data-section="comparison" data-intent="product:case-studies">See M3MM’s project examples</a>
       </div>
     </section>
   </article>
+  <div class="container-page">
+    <SectionNav label="Explore website services" section="websites" links={[
+      { label: 'Project examples', href: '#proof', cta: 'sales-jump-proof', intent: 'product:case-studies' },
+      { label: 'Packages & pricing', href: '#services', cta: 'sales-jump-services', intent: 'product:website-services' },
+      { label: 'Questions', href: '#faq', cta: 'sales-jump-faq', intent: 'product:website-services' },
+      { label: 'Free review', href: '#intake', cta: 'sales-jump-intake', intent: 'book:free-review' },
+    ]} />
+  </div>
+<WebsiteProcess />
+  <TwoDoor />
+  <Proof />
+  <div class="container-page">
+    <SectionNav label="Websites for your trade" section="proof" links={trades.map(trade => ({
+      ...trade, cta: `websites-trade-${trade.slug}`,
+    }))} />
+  </div>
+  <Services />
+  <Faq />
+  <Intake />
   <Footer slot="footer" path="/compare/website-options" />
 </Layout>
 

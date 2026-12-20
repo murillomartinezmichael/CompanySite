@@ -26,7 +26,7 @@ describe('referral capture — intake form', () => {
     expect(intake).toContain('REFERRAL_FIELD_LABEL');
     expect(intake).toMatch(/\{referralFieldLabel\}/);
     // Optional by contract — a required referral field would tax every lead.
-    const html = read('dist/websites/index.html');
+    const html = read('dist/compare/website-options/index.html');
     const input = html.match(/<input\b[^>]*\sname="referredBy"[^>]*>/)?.[0];
     expect(input).toBeDefined();
     expect(input).not.toMatch(/\srequired(?=[\s=>])/);
@@ -34,7 +34,7 @@ describe('referral capture — intake form', () => {
 
   it('caps the field client-side at the same limit the server enforces', () => {
     // Assert the compiled control, whether Astro uses a literal or shared LIMITS.
-    const rendered = read('dist/websites/index.html');
+    const rendered = read('dist/compare/website-options/index.html');
     const input = rendered.match(/<input\b[^>]*\bname="referredBy"[^>]*>/)?.[0];
     expect(input).toBeDefined();
     expect(input).toMatch(/\bmaxlength="120"/);

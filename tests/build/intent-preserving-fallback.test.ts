@@ -30,9 +30,9 @@ const CARRIERS: ReadonlyArray<{
   {
     file: 'src/pages/thanks.astro',
     cta: 'thanks-see-work',
-    destBase: '/websites/',
+    destBase: '/projects/',
     intent: 'product:case-studies',
-    anchor: 'proof',
+    anchor: 'work',
   },
   {
     file: 'src/pages/accessibility.astro',
