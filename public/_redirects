@@ -1,7 +1,4 @@
 # Cloudflare Pages redirect table.
-/resume.pdf https://resumesite.murillomartinezmichael.workers.dev/resume.pdf 302
-/resume https://resumesite.murillomartinezmichael.workers.dev/resume/ 302
-/resume/ https://resumesite.murillomartinezmichael.workers.dev/resume/ 302
 /projects/m3mm-websites /services/web/ 301
 /projects/m3mm-websites/ /services/web/ 301
 /websites /services/web/ 301

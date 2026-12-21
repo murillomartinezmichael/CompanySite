@@ -11,23 +11,22 @@ const get=(id:string)=>document.getElementById(id)!
 const save=(k:string,v:string)=>{try{localStorage.setItem(k,v)}catch{}}
 const theme=get('theme')
 function themeLabel(){
- const mode=root.dataset.theme||'system'
+ const mode=root.dataset.theme||'light'
  document.querySelectorAll<HTMLAnchorElement>('a[data-resume],a[data-department]').forEach(a=>{
  const dest=new URL(a.href)
  if(dest.origin!==location.origin){dest.searchParams.set('theme',mode);dest.searchParams.set('lang',root.lang);a.href=dest.href}
  })
- theme.title=text('Theme','Tema')+' · '+(es?({light:'Claro',dark:'Oscuro',system:'Sistema'}[mode]||mode):mode)
+ theme.title=text('Theme','Tema')+' · '+(es?({light:'Claro',dark:'Oscuro'}[mode]||mode):mode)
  theme.setAttribute('aria-label',theme.title)
  theme.querySelector('path')!.setAttribute('d',mode==='dark'?'M10 2a8 8 0 1 0 8 8 7 7 0 0 1-8-8':mode==='light'?'M10 5a5 5 0 1 0 .01 0Z':'M10 2a8 8 0 0 1 0 16Z')
  window.dispatchEvent(new Event('m3mm:themechange'))
 }
 theme.onclick=()=>{
- const dark=matchMedia('(prefers-color-scheme:dark)').matches
- const order=dark?['system','light','dark']:['system','dark','light']
- root.dataset.theme=order[(order.indexOf(root.dataset.theme||'system')+1)%3]
+ root.dataset.theme=root.dataset.theme==='dark'?'light':'dark'
  window.dispatchEvent(new Event('studio:selected'));themeLabel()
 }
-get('language').onclick=()=>save('studio-language',es?'en':'es')
+const language=get('language') as HTMLAnchorElement
+language.onclick=()=>save('studio-language',es?'en':'es')
 const toggle=get('menuButton'),menu=get('menu')
 function open(on:boolean){toggle.setAttribute('aria-expanded',String(on));menu.classList.toggle('shown',on)}
 toggle.hidden=false

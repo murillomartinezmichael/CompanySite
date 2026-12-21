@@ -9,6 +9,15 @@ export const onRequest: PagesFunction<OwnerEnvironment> = async ({ request, env,
     return privateResponse(await next());
   }
   const url = new URL(request.url);
+  // Legacy résumé links belong to the independent career service.
+  if (['GET','HEAD'].includes(request.method) && ['/resume','/resume/','/resume.pdf'].includes(url.pathname)) {
+    const es = url.searchParams.get('lang') === 'es';
+    const destination = new URL('https://resumesite.murillomartinezmichael.workers.dev');
+    destination.pathname = (es ? '/es' : '') + (url.pathname.endsWith('.pdf') ? '/resume.pdf' : '/resume/');
+    const theme = url.searchParams.get('theme');
+    if (theme === 'light' || theme === 'dark') destination.searchParams.set('theme',theme);
+    return new Response(null,{status:302,headers:withSecurityHeaders({Location:destination.href})});
+  }
   if (url.hostname !== 'www.m3mm.net') return next();
 
   // Assign only path/query to a fixed origin; never retain incoming credentials

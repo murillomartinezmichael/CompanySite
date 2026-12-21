@@ -1,6 +1,6 @@
 ---
 import {url} from './data'
-import {careerResume} from './departments'
+import {careerResume,careerOrigin} from './departments'
 const {es}=Astro.props
 const t=(a:string,b:string)=>es?b:a
 const work=[
@@ -66,7 +66,7 @@ const work=[
 </article>)}</div>
 <div class="buttons">
 <a class="arrow" href={url(1,es)}>{t('Explore services','Explorar servicios')} ↗</a>
-<a class="arrow" data-resume href={careerResume}>{t('Full engineering résumé','Currículum de ingeniería (inglés)')} ↗</a>
+<a class="arrow" data-resume href={es?careerOrigin+'/es/resume/':careerResume}>{t('Full engineering résumé','Currículum de ingeniería')} ↗</a>
 </div>
 </section>
 <style>

@@ -8,6 +8,11 @@ const run = (request: Request, next = vi.fn(async () => new Response('next'))) =
 });
 
 describe('canonical hostname middleware', () => {
+  it.each([['/resume.pdf','/resume.pdf'],['/resume?lang=es&theme=dark&next=evil','/es/resume/?theme=dark']])('routes %s to the career service',async (path,target)=>{
+    const res=await run(new Request('https://m3mm.net'+path)).response;
+    expect(res.status).toBe(302);
+    expect(res.headers.get('Location')).toBe('https://resumesite.murillomartinezmichael.workers.dev'+target);
+  });
   it.each([
     ['https://www.m3mm.net/', 'https://m3mm.net/'],
     ['https://www.m3mm.net/websites?utm_source=referral&x=a%2Fb', 'https://m3mm.net/websites?utm_source=referral&x=a%2Fb'],
