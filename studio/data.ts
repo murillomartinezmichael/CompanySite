@@ -11,7 +11,7 @@ export const routes = [
  ...ENVIRONMENT_AREAS.map(a=>['roadmaps/infrastructure/'+a.slug,'planes/infraestructura/'+a.slug,a.title,a.title]),
  ...DROPS.map(d=>{
  const slug=d.category==='Career'?'resume-career-site':d.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')
- return ['roadmap/'+slug,'proyectos/plan/'+slug,d.name,d.name]
+ return ['roadmap/'+slug,'proyectos/plan/'+slug,d.name,d.category==='Career'?'Currículum y portafolio':d.name]
  })
 ]
 export function url(i:number,es:boolean) {

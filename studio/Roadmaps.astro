@@ -10,6 +10,7 @@ const link=(n:number)=>url(n,es)
 const first=12+areas.length
 const area=areas[i-12],project=DROPS[i-first]
 const status={released:t('Released','Publicado'),next:t('Next release','Próximo lanzamiento'),testing:t('Testing','En pruebas'),upcoming:t('Planned','En planificación')}
+const description=(d:typeof DROPS[number])=>es&&d.category==='Career'?'Explora proyectos de ingeniería, lee casos prácticos y descarga el currículum en español o inglés.':d.blurb
 const target=(d:typeof DROPS[number])=>d.dateLabel==='WAITING'?t('Waiting','En espera'):d.status==='upcoming'?t('Target · ','Objetivo · ')+d.date:d.status==='released'?d.date:''
 const next=DROPS.findIndex(d=>d.status==='next')
 const destination=es&&project?.category==='Career'?careerOrigin+'/es/':project?.url==='/'?link(0):project?.url
@@ -30,9 +31,9 @@ const destination=es&&project?.category==='Career'?careerOrigin+'/es/':project?.
 <label class="roadmap-filters" hidden>{t('Filter by status','Filtrar por estado')}<select id="filter"><option value="">{t('All projects','Todos los proyectos')}</option>{Object.entries(status).map(([key,name])=><option value={key}>{name}</option>)}</select></label>
 {Object.entries(status).map(([key,name],idx)=><section id={'quarter-'+idx} data-track={key}>
 <h2>{name}</h2>
-{DROPS.map((d,n)=>d.status===key&&<a class="row" href={link(first+n)}><h3>{d.name}</h3><p lang="en">{d.blurb}</p><small>{target(d)} ↗</small></a>)}
+{DROPS.map((d,n)=>d.status===key&&<a class="row" href={link(first+n)}><h3>{routes[first+n][es?3:2]}</h3><p lang={es&&d.category==='Career'?'es':'en'}>{description(d)}</p><small>{target(d)} ↗</small></a>)}
 </section>)}</>}
-{project&&<article><p class="kicker">{status[project.status]} {target(project)}</p><p class="lead" lang="en">{project.blurb}</p>
+{project&&<article><p class="kicker">{status[project.status]} {target(project)}</p><p class="lead" lang={es&&project.category==='Career'?'es':'en'}>{description(project)}</p>
 <div class="buttons">{destination&&<a class="solid" data-department={project.category==='Career'?true:undefined} href={destination}>{project.category==='Career'?t('Open career site','Ver trayectoria profesional'):project.status==='released'?t('Visit project','Ver proyecto'):t('View preview','Ver avance')} ↗</a>}{project.category==='Career'&&<><a data-department href={careerOrigin+(es?'/es/resume/':'/resume/')}>{t('Full résumé','Currículum completo')} ↗</a><a href={careerOrigin+(es?'/es/resume.pdf':'/resume.pdf')} download>PDF ↓</a></>}<a href={link(10)+'?project='+(i-first)+'#follow'}>{t('Follow a build','Seguir un proyecto')} ↓</a></div></article>}
 {i===10&&<section id="follow" class="signup"><h2 id="signup-heading">{t('Follow a build','Seguir un proyecto')}</h2>
 <form id="roadmap-signup" data-success-path="/roadmap/thanks/" action="/api/lead" method="post">

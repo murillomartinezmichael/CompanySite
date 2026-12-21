@@ -11,11 +11,11 @@ describe('m3mm.net is the umbrella hub', () => {
   const websites = read('src/pages/compare/website-options.astro');
 
   it('keeps addressable work and roadmap sections while moving the full directory off Home',()=>{expect(home).toContain('id="released"');expect(home).toContain('id="roadmap"');expect(home).toContain('<RedesignProjectSelection/>');expect(home).toContain('href="/projects/"');expect(home).toContain('href="/roadmap/"');expect(home).toContain('href="/roadmaps/infrastructure/"');expect(home).not.toContain('<RoadmapStage');});
-  it('keeps one authoritative public release registry for the directory and roadmap',()=>{expect(read('src/config/public-projects.ts')).toContain('PUBLIC_PROJECTS=DROPS.map');expect(read('src/pages/projects/index.astro')).toContain('PUBLIC_PROJECTS.map');expect(DROPS).toHaveLength(19);expect(LAUNCH_STATS.released).toBe(2);expect(LAUNCH_STATS.next).toBe(1);expect(LAUNCH_STATS.testing).toBe(3);});
+  it('keeps one authoritative public release registry for the directory and roadmap',()=>{expect(read('src/config/public-projects.ts')).toContain('PUBLIC_PROJECTS=DROPS.map');expect(read('src/pages/projects/index.astro')).toContain('PUBLIC_PROJECTS.map');expect(DROPS).toHaveLength(19);expect(LAUNCH_STATS.released).toBe(3);expect(LAUNCH_STATS.next).toBe(1);expect(LAUNCH_STATS.testing).toBe(2);});
 
   it('pins the public launch truth Michael chose', () => {
     // 2026-12-10: Michael declared AriesOutdoorLiving out; V2 is the release, not a separate drop.
-    expect(DROPS.filter((drop) => drop.status === 'released').map((drop) => drop.name)).toEqual(['M3MM Hub', 'AriesOutdoorLiving']);
+    expect(DROPS.filter((drop) => drop.status === 'released').map((drop) => drop.name)).toEqual(['M3MM Hub', 'AriesOutdoorLiving', "Michael's Resume + Career Site"]);
     // 2026-12-11: Michael chose Teardown (formerly listed as SiteAudit) as the next official release.
     expect(DROPS.filter((drop) => drop.status === 'next').map((drop) => drop.name)).toEqual(['Teardown']);
     expect(DROPS.find((drop) => drop.name === 'SiteAudit')).toBeUndefined();
@@ -24,7 +24,6 @@ describe('m3mm.net is the umbrella hub', () => {
     expect(teardown.year).not.toMatch(/^\d{4}$/);  // no release date is promised
     expect(DROPS.filter((drop) => /aries/i.test(drop.name))).toHaveLength(1);
     expect(DROPS.filter((drop) => drop.status === 'testing').map((drop) => drop.name)).toEqual([
-      "Michael's Resume + Career Site",
       'SiteGuide',
       'AIMA — AI Manual Assistant',
     ]);

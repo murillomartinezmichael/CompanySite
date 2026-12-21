@@ -73,13 +73,13 @@ export const DROPS: Drop[] = [
   },
   {
     name: 'Michael\'s Resume + Career Site',
-    blurb: 'The career surface is deployed for testing: current software-engineering experience, verified work, case studies, and a downloadable resume.',
-    quarter: 'Preview lab — deployed for testing',
-    dateLabel: 'TEST',
+    blurb: 'Explore engineering projects, read case studies and download the résumé in English or Spanish.',
+    quarter: 'Officially released',
+    dateLabel: 'RELEASED',
     year: '2026',
-    date: '2026-07-19',
+    date: '2026-12-20',
     url: 'https://resumesite.murillomartinezmichael.workers.dev',
-    status: 'testing',
+    status: 'released',
     category: 'Career',
   },
   {
