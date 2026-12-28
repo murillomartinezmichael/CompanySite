@@ -39,8 +39,11 @@ toggle.hidden=false
 root.classList.add('enhanced')
 toggle.onclick=()=>open(!menu.classList.contains('shown'))
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&!e.defaultPrevented&&mobileMenu.matches&&menu.classList.contains('shown')&&(menu.contains(document.activeElement)||document.activeElement===toggle)){
-  e.preventDefault();open(false);toggle.focus()
+ if(e.key==='Escape'&&!e.defaultPrevented&&mobileMenu.matches&&menu.classList.contains('shown')){
+  e.preventDefault()
+  const active=document.activeElement
+  open(false)
+  if(!active||active===document.body||menu.contains(active)||active===toggle)toggle.focus()
  }
 })
 mobileMenu.addEventListener('change',()=>{

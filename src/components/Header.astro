@@ -50,7 +50,7 @@ const active=(href:string)=>href==='/'?path==='/':href==='/services'?['/compare/
 const menu = document.querySelector<HTMLButtonElement>('.m3-menu');
 const nav = document.getElementById('company-navigation');
 if (menu && nav) {
-  const mobile = matchMedia('(max-width: 1000px)');
+  const wide = matchMedia('(min-width: 1001px)');
   const setOpen = (open: boolean) => {
     menu.setAttribute('aria-expanded', String(open));
     nav.toggleAttribute('data-open', open);
@@ -60,18 +60,19 @@ if (menu && nav) {
   menu.hidden = false;
   menu.addEventListener('click', () => setOpen(menu.getAttribute('aria-expanded') !== 'true'));
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !e.defaultPrevented && mobile.matches &&
-        menu.getAttribute('aria-expanded') === 'true' &&
-        (nav.contains(document.activeElement) || document.activeElement === menu)) {
+    if (e.key === 'Escape' && !e.defaultPrevented && !wide.matches &&
+        menu.getAttribute('aria-expanded') === 'true') {
       e.preventDefault();
+      const active = document.activeElement;
       setOpen(false);
-      menu.focus();
+      // Close the non-modal menu without stealing focus from another control.
+      if (!active || active === document.body || nav.contains(active) || active === menu) menu.focus();
     }
   });
-  mobile.addEventListener('change', () => {
+  wide.addEventListener('change', () => {
     const active = document.activeElement;
     setOpen(true);
-    if (!mobile.matches && active === menu) {
+    if (wide.matches && active === menu) {
       (nav.querySelector<HTMLElement>('a[aria-current]') || nav.querySelector<HTMLElement>('a'))?.focus();
     }
   });

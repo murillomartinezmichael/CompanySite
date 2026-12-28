@@ -24,8 +24,9 @@ describe('Escape returns focus only from inside the closed layer', () => {
   });
 
   it('menu: leaves focus on an unrelated field', () => {
-    const { menu, outside, doc, keydown, click } = loadPage();
-    click(menu);
+    const { menu, outside, doc, keydown, setDesktop } = loadPage();
+    setDesktop(false);
+    expect(menu.getAttribute('aria-expanded')).toBe('true');
     outside.focus();
     keydown('Escape');
     expect(menu.getAttribute('aria-expanded')).toBe('false');
@@ -33,8 +34,9 @@ describe('Escape returns focus only from inside the closed layer', () => {
   });
 
   it('menu: returns focus to the Menu button from inside the nav', () => {
-    const { menu, navLinks, doc, keydown, click } = loadPage();
-    click(menu);
+    const { menu, navLinks, doc, keydown, setDesktop } = loadPage();
+    setDesktop(false);
+    expect(menu.getAttribute('aria-expanded')).toBe('true');
     navLinks[0].focus();
     keydown('Escape');
     expect(doc.activeElement).toBe(menu);
