@@ -105,6 +105,11 @@ const NAV_ONLY_CTAS: ReadonlySet<string> = new Set([
   'header-theme-toggle', // Light/dark display preference, not a conversion.
   'footer-a11y',       // Footer: nav → /accessibility statement page
   'footer-policies',   // Footer: nav → /policies company-policy library
+  'footer-privacy',    // Direct navigation to the Privacy Policy section.
+  'footer-terms',      // Direct navigation to the Terms of Service section.
+  'footer-ai',         // Navigation to AI Solutions.
+  'footer-website',    // Website home link, not a conversion.
+  'footer-social',     // Outbound company social profile.
   'policies-accessibility', // Policies: cross-link → accessibility statement
   'chat-widget-open',  // ChatWidget: opens/closes the panel — a UI toggle,
                        // not a conversion outcome to intent-tag.

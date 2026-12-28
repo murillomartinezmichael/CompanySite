@@ -126,6 +126,80 @@ async function checkReadingContent(page, route) {
 const artifacts = join(ROOT, 'output', 'design-qa');
 await mkdir(artifacts, { recursive: true });
 try {
+  // Owner feedback: JS must not turn the default-visible menu into a
+  // closed one, and footer directory groups must remain side by side.
+  for (const route of ['/?lang=en', '/es/', '/policies/', '/es/politicas/', '/policies/full/']) {
+    const page = await browser.newPage();
+    const legacy = route === '/policies/full/';
+    const prefix = legacy ? 'full-policy' : route === '/policies/' ? 'english-policy' : route === '/es/politicas/' ? 'spanish-policy' : route.startsWith('/es/') ? 'spanish' : 'english';
+    await page.setRequestInterception(true);
+    page.on('request', req => req.url().startsWith(origin + '/api/track') ? req.respond({status:204}) :
+      req.url().startsWith(origin) || req.url().startsWith('data:') ? req.continue() : req.abort());
+    await page.setViewport({width:375,height:812});
+    await page.goto(origin + route, {waitUntil:'networkidle0'});
+    const button = legacy ? '.m3-menu' : '#menuButton';
+    const navigation = legacy ? '#company-navigation' : '#menu';
+    const shown = () => page.evaluate(sel => {
+      const links = [...document.querySelectorAll(sel + ' a')];
+      return links.length >= 3 && links.every(a => {
+        const r = a.getBoundingClientRect();
+        return r.height >= 44 && r.width > 0 && r.left >= 0 && r.right <= innerWidth;
+      });
+    }, navigation);
+    await page.waitForSelector(button, {visible:true});
+    if (!await shown() || await page.$eval(button, el => el.getAttribute('aria-expanded')) !== 'true') {
+      throw new Error(route + ': mobile menu must open by default');
+    }
+    await page.click(button);
+    if (await page.$eval(navigation, nav => getComputedStyle(nav).display) !== 'none' ||
+        await page.$eval(button, el => el.getAttribute('aria-expanded')) !== 'false') {
+      throw new Error(route + ': manual menu collapse failed');
+    }
+    await page.click(button);
+    if (!await shown()) throw new Error(route + ': manual menu expansion failed');
+    await page.focus(navigation + ' a');
+    await page.keyboard.press('Escape');
+    if (!await page.$eval(button, el => document.activeElement === el && el.getAttribute('aria-expanded') === 'false')) {
+      throw new Error(route + ': Escape must collapse the menu and return focus');
+    }
+    await page.setViewport({width:1280,height:900});
+    await page.waitForFunction(sel => getComputedStyle(document.querySelector(sel)).display !== 'none', {}, navigation);
+    if (!await shown()) throw new Error(route + ': desktop navigation must remain visible');
+    const desktopRows = await page.evaluate(() => [...document.querySelectorAll('footer .footer-links')].every(group => {
+      const [first, second] = group.querySelectorAll('a');
+      if (!first || !second) return false;
+      const a = first.getBoundingClientRect(), b = second.getBoundingClientRect();
+      return b.left >= a.right - 1 && Math.abs(a.top - b.top) <= 1;
+    }));
+    if (!desktopRows) throw new Error(route + ': desktop footer links must flow across rows');
+    await page.setViewport({width:375,height:812});
+    await page.waitForFunction(sel => document.querySelector(sel).getAttribute('aria-expanded') === 'true', {}, button);
+    if (!await shown()) throw new Error(route + ': returning to mobile must reopen navigation');
+    await page.screenshot({path:join(artifacts,prefix+'-feedback-nav.png')});
+    await page.evaluate(() => document.querySelector('footer').scrollIntoView({behavior:'instant'}));
+    const directory = await page.evaluate(() => {
+      const [explore, company] = document.querySelectorAll('footer .footer-directory nav');
+      if (!explore || !company) return false;
+      const a = explore.getBoundingClientRect(), b = company.getBoundingClientRect();
+      return b.left >= a.right - 1 && Math.abs(a.top - b.top) <= 1 && b.right <= innerWidth;
+    });
+    if (!directory) throw new Error(route + ': footer navigation groups must be side by side at 375px');
+    await page.evaluate(AXE_SOURCE);
+    const chromeAudit = await page.evaluate(tags => window.axe.run(
+      { include: [['header:has(nav[aria-label="Primary"])'], ['footer']] },
+      { runOnly: {type:'tag',values:tags} }
+    ), TAGS);
+    if (chromeAudit.violations.length) {
+      throw new Error(route + ': header/footer accessibility violations ' +
+        JSON.stringify(chromeAudit.violations.map(v => ({id:v.id,nodes:v.nodes.map(n=>n.target)}))));
+    }
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    if (overflow > 0) throw new Error(route + ': mobile page horizontal overflow ' + overflow + 'px');
+    await page.screenshot({path:join(artifacts,prefix+'-feedback-footer.png')});
+    evidence.push({route, mobileNavigationDefaultOpen:true, keyboardMenuCollapse:true, footerSideBySide:true});
+    await page.close();
+  }
+  console.log('PASS M3MM feedback: default-open mobile menu, manual and keyboard collapse, responsive footer');
   for (const viewport of VIEWPORTS) {
     for (const route of ROUTES) {
       const page = await browser.newPage();

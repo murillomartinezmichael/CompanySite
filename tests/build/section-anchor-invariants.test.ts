@@ -73,7 +73,9 @@ describe('§ 1 — page anchors resolve to sections on the same page', () => {
       expect(top).toContain('href="/roadmaps/"');
     expect(top).toContain('href="/about/"');
     const bottom = home.match(/<nav[^>]*aria-label="Company information"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
-    for (const path of ['about', 'policies', 'accessibility']) expect(bottom).toContain('href="/'+path+'/"');
+    for (const href of ['/about/', '/policies/#privacy-policy', '/policies/#terms-of-service', '/accessibility/']) {
+      expect(bottom).toContain('href="' + href + '"');
+    }
   });
 
   it('Hero.astro default ctaHref stays a same-page anchor (invariant this test relies on)', () => {

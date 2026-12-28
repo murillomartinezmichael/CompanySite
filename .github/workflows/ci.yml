@@ -26,6 +26,7 @@ jobs:
       # built dist/start/index.html (checkout-gate fence) and skips when
       # dist/ is absent — building first makes CI actually exercise it.
       - name: Build
+        id: build
         run: npm run build
       - name: Unit tests
         run: npm test
@@ -38,7 +39,10 @@ jobs:
           name: unit-test-results
           path: tests/results.xml
           retention-days: 7
+      # Keep browser evidence available if an independent unit suite fails.
+      # The test job still reports failure; only a missing build blocks browser QA.
       - name: Browser accessibility and responsive checks
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: npm run test:a11y
       - name: Upload browser evidence
         if: always()

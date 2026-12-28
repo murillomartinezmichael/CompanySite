@@ -7,8 +7,8 @@ import { loadPage } from './helpers/page-scripts';
 // topmost layer: the chat panel floats above the header (z-index 60 vs 40).
 describe('Escape with the mobile menu and chat both open', () => {
   it('closes only the chat first, then the menu on the next press', () => {
-    const { menu, chat, keydown, click, doc } = loadPage();
-    click(menu);
+    const { menu, chat, keydown, click, doc, setDesktop } = loadPage();
+    setDesktop(false);
     click(chat['chat-trigger']);
     expect(menu.getAttribute('aria-expanded')).toBe('true');
     expect(chat['chat-panel'].hidden).toBe(false);
@@ -26,11 +26,14 @@ describe('Escape with the mobile menu and chat both open', () => {
 
   it('still closes each one on its own', () => {
     const a = loadPage();
-    a.click(a.menu);
+    a.setDesktop(false);
+    expect(a.menu.getAttribute('aria-expanded')).toBe('true');
     a.keydown('Escape');
     expect(a.menu.getAttribute('aria-expanded')).toBe('false');
 
     const b = loadPage();
+    b.setDesktop(false);
+    b.click(b.menu); // Explicitly collapse the default-open menu.
     b.click(b.chat['chat-trigger']);
     b.keydown('Escape');
     expect(b.chat['chat-panel'].hidden).toBe(true);
