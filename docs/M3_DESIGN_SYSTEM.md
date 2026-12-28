@@ -86,8 +86,7 @@ remain first in mobile reading order. At 320px every page must reflow.
   Preserve validation, error messages, endpoint and receipt destinations.
 - Floating review shortcut: hide while a `data-sticky-suppress` interactive
   surface intersects the viewport; hidden shortcuts leave the tab order.
-- Footer: two-column directory on mobile, three on desktop, full email row,
-  brand and motion control. Keep content clear of floating chat/review controls.
+- Footer: use the owner-approved M3MM name, three-M motto and digital-solutions sentence; separate the responsive Explore and Company link groups from the contact row, and preserve the motion control. Keep content clear of floating chat/review controls.
 
 ## Motion and accessibility
 

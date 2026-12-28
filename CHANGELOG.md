@@ -7,6 +7,11 @@ Adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed — M3MM website feedback (2026-12-27)
+- Default the mobile navigation to expanded, retaining manual collapse and keyboard focus behavior.
+- Introduce the approved M3MM footer copy, responsive Explore and Company directories, separate contact row, and direct privacy/terms links in the English and Spanish Studio and original site chrome.
+- Reorganize the public policy library into privacy, service terms, workplace policy and accessibility sections; preserve the published workplace policy and add focused responsive navigation regressions. Privacy and service terms require owner review before production release.
+
 ### Fixed — delivery redirect boundary (2026-09-19)
 - Reject email/Cockpit/n8n redirects without forwarding inquiry data or credentials
   to the redirect destination. A redirect ending at a 200 login page no longer

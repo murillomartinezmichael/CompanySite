@@ -18,6 +18,7 @@ import AIScope from '../../src/components/AIScope.astro'
 import Blueprint from '../../src/components/Blueprint.astro'
 import Contact from '../Contact.astro'
 import Projects from '../Projects.astro'
+import Policies from '../Policies.astro'
 import '../studio.css'
 export function getStaticPaths(){
  return routes.flatMap((_,i)=>[false,true].map(es=>({params:{route:url(i,es).slice(1,-1)||undefined},props:{i,es}})))
@@ -31,7 +32,7 @@ const headings=[
 ['',''],['What can M³MM build?','¿Qué puede crear M³MM?'],['AI in the tools you already use.','IA en las herramientas que ya usas.'],['Completed projects','Proyectos terminados'],['About M³MM','Sobre M³MM'],['How can we help?','¿Cómo podemos ayudarte?'],['Company policies','Políticas de la empresa'],['Accessibility','Accesibilidad'],['Request a free review','Solicita una revisión gratuita'],['Roadmaps','Planes'],['Project releases','Lanzamientos'],['Infrastructure','Infraestructura']]
 const principles=[['Modernize','Modernizar','Replace a dated booking page with a clear path from interest to appointment.','Renueva una página de reservas para facilitar el paso del interés a la cita.'],['Mobilize','Movilizar','Put schedules and customer details in the hands of the team out in the field.','Lleva horarios y datos de clientes al equipo que trabaja fuera de la oficina.'],['Multiply','Multiplicar','Use one booking to update the calendar, notify the team and prepare a follow-up.','Con una reserva, actualiza el calendario, avisa al equipo y prepara el seguimiento.']]
 const title=(home?'M³MM Digital Technology':label(i)+' — M³MM')+' · Atlanta'
-const desc=t('From Atlanta, M³MM builds software, AI systems, automation and websites for solo founders and established teams worldwide.','Desde Atlanta, M³MM desarrolla software, sistemas de IA, automatizaciones y sitios web para profesionales independientes y empresas de todo el mundo.')
+const desc=t('Based in Atlanta, M3MM builds websites, software, AI systems and automations for independent founders and established teams worldwide.','Desde Atlanta, M3MM desarrolla sitios web, software, sistemas de IA y automatizaciones para profesionales independientes y empresas de todo el mundo.')
 ---
 <!doctype html>
 <html lang={t('en','es')}>
@@ -97,11 +98,11 @@ try {
 <a class="skip" href="#main">{t('Skip to content','Ir al contenido')}</a>
 <header><div class="shell bar">
 <a href={link(0)} class="m3-brand brand" aria-label={`M³MM Digital Technology · ${label(0)}`}><svg viewBox="15 13 162 146" aria-hidden="true"><path d={logoContour(0)} /><path d={logoContour(1)}/></svg><span>M³MM <small>Digital Technology</small></span></a>
-<nav id="menu" aria-label="Primary">{[1,2,3,9,4,5].map(j=><a href={link(j)} aria-current={j===i?'page':undefined} data-active-section={j===i||(j===9&&i>=10&&i<serviceStart)||(j===1&&i>=serviceStart)?'':undefined}>{label(j)}</a>)}</nav>
+<nav id="menu" class="shown" aria-label="Primary">{[1,2,3,9,4,5].map(j=><a href={link(j)} aria-current={j===i?'page':undefined} data-active-section={j===i||(j===9&&i>=10&&i<serviceStart)||(j===1&&i>=serviceStart)?'':undefined}>{label(j)}</a>)}</nav>
 <div class="tools">
 <a id="language" href={url(i,!es)+(es?'?lang=en':'')} aria-label={t('ES · Cambiar a español','EN · Switch to English')}>{t('ES','EN')}</a>
 <button id="theme" aria-label={t('Theme','Tema')} title={t('Theme','Tema')}><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button>
-<button id="menuButton" aria-controls="menu" aria-expanded="false" hidden>{t('Menu','Menú')}</button>
+<button id="menuButton" type="button" aria-controls="menu" aria-expanded="true" data-cta="mobile-menu" data-section="header" hidden>{t('Menu','Menú')}</button>
 </div></div></header>
 <main id="main" tabindex="-1">
 {home ? <section class="shell hero">
@@ -151,16 +152,53 @@ try {
 <div class="buttons"><a class="solid" data-resume href={es?careerOrigin+'/es/resume/':careerResume}>{t('Full résumé','Currículum completo')} ↗</a><a data-department href={careerOrigin+(es?'/es/':'/')}>{t('Career portfolio','Trayectoria profesional')} ↗</a><a href={careerOrigin+(es?'/es/resume.pdf':'/resume.pdf')} download>{t('Download PDF','Descargar PDF')} ↓</a></div>
 </div></section>}
 {(i===5||i===8)&&<Contact es={es} review={i===8}/>}
-{i===6&&<section class="shell section prose"><h2>{t('Project inquiries','Consultas de proyectos')}</h2><p>{t('M³MM uses the details in the form to respond to the request. Keep passwords, confidential records and payment information out of the form. Project updates require a separate request.','M³MM utiliza los datos del formulario para responder a la consulta. No incluyas contraseñas, documentos confidenciales ni datos de pago. Las novedades requieren una solicitud aparte.')}</p><h3>{t('Workplace policy','Política laboral')}</h3><p>{t('COVID-19 vaccination is voluntary at M³MM. Client sites may have their own requirements.','La vacunación contra la COVID-19 es voluntaria en M³MM. Los centros de los clientes pueden aplicar requisitos propios.')}</p><a href="/policies/full/">{t('Full published policies','Políticas completas publicadas')} (EN) ↗</a></section>}
+{i===6&&<Policies es={es} contactHref={link(5)} accessibilityHref={link(7)} roadmapHref={link(10)}/> }
 {i===7&&<section class="shell section prose"><h2>{t('Using the site','Uso del sitio')}</h2><p>{t('The studio aims to meet WCAG 2.1 AA. Use the header to change contrast themes or the footer to pause motion. Report a barrier with the page address and what happened. M³MM will reply as soon as possible.','El objetivo es cumplir las WCAG 2.1 AA. Cambia el tema en el encabezado o pausa las animaciones en el pie de página. Para informar de una barrera indica la página y qué ocurrió. M³MM responderá lo antes posible.')}</p><a href={link(5)}>{label(5)} →</a> · <a href={link(5)} data-cta="access-email" data-em-u={emailUser} data-em-h={emailHost}>{t("Email support","Correo de soporte")}</a></section>}
 </main>
 <footer><div class="shell closing">
-<div><p class="kicker">Atlanta · {t('Worldwide','Todo el mundo')}</p>
-<h2>{i===5||i===8?t('Explore the work.','Explora los proyectos.'):t('Have an idea?','¿Tienes una idea?')}</h2>
-<a class="solid" data-cta="footer-intake" href={link(i===5||i===8?3:5)}>{i===5||i===8?label(3):t('Start a conversation','Inicia una conversación')} ↗</a></div>
-<a href={link(0)} aria-label={label(0)} class="seal"><svg viewBox="0 0 192 192" stroke="currentColor" fill="none" aria-hidden="true">{Array.from({length:18},(_,n)=><path d={logoContour(n/17)} stroke-width=".7"/>)}</svg></a>
-<nav aria-label={t('Company information','Empresa')}>{[1,2,3,9,4,5,6,7].map(j=><a href={link(j)}>{label(j)}</a>)}</nav>
-</div><div class="shell base"><span>© {new Date().getFullYear()} M³MM Digital Technology</span><a href={link(5)} data-cta="footer-email" data-em-u={emailUser} data-em-h={emailHost}>{t('Email M³MM','Correo de M³MM')}</a><button data-motion-toggle hidden></button></div></footer>
+  <div class="footer-brand">
+    <div class="footer-identity">
+      <img src="/official-logo-192.png" width="56" height="56" loading="lazy" alt="" />
+      <div><strong>M3MM</strong><p class="footer-motto">Modernize. Mobilize. Multiply.</p></div>
+    </div>
+    <p class="footer-description">{t('We build digital solutions that move businesses forward.','Creamos soluciones digitales que impulsan a las empresas.')}</p>
+  </div>
+  <div class="footer-directory">
+    <nav aria-label={t('Explore M3MM','Explora M3MM')}>
+      <h2>{t('Explore','Explora')}</h2>
+      <div class="footer-links">
+        <a data-cta="footer-home" data-section="footer" href={link(0)}>{label(0)}</a>
+        <a data-cta="footer-services" data-section="footer" href={link(1)}>{label(1)}</a>
+        <a data-cta="footer-projects" data-section="footer" href={link(3)}>{label(3)}</a>
+        <a data-cta="footer-roadmaps" data-section="footer" href={link(9)}>{label(9)}</a>
+        <a data-cta="footer-ai" data-section="footer" href={link(2)}>{label(2)}</a>
+      </div>
+    </nav>
+    <nav aria-label={t('Company','Empresa')}>
+      <h2>{t('Company','Empresa')}</h2>
+      <div class="footer-links">
+        <a data-cta="footer-about" data-section="footer" href={link(4)}>{label(4)}</a>
+        <a data-cta="footer-contact" data-section="footer" href={link(5)}>{label(5)}</a>
+        <a data-cta="footer-privacy" data-section="footer" href={link(6)+'#privacy-policy'}>{t('Privacy Policy','Política de privacidad')}</a>
+        <a data-cta="footer-terms" data-section="footer" href={link(6)+'#terms-of-service'}>{t('Terms of Service','Términos del servicio')}</a>
+        <a data-cta="footer-a11y" data-section="footer" href={link(7)}>{label(7)}</a>
+      </div>
+    </nav>
+  </div>
+  <div class="footer-contact">
+    <h2>{t('Get in Touch','Ponte en contacto')}</h2>
+    <div class="footer-contact-links">
+      <a href={link(5)} data-cta="footer-email" data-section="footer" data-em-u={emailUser} data-em-h={emailHost}>{t('Email','Correo electrónico')}</a>
+      <a href={link(0)} data-cta="footer-website" data-section="footer">m3mm.net</a>
+      <a href="https://www.tiktok.com/@m3mm_dev" data-cta="footer-social" data-section="footer" target="_blank" rel="noopener">TikTok</a>
+    </div>
+    <a class="solid" data-cta="footer-intake" data-section="footer" href={link(i===5||i===8?3:5)}>{i===5||i===8?label(3):t('Start a conversation','Inicia una conversación')}</a>
+  </div>
+</div>
+<div class="shell base">
+  <span>© {new Date().getFullYear()} M3MM. {t('All rights reserved.','Todos los derechos reservados.')}</span>
+  <button type="button" data-motion-toggle hidden></button>
+</div></footer>
 <ChatWidget intakeHref={i===8?'#intake':link(8)+'#intake'}/>
 <StudioClient/>
 </body></html>

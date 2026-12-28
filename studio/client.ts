@@ -28,11 +28,26 @@ theme.onclick=()=>{
 const language=get('language') as HTMLAnchorElement
 language.onclick=()=>save('studio-language',es?'en':'es')
 const toggle=get('menuButton'),menu=get('menu')
-function open(on:boolean){toggle.setAttribute('aria-expanded',String(on));menu.classList.toggle('shown',on)}
+const mobileMenu=matchMedia('(max-width:1020px)')
+function open(on:boolean){
+ toggle.setAttribute('aria-expanded',String(on))
+ menu.classList.toggle('shown',on)
+}
+// Start expanded on mobile; the button is an optional collapse control.
+open(true)
 toggle.hidden=false
 root.classList.add('enhanced')
 toggle.onclick=()=>open(!menu.classList.contains('shown'))
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('shown')){open(false);toggle.focus()}})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!e.defaultPrevented&&mobileMenu.matches&&menu.classList.contains('shown')&&(menu.contains(document.activeElement)||document.activeElement===toggle)){
+  e.preventDefault();open(false);toggle.focus()
+ }
+})
+mobileMenu.addEventListener('change',()=>{
+ const active=document.activeElement
+ open(true)
+ if(!mobileMenu.matches&&active===toggle)(menu.querySelector<HTMLElement>('a[aria-current]')||menu.querySelector<HTMLElement>('a'))?.focus()
+})
 window.addEventListener('studio:restored',themeLabel)
 wireMotion();themeLabel();wireCTAs()
 document.querySelectorAll<HTMLAnchorElement>('a[data-em-u]').forEach(email=>{email.href='mailto:'+email.dataset.emU+'@'+email.dataset.emH})

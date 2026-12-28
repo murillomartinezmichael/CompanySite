@@ -1,0 +1,63 @@
+---
+interface Props {
+  es: boolean;
+  contactHref: string;
+  accessibilityHref: string;
+  roadmapHref: string;
+}
+const { es, contactHref, accessibilityHref, roadmapHref } = Astro.props;
+const t = (en: string, spanish: string) => es ? spanish : en;
+---
+<section class="shell section prose policy-library" aria-label={t('Company policy library','Biblioteca de políticas')}>
+  <p>{t('Learn how M3MM handles information, works with clients and maintains its public website.','Conoce cómo M3MM trata la información, trabaja con sus clientes y mantiene su sitio web público.')}</p>
+  <nav class="policy-index" aria-label={t('On this page','En esta página')}>
+    <a href="#privacy-policy" data-cta="policies-section" data-section="policies">{t('Privacy Policy','Política de privacidad')}</a>
+    <a href="#terms-of-service" data-cta="policies-section" data-section="policies">{t('Terms of Service','Términos del servicio')}</a>
+    <a href="#covid-vaccination" data-cta="policies-section" data-section="policies">{t('Workplace policy','Política laboral')}</a>
+    <a href="#accessibility" data-cta="policies-section" data-section="policies">{t('Accessibility','Accesibilidad')}</a>
+  </nav>
+
+  <article id="privacy-policy" aria-labelledby="privacy-heading">
+    <h2 id="privacy-heading">{t('Privacy Policy','Política de privacidad')}</h2>
+    <p>{t('This notice describes how the public M3MM website handles information. Individual client projects and products may have additional agreements or notices.','Este aviso describe cómo el sitio web público de M3MM trata la información. Los proyectos y productos de clientes pueden tener acuerdos o avisos adicionales.')}</p>
+    <h3 id="inquiries">{t('Information you provide','Información que proporcionas')}</h3>
+    <p>{t('When you submit a project inquiry, request a review or ask for project updates, M3MM receives the contact details and project information you provide. We use that information to respond, understand your needs and deliver the updates you request. Keep passwords, confidential records and payment card details out of forms and chat.','Cuando envías una consulta, solicitas una revisión o pides novedades, M3MM recibe los datos de contacto y del proyecto que proporcionas. Utilizamos esa información para responder, comprender tus necesidades y enviar las novedades que solicites. No incluyas contraseñas, documentos confidenciales ni datos de tarjetas de pago en formularios o chats.')}</p>
+    <h3>{t('Website activity and preferences','Actividad y preferencias del sitio web')}</h3>
+    <p>{t('Website activity records can include visited pages, navigation or button interactions, referral and campaign information, timestamps, IP addresses and browser details. These records help us understand site usage and protect the service from abuse. Browser storage remembers settings such as language, appearance and motion preferences. You can clear stored preferences in your browser.','Los registros de actividad pueden incluir páginas visitadas, navegación o interacción con botones, referencias y campañas, fechas y horas, direcciones IP y datos del navegador. Estos registros nos ayudan a comprender el uso del sitio y protegerlo frente a abusos. El almacenamiento del navegador recuerda preferencias como idioma, apariencia y movimiento. Puedes borrar esas preferencias desde tu navegador.')}</p>
+    <h3>{t('Service providers','Proveedores de servicios')}</h3>
+    <p>{t('Depending on the feature and service configuration, Cloudflare (hosting), Resend (email) and M3MM’s configured inquiry-management services may process information to operate the website and respond to requests. If the AI chat is available and you use it, conversation content is sent to Anthropic to generate a response. If you follow a payment link, the payment provider handles the checkout under its own policies. External services have their own privacy notices.','Según la función y la configuración del servicio, Cloudflare (alojamiento), Resend (correo electrónico) y los servicios de gestión de consultas configurados por M3MM pueden tratar información para mantener el sitio y responder a solicitudes. Si el chat de IA está disponible y lo utilizas, el contenido de la conversación se envía a Anthropic para generar una respuesta. Si sigues un enlace de pago, el proveedor gestiona el cobro según sus propias políticas. Los servicios externos tienen sus propios avisos de privacidad.')}</p>
+    <h3>{t('Questions and choices','Preguntas y opciones')}</h3>
+    <p>{t('Project email updates are optional. You can request them through the project roadmap and contact us to change or stop them. For questions about your information or to request a correction or deletion, contact M3MM using the contact form.','Las novedades de proyectos por correo son opcionales. Puedes solicitarlas desde el plan de proyectos y contactarnos para modificarlas o cancelarlas. Si tienes preguntas sobre tu información o deseas solicitar su corrección o eliminación, contacta con M3MM mediante el formulario de contacto.')}</p>
+    <a href={roadmapHref} data-cta="policy-updates" data-section="policies" data-intent="book:roadmap-subscribe">{t('Project roadmap','Plan de proyectos')}</a>
+    <span aria-hidden="true"> · </span>
+    <a href={contactHref} data-cta="policy-contact" data-section="policies" data-intent="product:company-policies">{t('Contact M3MM','Contactar con M3MM')}</a>
+  </article>
+
+  <article id="terms-of-service" aria-labelledby="terms-heading">
+    <h2 id="terms-heading">{t('Terms of Service','Términos del servicio')}</h2>
+    <p>{t('The public website provides information about M3MM, its services and its projects. A general inquiry or free review is not a paid project agreement.','El sitio web público ofrece información sobre M3MM, sus servicios y sus proyectos. Una consulta general o revisión gratuita no constituye un acuerdo de proyecto de pago.')}</p>
+    <h3>{t('Project scope and payment','Alcance y pagos de proyectos')}</h3>
+    <p>{t('Before paid work begins, M3MM and the client should confirm the scope, deliverables, schedule, price and payment terms. Refunds, ownership, hosting, maintenance and support are governed by the applicable project or purchase agreement. Public starting prices and roadmap dates are guidance, not an individual quote or a delivery guarantee.','Antes de comenzar un trabajo de pago, M3MM y el cliente deben confirmar el alcance, los entregables, el calendario, el precio y las condiciones de pago. Los reembolsos, la titularidad, el alojamiento, el mantenimiento y el soporte se rigen por el acuerdo de proyecto o compra correspondiente. Los precios iniciales y las fechas de los planes son orientativos, no una cotización individual ni una garantía de entrega.')}</p>
+    <h3>{t('Responsible use','Uso responsable')}</h3>
+    <p>{t('Use the website, forms and chat for legitimate inquiries. Do not attempt unauthorized access, interfere with the service, send harmful content, or submit information you are not authorized to share. Test and preview projects may change or be unavailable.','Utiliza el sitio web, los formularios y el chat para consultas legítimas. No intentes acceder sin autorización, interferir con el servicio, enviar contenido dañino ni compartir información para la que no tengas autorización. Los proyectos de prueba y las versiones preliminares pueden cambiar o no estar disponibles.')}</p>
+    <h3>{t('Third-party services','Servicios de terceros')}</h3>
+    <p>{t('Links to client sites, payment providers and other external services are subject to those services’ own terms. Any separate agreement for a specific M3MM service takes precedence over this general website summary.','Los enlaces a sitios de clientes, proveedores de pago y otros servicios externos están sujetos a sus propias condiciones. Cualquier acuerdo específico de un servicio de M3MM prevalece sobre este resumen general del sitio web.')}</p>
+    <a href={contactHref} data-cta="policy-contact" data-section="policies" data-intent="product:company-policies">{t('Ask about a project or service','Consultar sobre un proyecto o servicio')}</a>
+  </article>
+
+  <article id="covid-vaccination" aria-labelledby="covid-policy-heading">
+    <h2 id="covid-policy-heading">{t('Workplace policy','Política laboral')}</h2>
+    <p>{t('COVID-19 vaccination is voluntary at M3MM. Client-controlled locations may have their own requirements. The full published policy covers medical privacy, respectful treatment and applicable requirements.','La vacunación contra la COVID-19 es voluntaria en M3MM. Los centros de los clientes pueden aplicar sus propios requisitos. La política publicada completa abarca la privacidad médica, el trato respetuoso y los requisitos aplicables.')}</p>
+    <a href="/policies/full/" data-cta="policies-section" data-section="policies">{t('Full published policies (English)','Políticas completas publicadas (inglés)')}</a>
+  </article>
+  <article id="accessibility" aria-labelledby="accessibility-policy-heading">
+    <h2 id="accessibility-policy-heading">{t('Accessibility','Accesibilidad')}</h2>
+    <p>{t('M3MM aims to make the website usable by as many people as possible. See the accessibility statement for details and how to report a problem.','M3MM procura que el sitio web sea utilizable por el mayor número de personas posible. Consulta la declaración de accesibilidad para obtener información y saber cómo informar de un problema.')}</p>
+    <a href={accessibilityHref} data-cta="policies-accessibility" data-section="policies">{t('Read the accessibility statement','Leer la declaración de accesibilidad')}</a>
+  </article>
+  <article id="updates" aria-labelledby="updates-heading">
+    <h2 id="updates-heading">{t('Policy updates','Actualización de políticas')}</h2>
+    <p>{t('M3MM will update these policies as the website and services evolve. Contact us if you have a question about a current or previous policy.','M3MM actualizará estas políticas a medida que evolucionen el sitio web y los servicios. Contacta con nosotros si tienes preguntas sobre una política actual o anterior.')}</p>
+    <a href={contactHref} data-cta="policy-contact" data-section="policies" data-intent="product:company-policies">{t('Contact M3MM','Contactar con M3MM')}</a>
+  </article>
+</section>
