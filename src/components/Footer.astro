@@ -116,7 +116,8 @@ const EMAIL_BODY = "Hey Mike,\n\nBusiness: \nCurrent site: \nWhat's frustrating 
   .footer-resources{grid-template-columns:auto minmax(0,1fr)}
   .footer-contact h2,.footer-resources h2{margin:0}
   .footer-contact-links{display:flex;align-items:center;gap:0 1.5rem;flex-wrap:wrap}
-  .footer-review{background:rgb(var(--clay));color:rgb(var(--ink));padding:.7rem 1rem;border-radius:.55rem;font-weight:650}
+  .m3-footer .footer-contact a.footer-review{background:rgb(var(--clay));color:rgb(var(--ink));padding:.7rem 1rem;border-radius:.55rem;font-weight:650}
+  .m3-footer .footer-contact a.footer-review:is(:hover,:focus-visible){background:rgb(var(--electric));color:rgb(var(--ink))}
   .m3-footer-bottom{border-top:1px solid rgb(var(--ink-line));padding-block:1.1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-right:4.5rem}
   .m3-footer-bottom :is(p,button){font-size:.84rem}
   .m3-footer-bottom p{margin:0}
