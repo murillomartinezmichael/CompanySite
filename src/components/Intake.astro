@@ -44,31 +44,28 @@ const referralFieldLabel = REFERRAL_FIELD_LABEL;
   <div class="container-page grid gap-14 lg:grid-cols-[1fr,1.15fr] lg:gap-20">
     <!-- Left rail -->
     <div class="reveal lg:sticky lg:top-24 lg:h-fit">
-      <div class="mb-6 flex items-center gap-3">
-        <span class="hairline"></span>
-        <p class="kicker mono">{eyebrow}</p>
-      </div>
-      <h2 class="text-hq-section">{headline}</h2>
+      <p class="kicker mb-4">{eyebrow}</p>
+      <h2>{headline}</h2>
       <p class="mt-6 text-lg text-bone-dim">{sub}</p>
       <slot name="alternative" />
 
       <ol class="mt-10 space-y-5">
         <li class="flex gap-4">
-          <span class="mono flex h-9 w-9 flex-none items-center justify-center rounded-full border border-clay/40 bg-clay/10 text-xs text-clay">01</span>
+          <span class="number small">1</span>
           <div>
             <p class="font-medium text-bone">Fill it out</p>
             <p class="mt-1 text-sm text-bone-dim">Under 2 minutes. Skip fields you don't have.</p>
           </div>
         </li>
         <li class="flex gap-4">
-          <span class="mono flex h-9 w-9 flex-none items-center justify-center rounded-full border border-clay/40 bg-clay/10 text-xs text-clay">02</span>
+          <span class="number small">2</span>
           <div>
             <p class="font-medium text-bone">{mode === 'project' ? 'Michael confirms the scope' : 'Michael checks the site'}</p>
             <p class="mt-1 text-sm text-bone-dim">{mode === 'project' ? 'Michael reviews the details and confirms the build plan before work begins.' : 'He checks speed, mobile navigation and the steps from first visit to inquiry.'}</p>
           </div>
         </li>
         <li class="flex gap-4">
-          <span class="mono flex h-9 w-9 flex-none items-center justify-center rounded-full border border-clay/40 bg-clay/10 text-xs text-clay">03</span>
+          <span class="number small">3</span>
           <div>
             <p class="font-medium text-bone">{mode === 'project' ? 'The build begins' : 'Video teardown + rough scope'}</p>
             <p class="mt-1 text-sm text-bone-dim">{mode === 'project' ? `Your $${BASIC_SITE.depositUsd} down payment reserves the next confirmed build window.` : 'A 5-minute recorded walkthrough, emailed within 24 hours. Plain English, no jargon.'}</p>
@@ -77,13 +74,13 @@ const referralFieldLabel = REFERRAL_FIELD_LABEL;
       </ol>
 
       <!-- Signature card -->
-      <div class="mt-10 flex items-center gap-4 rounded-2xl border border-ink-line bg-ink-soft/60 p-5 backdrop-blur-sm">
+      <div class="mt-10 flex items-center gap-4 border-t border-ink-line pt-5">
         <div class="grid h-11 w-11 flex-none place-items-center overflow-hidden rounded-full bg-ink-panel ring-1 ring-ink-line">
           <img src="/official-logo-192.png" alt="" width="28" height="28" class="h-7 w-7 object-contain" decoding="async" />
         </div>
         <div class="text-sm">
           <p class="font-medium text-bone">Michael Murillo-Martinez</p>
-          <p class="mt-0.5 text-xs text-bone-muted mono">One engineer · reviewing personally</p>
+          <p class="mt-0.5 text-sm text-bone-muted">One engineer · reviewing personally</p>
         </div>
       </div>
     </div>
@@ -97,12 +94,6 @@ const referralFieldLabel = REFERRAL_FIELD_LABEL;
       data-source={source}
       data-success-path={successPath}
     >
-      <!-- Corner marks — editorial polish -->
-      <span class="pointer-events-none absolute left-4 top-4 h-3 w-3 border-l border-t border-clay/50"></span>
-      <span class="pointer-events-none absolute right-4 top-4 h-3 w-3 border-r border-t border-clay/50"></span>
-      <span class="pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b border-l border-clay/50"></span>
-      <span class="pointer-events-none absolute bottom-4 right-4 h-3 w-3 border-b border-r border-clay/50"></span>
-
       <input type="hidden" name="source" value={source} />
       <input type="hidden" name="intent" value={defaultIntent} />
       <!-- UTM capture. Populated from window.location.search on load; unset
@@ -115,7 +106,7 @@ const referralFieldLabel = REFERRAL_FIELD_LABEL;
 
       <div class="grid gap-6 sm:grid-cols-2">
         <label class="flex flex-col gap-2">
-          <span class="field-label"><span>Your name</span><span class="text-clay mono" aria-hidden="true">01</span></span>
+          <span class="field-label"><span>Your name</span></span>
           <input
             name="name"
             type="text"
@@ -128,7 +119,7 @@ const referralFieldLabel = REFERRAL_FIELD_LABEL;
         </label>
 
         <label class="flex flex-col gap-2">
-          <span class="field-label"><span>Email</span><span class="text-clay mono" aria-hidden="true">02</span></span>
+          <span class="field-label"><span>Email</span></span>
           <input
             name="email"
             type="email"
@@ -144,7 +135,7 @@ const referralFieldLabel = REFERRAL_FIELD_LABEL;
 
       <div class={compact ? 'grid gap-6' : 'grid gap-6 sm:grid-cols-2'}>
         <label class="flex flex-col gap-2">
-          <span class="field-label"><span>Business type</span><span class="text-clay mono" aria-hidden="true">03</span></span>
+          <span class="field-label"><span>Business type</span></span>
           <input
             name="businessType"
             type="text"
@@ -159,7 +150,7 @@ const referralFieldLabel = REFERRAL_FIELD_LABEL;
           <input type="hidden" name="currentUrl" value="" />
         ) : (
         <label class="flex flex-col gap-2">
-          <span class="field-label"><span>Current site URL</span><span class="text-bone-muted mono">optional</span></span>
+          <span class="field-label"><span>Current site URL</span><span class="text-bone-muted">optional</span></span>
           <input
             name="currentUrl"
             type="url"
@@ -173,7 +164,7 @@ const referralFieldLabel = REFERRAL_FIELD_LABEL;
       </div>
 
       <label class="flex flex-col gap-2">
-        <span class="field-label"><span>What needs to change?</span><span class="text-clay mono" aria-hidden="true">04</span></span>
+        <span class="field-label"><span>What needs to change?</span></span>
         <textarea
           name="frustration"
           rows="5"
@@ -183,14 +174,14 @@ const referralFieldLabel = REFERRAL_FIELD_LABEL;
           class="field-input resize-none"
           placeholder="Example: Customers fill out the quote form, but the emails never arrive."
         ></textarea>
-        <span class="mono text-[10px] uppercase tracking-[0.18em] text-bone-muted">
+        <span class="text-sm text-bone-muted">
           The more specific, the more useful the review.
         </span>
       </label>
 
       {showStartWindow && (
         <label class="flex flex-col gap-2">
-          <span class="field-label"><span>Preferred start window</span><span class="text-clay mono" aria-hidden="true">05</span></span>
+          <span class="field-label"><span>Preferred start window</span></span>
           <select name="preferredStart" required class="field-input">
             <option value="">Choose a window</option>
             <option value="Next available build week">Next available build week</option>
@@ -198,7 +189,7 @@ const referralFieldLabel = REFERRAL_FIELD_LABEL;
             <option value="Within 30 days">Within 30 days</option>
             <option value="No rush">No rush</option>
           </select>
-          <span class="mono text-[10px] uppercase tracking-[0.18em] text-bone-muted">
+          <span class="text-sm text-bone-muted">
             This is a preference. Michael confirms the actual build week before work starts.
           </span>
         </label>
@@ -211,7 +202,7 @@ const referralFieldLabel = REFERRAL_FIELD_LABEL;
       <label class="flex flex-col gap-2">
         <span class="field-label">
           <span>{referralFieldLabel}</span>
-          <span class="text-bone-muted mono">optional</span>
+          <span class="text-bone-muted">optional</span>
         </span>
         <input
           name="referredBy"
@@ -222,7 +213,7 @@ const referralFieldLabel = REFERRAL_FIELD_LABEL;
           placeholder="Name of the person or business who sent you"
           aria-describedby="referred-by-hint"
         />
-        <span id="referred-by-hint" class="mono text-[10px] uppercase tracking-[0.18em] text-bone-muted">
+        <span id="referred-by-hint" class="text-sm text-bone-muted">
           Someone send you here? Put their name down so they get the credit.
         </span>
       </label>
@@ -234,7 +225,7 @@ const referralFieldLabel = REFERRAL_FIELD_LABEL;
       </label>
 
       <div class="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
-        <p class="mono text-[11px] uppercase tracking-[0.18em] text-bone-muted">
+        <p class="text-sm text-bone-muted">
           <span class="inline-block h-1.5 w-1.5 rounded-full bg-clay" aria-hidden="true"></span> Encrypted in transit · Never sold
         </p>
         <button
@@ -401,5 +392,5 @@ const referralFieldLabel = REFERRAL_FIELD_LABEL;
 
 <style>
   #intake { border-top: 1px solid theme('colors.ink.line'); background: theme('colors.ink.soft'); }
-  #intake form { background: theme('colors.ink.DEFAULT'); border: 1px solid theme('colors.ink.line'); border-top: 3px solid theme('colors.electric.DEFAULT'); border-radius: theme('borderRadius.hq-panel'); padding: clamp(1.25rem, 3vw, 2rem); }
+  #intake form { padding: clamp(1.25rem, 3vw, 2rem); }
 </style>

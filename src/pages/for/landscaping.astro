@@ -1,4 +1,5 @@
 ---
+import SectionTitle from '@/components/SectionTitle.astro';
 import Layout from '@/layouts/Layout.astro';
 import { tradeServiceJsonLd } from '@/lib/tradeServiceJsonLd';
 import Header from '@/components/Header.astro';
@@ -36,15 +37,15 @@ import Intake from '@/components/Intake.astro';
     ]}
   />
 
-  <section class="container-page py-16" aria-labelledby="atlanta-homeowners">
-    <h2 id="atlanta-homeowners" class="text-3xl font-display">What Atlanta homeowners check first</h2>
-    <ul class="mt-6 space-y-4">
+  <section class="m3-section container-page" aria-labelledby="atlanta-homeowners">
+    <SectionTitle id="atlanta-homeowners">What Atlanta homeowners check first</SectionTitle>
+    <ul class="reading mt-7 space-y-4">
       <li><strong>Services:</strong> Show the landscaping, maintenance, and lawn or turf treatments your business actually offers.</li>
       <li><strong>Project photos:</strong> Share clear photos of your completed work so customers can see the kinds of projects you handle.</li>
       <li><strong>Service area:</strong> List the metro counties you actually serve, such as Fulton, DeKalb, Cobb, or Gwinnett.</li>
       <li><strong>Contact options:</strong> Make it easy to call or request a quote from a phone.</li>
     </ul>
-    <p class="mt-6">If your business offers lawn or turf treatment, show your license number so customers can verify it. In Georgia, commercially applying restricted-use pesticides on ornamentals and turf requires a Commercial Pesticide Applicator license in Category 24, Ornamental and Turf, from the Georgia Department of Agriculture. Charging customers for pest control also requires a Pesticide Contractor license. See the <a class="m3-link" href="https://agr.ga.gov/pesticide-applicator-license-categories" target="_blank" rel="noopener" data-cta="landscaping-license-guide" data-section="for-landscaping">Georgia Department of Agriculture licensing categories</a>.</p>
+    <p class="reading mt-6">If your business offers lawn or turf treatment, show your license number so customers can verify it. In Georgia, commercially applying restricted-use pesticides on ornamentals and turf requires a Commercial Pesticide Applicator license in Category 24, Ornamental and Turf, from the Georgia Department of Agriculture. Charging customers for pest control also requires a Pesticide Contractor license. See the <a class="m3-link" href="https://agr.ga.gov/pesticide-applicator-license-categories" target="_blank" rel="noopener" data-cta="landscaping-license-guide" data-section="for-landscaping">Georgia Department of Agriculture licensing categories</a>.</p>
   </section>
 
   <Intake

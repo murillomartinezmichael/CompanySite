@@ -18,16 +18,13 @@ import { BASIC_SITE, HOSTING_PLAN, checkoutReady, hostingCheckoutReady } from '@
   <Header slot="header" minimal={true} path="/start" />
 
   <div>
-    <section id="deposit-step" class="page-intro relative isolate overflow-hidden py-hq-section">
-      <div class="container-page">
+    <section id="deposit-step" class="page-intro container-page orbit-intro">
+      <div class="col-span-full">
         <div class="grid gap-12 lg:grid-cols-[1.1fr,0.9fr] lg:items-start lg:gap-20">
           <div class="max-w-3xl">
-            <div class="mb-6 flex items-center gap-3">
-              <span class="hairline"></span>
-              <p class="kicker mono">Basic site · reserve the build</p>
-            </div>
+            <p class="tag">Basic site · reserve the build</p>
 
-            <h1 class="text-hq-hero">
+            <h1>
               Start your <span class="highlight-yellow"><span class="fg">${BASIC_SITE.priceUsd} site</span></span> with ${BASIC_SITE.depositUsd} down.
             </h1>
             <p class="mt-6 max-w-2xl text-lg text-bone-dim">
@@ -45,8 +42,7 @@ import { BASIC_SITE, HOSTING_PLAN, checkoutReady, hostingCheckoutReady } from '@
           </div>
 
           <aside class="panel relative overflow-hidden p-6 sm:p-8" aria-label="Payment summary">
-            <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-clay to-transparent"></div>
-            <p class="mono text-[11px] uppercase tracking-[0.22em] text-bone-muted">Project ledger</p>
+            <p class="text-sm font-medium text-bone-muted">Project ledger</p>
 
             <div class="mt-7 border-y border-ink-line/70 py-6">
               <div class="flex items-end justify-between gap-5">
@@ -54,15 +50,15 @@ import { BASIC_SITE, HOSTING_PLAN, checkoutReady, hostingCheckoutReady } from '@
                   <p class="text-sm text-bone-muted">Due today</p>
                   <p class="mt-1 font-display text-5xl font-medium text-bone">${BASIC_SITE.depositUsd}</p>
                 </div>
-                <span class="mono mb-1 rounded-sm border border-clay/50 bg-clay/10 px-2 py-1 text-xs uppercase tracking-[0.16em] text-clay">{BASIC_SITE.depositPercent}% down</span>
+                <span class="mb-1 rounded-full border-2 border-clay px-3 py-1 text-sm font-medium text-clay">{BASIC_SITE.depositPercent}% down</span>
               </div>
               <div class="mt-6 flex items-center justify-between text-sm">
                 <span class="text-bone-muted">Full package</span>
-                <span class="mono text-bone">${BASIC_SITE.priceUsd}</span>
+                <span class="text-bone">${BASIC_SITE.priceUsd}</span>
               </div>
               <div class="mt-2 flex items-center justify-between text-sm">
                 <span class="text-bone-muted">Balance after down payment</span>
-                <span class="mono text-bone">${BASIC_SITE.priceUsd - BASIC_SITE.depositUsd}</span>
+                <span class="text-bone">${BASIC_SITE.priceUsd - BASIC_SITE.depositUsd}</span>
               </div>
             </div>
 
@@ -84,7 +80,7 @@ import { BASIC_SITE, HOSTING_PLAN, checkoutReady, hostingCheckoutReady } from '@
                     <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4l-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
                 </a>
-                <p class="mt-3 text-center mono text-[10px] uppercase tracking-[0.16em] text-bone-muted">Secure checkout hosted by Stripe</p>
+                <p class="mt-3 text-center text-sm font-medium text-bone-muted">Secure checkout hosted by Stripe</p>
 
                 <a href="#intake" data-cta="start-open-project-intake" data-section="start" data-intent="checkout:basic-deposit" class="mt-5 block text-center text-sm text-bone-dim underline decoration-clay/50 underline-offset-4" data-paid-intake-link>
                   Already paid? Open the project intake
@@ -93,7 +89,7 @@ import { BASIC_SITE, HOSTING_PLAN, checkoutReady, hostingCheckoutReady } from '@
             ) : (
               <>
                 <div class="mt-7 rounded-sm border border-ink-line bg-ink-soft/60 px-4 py-3">
-                  <p class="mono text-[11px] uppercase tracking-[0.18em] text-bone-muted">Checkout opening soon</p>
+                  <p class="text-sm font-medium text-bone-muted">Checkout opening soon</p>
                   <p class="mt-2 text-sm leading-relaxed text-bone-dim">
                     Online payment isn&rsquo;t wired up yet. The offer stands exactly as listed — start with the free review below and I&rsquo;ll send you the payment link directly once checkout is live.
                   </p>
@@ -117,11 +113,11 @@ import { BASIC_SITE, HOSTING_PLAN, checkoutReady, hostingCheckoutReady } from '@
       </div>
     </section>
 
-    <section id="hosting-plan" class="pb-hq-section" aria-labelledby="hosting-plan-heading">
+    <section id="hosting-plan" class="m3-section" aria-labelledby="hosting-plan-heading">
       <div class="container-page">
         <div class="panel grid gap-6 p-6 sm:p-8 lg:grid-cols-[1.2fr,0.8fr] lg:items-center">
           <div>
-            <p class="mono text-[11px] uppercase tracking-[0.22em] text-bone-muted">Optional · after launch</p>
+            <p class="text-sm font-medium text-bone-muted">Optional · after launch</p>
             <h2 id="hosting-plan-heading" class="mt-3 font-display text-2xl text-bone">Hosting + help, ${HOSTING_PLAN.monthlyUsd}/month</h2>
             <p class="mt-3 max-w-2xl text-sm leading-relaxed text-bone-dim">
               Prefer not to manage hosting yourself? I keep the site online and handle small updates you ask for. It&rsquo;s optional: you still own the code and can take it elsewhere any time.
@@ -138,7 +134,7 @@ import { BASIC_SITE, HOSTING_PLAN, checkoutReady, hostingCheckoutReady } from '@
               >
                 Add hosting + help, ${HOSTING_PLAN.monthlyUsd}/month
               </a>
-              <p class="mt-3 text-center mono text-[10px] uppercase tracking-[0.16em] text-bone-muted">Monthly subscription hosted by Stripe</p>
+              <p class="mt-3 text-center text-sm font-medium text-bone-muted">Monthly subscription hosted by Stripe</p>
             </div>
           ) : (
             <a

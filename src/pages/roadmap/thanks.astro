@@ -25,10 +25,10 @@ import Footer from '@/components/Footer.astro';
   breadcrumbs={[{ name: 'M3MM', url: '/' }, { name: 'Roadmap', url: '/roadmap/' }, { name: 'Request received', url: '/roadmap/thanks/' }]}
 >
   <Header slot="header" minimal={true} path="/roadmap/thanks" />
-  <div class="receipt-page container-page py-hq-section">
-    <section class="panel mx-auto max-w-2xl p-8 sm:p-12">
-      <p class="kicker mono">Request received</p>
-      <h1 class="mt-5 text-hq-hero">You're on the list.</h1>
+  <div class="receipt-page container-page">
+    <section class="panel mx-auto max-w-3xl p-6 sm:p-12">
+      <p class="tag">Request received</p>
+      <h1>You're on the list.</h1>
       <p class="mt-6 text-lg text-bone-dim">
         Your request went directly to M3MM, along with the builds you said you
         wanted to hear about.
@@ -40,7 +40,7 @@ import Footer from '@/components/Footer.astro';
       </div>
 
       <div class="mt-10 border-t border-ink-line pt-8">
-        <p class="kicker mono mb-3">// While you wait</p>
+        <p class="kicker mb-3">While you wait</p>
         <p class="font-medium text-bone">The roadmap is public.</p>
         <p class="mt-2 text-sm text-bone-dim">
           Every release, preview and department already on the board is visible
@@ -48,7 +48,7 @@ import Footer from '@/components/Footer.astro';
         </p>
         <a
           href="/roadmap/"
-          class="mt-4 inline-flex items-center gap-2 text-sm text-clay underline decoration-clay/50 decoration-1 underline-offset-[6px] hover:text-bone"
+          class="mt-4 inline-flex items-center gap-2 text-sm text-electric underline decoration-electric/50 decoration-1 underline-offset-[6px] hover:text-bone"
           data-cta="roadmap-thanks-board"
           data-section="roadmap-thanks"
           data-intent="product:roadmap"
@@ -58,10 +58,10 @@ import Footer from '@/components/Footer.astro';
       </div>
 
       <div class="mt-10 border-t border-ink-line pt-8">
-        <p class="kicker mono mb-3">// If you want a site looked at</p>
+        <p class="kicker mb-3">If you want a site looked at</p>
         <a
           href="/audit/#intake"
-          class="inline-flex items-center gap-2 text-sm text-clay underline decoration-clay/50 decoration-1 underline-offset-[6px] hover:text-bone"
+          class="inline-flex items-center gap-2 text-sm text-electric underline decoration-electric/50 decoration-1 underline-offset-[6px] hover:text-bone"
           data-cta="roadmap-thanks-review"
           data-section="roadmap-thanks"
           data-intent="book:free-review"
@@ -72,7 +72,7 @@ import Footer from '@/components/Footer.astro';
 
       <a
         href="/"
-        class="btn-secondary mt-10 inline-flex"
+        class="m3-button mt-10"
         data-cta="roadmap-thanks-home"
         data-section="roadmap-thanks"
       >Back home</a>

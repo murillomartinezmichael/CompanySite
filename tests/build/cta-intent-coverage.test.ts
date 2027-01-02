@@ -49,13 +49,6 @@ const NAV_ONLY_CTAS: ReadonlySet<string> = new Set([
   'home-services-verify-license',
   'outdoor-living-verify-license',
   'landscaping-license-guide',
-  'footer-home', // Redesign: route/section navigation, not a form submission.
-  'footer-services', // Redesign: route/section navigation, not a form submission.
-  'footer-projects', // Redesign: route/section navigation, not a form submission.
-  'footer-roadmaps', // Redesign: route/section navigation, not a form submission.
-  'footer-about', // Redesign: route/section navigation, not a form submission.
-  'footer-contact', // Redesign: route/section navigation, not a form submission.
-  'footer-resume', // Redesign: route/section navigation, not a form submission.
   'notfound-home', // 404 page: route navigation, not a form submission.
   'notfound-services', // 404 page: route navigation, not a form submission.
   'notfound-projects', // 404 page: route navigation, not a form submission.
@@ -72,27 +65,13 @@ const NAV_ONLY_CTAS: ReadonlySet<string> = new Set([
   'policies-section', // Redesign: route/section navigation, not a form submission.
   'resume-section', // Redesign: route/section navigation, not a form submission.
   'contact-services', // Redesign: route/section navigation, not a form submission.
-  // English homepage navigation, information links and display controls.
-  'home-logo',
-  'home-theme-toggle',
-  'home-language',
-  'home-footer-home',
-  'home-footer-services',
-  'home-footer-projects',
-  'home-footer-process',
-  'home-footer-roadmaps',
-  'home-footer-about',
-  'footer-faq',
-  'footer-social',
-  'footer-privacy',
-  'footer-terms',
-  'footer-accessibility',
+  // English homepage navigation, information links and display controls. Menu and
+  // footer links are generated from src/config/navigation.ts; site-navigation.test.ts checks those.
   'home-all-services',
   'home-about',
-  'home-service-1',
-  'home-service-2',
-  'home-service-3',
-  'home-service-4',
+  'home-project-aries',
+  'home-visit-aries',
+  'home-process',
   'home-start', // Redesign: route/section navigation, not a form submission.
   'home-all-projects', // Redesign: route/section navigation, not a form submission.
   'infra-project-track', // Redesign: route/section navigation, not a form submission.
@@ -116,13 +95,9 @@ const NAV_ONLY_CTAS: ReadonlySet<string> = new Set([
   'thanks-roadmaps', // Redesign: route/section navigation, not a form submission.
   'audit-proof', // Redesign: route/section navigation, not a form submission.
   'hq-released', // Home navigation to the public project directory.
-  'logo',              // Header: brand mark → /
   'breadcrumb',        // Page hierarchy navigation, not a conversion.
   'roadmap-motion-toggle', // Roadmap decorative motion preference.
   'footer-motion-toggle', // Accessible sitewide motion preference.
-  'header-theme-toggle', // Light/dark display preference, not a conversion.
-  'footer-a11y',       // Footer: nav → /accessibility statement page
-  'footer-policies',   // Footer: nav → /policies company-policy library
   'policies-accessibility', // Policies: cross-link → accessibility statement
   'chat-widget-open',  // ChatWidget: opens/closes the panel — a UI toggle,
                        // not a conversion outcome to intent-tag.

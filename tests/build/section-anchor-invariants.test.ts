@@ -64,19 +64,22 @@ describe('§ 1 — page anchors resolve to sections on the same page', () => {
     ).toEqual([]);
   });
 
-  it('the global header links to six real pages rather than absent in-page anchors',()=>{const header=read('src/components/Header.astro');for(const href of ['/','/services','/projects','/roadmaps','/audit','/contact'])expect(header).toContain("['"+href+"',");expect(header).not.toMatch(/href=["']#(?:proof|services|intake)/);});
+  it('the global menu links to real pages rather than absent in-page anchors', () => {
+    const top = read('dist/index.html').match(/<nav[^>]*id="company-navigation"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
+    for (const path of ['/', '/services/', '/projects/', '/about/', '/contact/', '/roadmaps/', '/audit/', '/process/'])
+      expect(top, path).toContain('href="' + path + '"');
+    expect(top).not.toMatch(/href="#/);
+  });
 
-  it('keeps About in the footer alongside policies and accessibility', () => {
-    const home = read('dist/index.html');
-    const top = home.match(/<nav[^>]*id="company-navigation"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
-    for (const path of ['contact','services','projects','ai-solutions','about'])
-      expect(top).toContain('href="/'+path+'/"');
-    const bottom = home.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
-    for (const path of ['about','roadmaps','accessibility'])
-      expect(bottom).toContain('href="/'+path+'/"');
-    for (const id of ['privacy-policy','terms-of-service']) {
-      expect(bottom).toContain('href="#'+id+'"');
-      expect(bottom).toContain('id="'+id+'"');
+  it('keeps About in the footer, with the legal pages on the last line', () => {
+    const bottom = read('dist/index.html').match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
+    for (const path of ['about', 'roadmaps', 'accessibility']) expect(bottom).toContain('href="/' + path + '/"');
+    for (const [dir, route] of [['policies', '/policies/'], ['es/politicas', '/es/politicas/']]) {
+      const page = read('dist/' + dir + '/index.html');
+      for (const id of ['privacy-policy', 'terms-of-service']) {
+        expect(page).toContain('id="' + id + '"');
+        expect(page).toContain('href="' + route + '#' + id + '"');
+      }
     }
   });
 

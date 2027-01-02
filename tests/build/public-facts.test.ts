@@ -60,9 +60,9 @@ it('uses the contact address on every published email link', () => {
   expect(scripts).toContain(`Email ${contactEmail} for help.`);
   expect(scripts).toContain(`email ${contactEmail} for help.`);
   expect(page('') + scripts).toContain(`free review form instead, or email ${contactEmail}.`);
-  for (const route of ['', 'resume/', 'thanks/', 'accessibility/']) {
-    expect(page(route).match(/data-em-u="/g)?.length).toBe(route ? 2 : 1);
-  }
+  // One address link in the page itself; the footer sends people to the contact form.
+  for (const route of ['resume/', 'thanks/', 'accessibility/']) expect(page(route).match(/data-em-u="/g)?.length, route).toBe(1);
+  expect(page('')).not.toContain('data-em-u=');
 });
 
 it('resolves published project links to registry pages and labels featured projects by status', () => {

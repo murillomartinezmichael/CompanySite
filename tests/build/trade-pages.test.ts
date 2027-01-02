@@ -83,7 +83,7 @@ describe('trade landing pages — message match + real proof only', () => {
       const html = read(`dist${t.path}/index.html`);
       const section = html.match(/<section[^>]*aria-labelledby="other-trades-heading"[\s\S]*?<\/section>/)?.[0];
       expect(section).toBeDefined();
-      expect(section).toMatch(/<h2[^>]*>Websites for other trades<\/h2>/);
+      expect(section).toMatch(/<h2[^>]*>(?:<span[^>]*>)*Websites for other trades(?:<\/span>)*<\/h2>/);
       for (const other of TRADES) {
         if (other.path === t.path) {
           expect(section).not.toContain(`href="${other.path}/"`);
@@ -157,9 +157,8 @@ describe('trade landing pages — message match + real proof only', () => {
     }
   });
 
-  it('hasIntakeOnPage covers /for/* in Header, Footer, and Layout (sticky CTA)', () => {
+  it('hasIntakeOnPage covers /for/* in Footer and Layout (sticky CTA)', () => {
     for (const file of [
-      'src/components/Header.astro',
       'src/components/Footer.astro',
       'src/layouts/Layout.astro',
     ]) {

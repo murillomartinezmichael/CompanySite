@@ -1,6 +1,10 @@
 # Cloudflare Pages redirect table.
 /projects/m3mm-websites /services/web/ 301
 /projects/m3mm-websites/ /services/web/ 301
+/ai-solutions /services/#ai 301
+/ai-solutions/ /services/#ai 301
+/es/soluciones-ia /es/servicios/#ai 301
+/es/soluciones-ia/ /es/servicios/#ai 301
 /websites /services/web/ 301
 /websites/ /services/web/ 301
 /roadmap/m3mm-websites /services/web/ 301

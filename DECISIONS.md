@@ -194,3 +194,22 @@ before these are promoted. Pinned by `tests/build/trade-pages.test.ts`.
 2026-11-22 follow-up: construction, home-services and outdoor-living now also target
 Metro Atlanta (same fact-safe pattern; existing real-client proofs kept). All six
 pages declare `areaServed: Atlanta, Georgia` in their Service JSON-LD.
+
+## D-CS-016 — One inquiry form, and AI as a service (2027-01-02)
+
+From the site feedback: the homepage no longer has its own inquiry form. Its start
+buttons open `/contact/`, which has every option, so there is one form to maintain.
+AI Solutions is a section of the services page instead of a separate page, and its
+old addresses redirect there. Menu and footer links live in
+`src/config/navigation.ts`; every footer page must also be in the menu. Pinned by
+`tests/build/site-navigation.test.ts`.
+
+## D-CS-017 — One look for every public page (2027-01-02)
+
+The homepage design applies to every public page. Colors come from
+`tailwind.config.mjs`; frames, cards, buttons, step circles, header and footer are in
+`src/styles/house.css`, which both builds (`src/` and `studio/`) load and which imports
+the older sheets so they always come first. Pages start dark, and one saved choice
+(`m3mm-theme`) covers both builds. `/` and `/es/` render the same component. Private
+workspace, investor and sample pages keep their own styles. Pinned by
+`tests/build/shared-look.test.ts`.

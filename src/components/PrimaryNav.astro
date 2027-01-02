@@ -1,0 +1,108 @@
+---
+import { activeSection, primaryNav } from '@/config/navigation';
+import { servedPath } from '@/lib/servedUrl';
+/**
+ * Main menu items with a dropdown of each page's sections. Goes inside the
+ * header's own <nav>, which sets the --menu-* colors so the menu follows the
+ * theme of whichever page set it is in.
+ */
+interface Props { path?: string; es?: boolean }
+const { path = '/', es = false } = Astro.props;
+const here = servedPath(path);
+const section = activeSection(path);
+const external = (href: string) => href.startsWith('http');
+---
+{primaryNav(es).map(item => (
+  <div class="nav-item" data-nav-item>
+    <a class="nav-top" href={item.href} aria-current={item.href === here ? 'page' : undefined} data-active-section={item.key === section ? '' : undefined} data-cta={'nav-' + item.key} data-section="header">{item.label}</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls={'nav-menu-' + item.key} aria-label={es ? `Secciones de ${item.label}` : `${item.label} sections`} data-nav-toggle data-cta={'nav-toggle-' + item.key} data-section="header">
+      <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true" fill="none"><path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </button>
+    <ul class="nav-menu" id={'nav-menu-' + item.key} role="list">
+      {item.children.map(child => (
+        <li><a href={child.href} aria-current={child.href === here && child.href !== item.href ? 'page' : undefined} target={external(child.href) ? '_blank' : undefined} rel={external(child.href) ? 'noopener' : undefined} data-cta={`nav-${item.key}-${child.key}`} data-section="header">{child.label}{external(child.href) && <span aria-hidden="true">↗</span>}</a></li>
+      ))}
+    </ul>
+  </div>
+))}
+<script>
+  const items = [...document.querySelectorAll<HTMLElement>('[data-nav-item]')];
+  const wide = matchMedia('(min-width: 1001px)');
+  let hovered: HTMLElement | null = null;
+  const button = (item: HTMLElement) => item.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const setOpen = (item: HTMLElement, open: boolean) => {
+    item.toggleAttribute('data-open', open);
+    button(item)?.setAttribute('aria-expanded', String(open));
+  };
+  const closeAll = (except?: HTMLElement) => { for (const item of items) if (item !== except) setOpen(item, false); };
+
+  for (const item of items) {
+    button(item)?.addEventListener('click', (event) => {
+      // A mouse is already hovering, so the menu is open: a click keeps it open.
+      const keep = hovered === item && event.detail > 0;
+      closeAll(item);
+      setOpen(item, keep || !item.hasAttribute('data-open'));
+    });
+    item.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse' || !wide.matches) return;
+      hovered = item;
+      closeAll(item);
+      setOpen(item, true);
+    });
+    item.addEventListener('pointerleave', (event) => {
+      if (event.pointerType !== 'mouse' || !wide.matches) return;
+      hovered = null;
+      setOpen(item, false);
+    });
+    item.addEventListener('focusout', (event) => {
+      if (wide.matches && hovered !== item && !item.contains(event.relatedTarget as Node | null)) setOpen(item, false);
+    });
+    for (const link of item.querySelectorAll('a')) link.addEventListener('click', () => closeAll());
+  }
+  document.addEventListener('click', (event) => { if (!items.some(item => item.contains(event.target as Node))) closeAll(); });
+  // Capture, so Escape closes an open dropdown before it closes the whole mobile menu.
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
+    const open = items.find(item => item.hasAttribute('data-open'));
+    if (!open) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const inside = open.contains(document.activeElement);
+    setOpen(open, false);
+    if (inside) button(open)?.focus();
+  }, true);
+  wide.addEventListener('change', () => { hovered = null; closeAll(); });
+</script>
+<style>
+  .nav-item { position: relative; display: flex; align-items: center; }
+  .nav-item a { display: flex; align-items: center; gap: .4em; min-height: 44px; font-weight: 500; text-decoration: none; }
+  .nav-top { white-space: nowrap; font-size: clamp(.875rem, .9vw, 1rem); color: var(--menu-dim); border-bottom: 2px solid transparent; }
+  .nav-top[data-active-section] { color: var(--menu-text); border-color: var(--menu-accent); }
+  .nav-item a:hover, .nav-toggle:hover { color: var(--menu-accent); }
+  .nav-toggle { display: grid; place-items: center; min-width: 32px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--menu-dim); cursor: pointer; }
+  .nav-toggle svg { transition: transform .15s; }
+  .nav-item[data-open] .nav-toggle svg { transform: rotate(180deg); }
+  .nav-menu { display: none; list-style: none; margin: 0; padding: .5rem; }
+  .nav-item[data-open] .nav-menu { display: grid; }
+  .nav-menu a { padding-inline: .9rem; border-radius: 8px; font-size: .94rem; color: var(--menu-text); }
+  .nav-menu a:hover, .nav-menu a[aria-current] { background: var(--menu-hover); }
+  @media (min-width: 1001px) {
+    .nav-menu { position: absolute; top: 100%; left: -.9rem; z-index: 50; min-width: 15rem; background: var(--menu-surface); border: 1px solid var(--menu-line); border-radius: 12px; box-shadow: 0 14px 34px rgb(0 0 0 / .28); }
+    .nav-item:last-child .nav-menu { left: auto; right: 0; }
+  }
+  @media (max-width: 1000px) {
+    .nav-item { flex-wrap: wrap; border-bottom: 1px solid var(--menu-line); }
+    .nav-item:last-child { border-bottom: 0; }
+    .nav-top { flex: 1; min-height: 52px; font-size: 1.05rem; border-bottom: 0; }
+    .nav-top[data-active-section] { color: var(--menu-accent); }
+    .nav-toggle { min-width: 52px; min-height: 52px; }
+    .nav-menu { flex-basis: 100%; padding: 0 0 .75rem; }
+  }
+  /* Without JavaScript every link is still on screen: always open on phones, on hover or focus on desktop. */
+  @media (scripting: none) {
+    .nav-toggle { display: none; }
+    .nav-item:is(:hover, :focus-within) .nav-menu { display: grid; }
+  }
+  @media (scripting: none) and (max-width: 1000px) { .nav-menu { display: grid; } }
+  @media (prefers-reduced-motion: reduce) { .nav-toggle svg { transition: none; } }
+</style>

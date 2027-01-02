@@ -1,0 +1,63 @@
+---
+import { footerColumns, legalLinks } from '@/config/navigation';
+/**
+ * The one public footer: link columns, then the legal line. Anything passed in
+ * the slot becomes the framed closing call above them.
+ * Contact links go to the inquiry form page, never to a mail app.
+ */
+interface Props { path?: string; es?: boolean }
+const { path = '/', es = false } = Astro.props;
+const cta = path === '/' ? 'home-footer-' : 'footer-';
+const external = (href: string) => href.startsWith('http');
+---
+<footer class="site-footer m3-footer">
+  {Astro.slots.has('default') && <div class="container-page frame panel-frame closing"><div class="call"><slot /></div></div>}
+  <div class="surface"><div class="container-page footer-body">
+    <div class="footer-grid">
+      <a class="footer-brand" href={es ? '/es/' : '/'} data-cta={cta + 'home'} data-section="footer"><img src="/official-logo-192.png" width="48" height="48" alt="" loading="lazy" decoding="async" />M3MM</a>
+      <nav aria-label={es ? 'Pie de página' : 'Footer'}>
+        {footerColumns(es).map(column => (
+          <div>
+            <h3>{column.title}</h3>
+            <ul role="list">
+              {column.links.map(link => (
+                <li><a href={link.href} target={external(link.href) ? '_blank' : undefined} rel={external(link.href) ? 'noopener' : undefined} data-cta={cta + link.key} data-section="footer" data-intent={link.key === 'contact' ? 'book:project' : link.key === 'review' ? 'book:free-review' : undefined}>{link.label}{external(link.href) && <span aria-hidden="true">↗</span>}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </div>
+    <div class="footer-legal">
+      <span>© {new Date().getFullYear()} M³MM. {es ? 'Todos los derechos reservados.' : 'All rights reserved.'}</span>
+      {legalLinks(es).map(link => <a href={link.href} data-cta={cta + link.key} data-section="footer">{link.label}</a>)}
+      <button type="button" data-motion-toggle hidden aria-pressed="false" data-cta="footer-motion-toggle" data-section="footer">{es ? 'Pausar animación' : 'Pause motion'}</button>
+    </div>
+  </div></div>
+</footer>
+<style>
+  .site-footer { padding: 0; }
+  .closing { margin-bottom: var(--m3-section); }
+  /* The space below the last links keeps them clear of the chat and review buttons. */
+  .surface { padding-bottom: 5rem; border-top: 4px solid transparent; border-image: var(--brand-rule) 1; background: var(--footer-surface); }
+  .footer-body { padding-block: clamp(2.5rem, 5vw, 4rem) 1.25rem; }
+  .footer-grid { display: grid; grid-template-columns: minmax(9rem, .8fr) 4fr; gap: 2rem clamp(2rem, 5vw, 5rem); align-items: start; }
+  .footer-brand { display: inline-flex; align-items: center; gap: .8rem; width: fit-content; font: 700 1.5rem/1 'Space Grotesk', sans-serif; letter-spacing: -.03em; color: rgb(var(--bone)); text-decoration: none; }
+  .footer-brand img { width: 48px; height: 48px; object-fit: contain; }
+  nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
+  h3 { margin: 0 0 .5rem; font: 600 1.06rem/1.4 'Space Grotesk', sans-serif; letter-spacing: -.01em; color: rgb(var(--electric)); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  ul a, .footer-legal a, .footer-legal button { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; font-weight: 400; color: rgb(var(--bone)); text-decoration: none; }
+  ul a { font-size: .97rem; }
+  .footer-body a:hover, .footer-legal button:hover { color: rgb(var(--electric)); text-decoration: underline; text-underline-offset: .25em; }
+  .footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; margin-top: 2rem; padding: .75rem 4.5rem 0 0; border-top: 1px solid rgb(var(--ink-outline) / .5); font-size: .88rem; color: rgb(var(--bone-dim)); }
+  .footer-legal span { margin-right: auto; padding-block: .6rem; }
+  .footer-legal a, .footer-legal button { font-size: inherit; }
+  .footer-legal button[hidden] { display: none; }
+  @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 650px) {
+    nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .footer-legal { padding: .75rem 0 4rem; }
+    .footer-legal span { flex-basis: 100%; }
+  }
+</style>

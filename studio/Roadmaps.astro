@@ -1,4 +1,5 @@
 ---
+import SectionTitle from '../src/components/SectionTitle.astro'
 import {careerOrigin} from './departments'
 import {DROPS} from './data'
 import {PUBLIC_PROJECTS,statusLabel} from '../src/config/public-projects'
@@ -16,26 +17,26 @@ const next=DROPS.findIndex(d=>d.status==='next')
 const destination=es&&project?.category==='Career'?careerOrigin+'/es/':project?.url==='/'?link(0):project?.url
 ---
 <section class="shell maps">
-<nav class="buttons" aria-label={t('Roadmaps','Planes')}>{[9,10,11].map(n=><a href={link(n)} aria-current={i===n?'page':undefined}>{routes[n][es?3:2]}</a>)}</nav>
+<nav class="buttons tabs" aria-label={t('Roadmaps','Planes')}>{[9,10,11].map(n=><a href={link(n)} aria-current={i===n?'page':undefined}>{routes[n][es?3:2]}</a>)}</nav>
 {(i===9||i===10)&&next>=0&&<a class="row" href={link(first+next)}><h2>{DROPS[next].name} ↗</h2><p>{t('30 mobile website checks in one report. See a sample.','30 comprobaciones web para móviles en un informe. Ver ejemplo.')}</p><small>{status.next}</small></a>}
-{i===9&&<div class="tracks">{[10,11].map((n,k)=><a href={link(n)}>
-<p class="kicker">0{k+1} / {k?t('Systems','Sistemas'):t('Products','Productos')}</p>
+{i===9&&<div class="tracks">{[10,11].map((n,k)=><a class="m3-card" href={link(n)}>
+<p class="kicker">{k?t('Systems','Sistemas'):t('Products','Productos')}</p>
 <h2>{routes[n][es?3:2]} ↗</h2>
 <p>{k?t('Explore the systems behind the studio, from backup recovery to local AI capacity.','Explora los sistemas del estudio, desde la recuperación de datos hasta la IA local.'):t('See what has shipped, try previews and follow the next builds.','Consulta los lanzamientos, prueba las versiones preliminares y sigue los próximos proyectos.')}</p>
 <strong>{k?areas.length+t(' areas · ',' áreas · ')+milestones.length+t(' milestones',' hitos'):DROPS.length+t(' projects · ',' proyectos · ')+DROPS.filter(d=>d.status==='released').length+t(' released',' publicados')}</strong>
 </a>)}</div>}
-{i===9&&<section class="featured"><h2>{t('Release highlights','Lanzamientos destacados')}</h2>
+{i===9&&<section class="featured"><SectionTitle>{t('Release highlights','Lanzamientos destacados')}</SectionTitle>
 {PUBLIC_PROJECTS.filter(p=>['ariesoutdoorliving','teardown','siteguide'].includes(p.slug)).map(p=><article><a href={'/projects/'+p.slug+'/'} data-cta="selected-project"><h3>{p.name}</h3><span lang="en" data-status={p.status}>{statusLabel(p.status)}</span></a></article>)}</section>}
-{i===10&&<><a class="arrow" href="/release-directory/">{t("Browse the full release registry","Consultar el registro de lanzamientos")} →</a>
+{i===10&&<><a class="m3-link" href="/release-directory/">{t("Browse the full release registry","Consultar el registro de lanzamientos")} →</a>
 <p>{t('Dates for planned projects are targets. A past date alone does not confirm a release.','Las fechas previstas son orientativas. Solo los lanzamientos confirmados aparecen como publicados.')}</p>
 <label class="roadmap-filters" hidden>{t('Filter by status','Filtrar por estado')}<select id="filter"><option value="">{t('All projects','Todos los proyectos')}</option>{Object.entries(status).map(([key,name])=><option value={key}>{name}</option>)}</select></label>
 {Object.entries(status).map(([key,name],idx)=><section id={'quarter-'+idx} data-track={key}>
-<h2>{name}</h2>
+<SectionTitle>{name}</SectionTitle>
 {DROPS.map((d,n)=>d.status===key&&<a class="row" href={link(first+n)}><h3>{routes[first+n][es?3:2]}</h3><p lang={es&&d.category==='Career'?'es':'en'}>{description(d)}</p><small>{target(d)} ↗</small></a>)}
 </section>)}</>}
-{project&&<article><p class="kicker">{status[project.status]} {target(project)}</p><p class="lead" lang={es&&project.category==='Career'?'es':'en'}>{description(project)}</p>
-<div class="buttons">{destination&&<a class="solid" data-department={project.category==='Career'?true:undefined} href={destination}>{project.category==='Career'?t('Open career site','Ver trayectoria profesional'):project.status==='released'?t('Visit project','Ver proyecto'):t('View preview','Ver avance')} ↗</a>}{project.category==='Career'&&<><a data-department href={careerOrigin+(es?'/es/resume/':'/resume/')}>{t('Full résumé','Currículum completo')} ↗</a><a href={careerOrigin+(es?'/es/resume.pdf':'/resume.pdf')} download>PDF ↓</a></>}<a href={link(10)+'?project='+(i-first)+'#follow'}>{t('Follow a build','Seguir un proyecto')} ↓</a></div></article>}
-{i===10&&<section id="follow" class="signup"><h2 id="signup-heading">{t('Follow a build','Seguir un proyecto')}</h2>
+{project&&<article class="m3-card"><p class="kicker">{status[project.status]} {target(project)}</p><p class="lead" lang={es&&project.category==='Career'?'es':'en'}>{description(project)}</p>
+<div class="buttons">{destination&&<a class="m3-button primary" data-department={project.category==='Career'?true:undefined} href={destination}>{project.category==='Career'?t('Open career site','Ver trayectoria profesional'):project.status==='released'?t('Visit project','Ver proyecto'):t('View preview','Ver avance')} ↗</a>}{project.category==='Career'&&<><a data-department href={careerOrigin+(es?'/es/resume/':'/resume/')}>{t('Full résumé','Currículum completo')} ↗</a><a href={careerOrigin+(es?'/es/resume.pdf':'/resume.pdf')} download>PDF ↓</a></>}<a href={link(10)+'?project='+(i-first)+'#follow'}>{t('Follow a build','Seguir un proyecto')} ↓</a></div></article>}
+{i===10&&<section id="follow" class="signup frame panel-frame"><div><SectionTitle id="signup-heading" start>{t('Follow a build','Seguir un proyecto')}</SectionTitle>
 <form id="roadmap-signup" data-success-path="/roadmap/thanks/" action="/api/lead" method="post">
 <input type="hidden" name="source" value="roadmap"/><input type="hidden" name="intent" value="book:roadmap-subscribe"/>
 <input type="hidden" name="name" value="Roadmap subscriber"/><input type="hidden" name="businessType" value="roadmap-subscriber"/>
@@ -45,14 +46,14 @@ const destination=es&&project?.category==='Career'?careerOrigin+'/es/':project?.
 <label>{t('Project or topic','Proyecto o tema')}<input name="topics" list="project-list" maxlength="200"/></label>
 <datalist id="project-list">{DROPS.map(d=><option value={d.name}/>)}</datalist>
 <label>{t('Email','Correo electrónico')}<input type="email" name="email" required/></label>
-<button type="submit" class="solid" data-cta="roadmap-subscribe" data-intent="book:roadmap-subscribe">{t('Request updates','Solicitar novedades')}</button>
-<p id="roadmap-status" role="status" hidden></p></form></section>}
+<button type="submit" class="m3-button primary" data-cta="roadmap-subscribe" data-intent="book:roadmap-subscribe">{t('Request updates','Solicitar novedades')}</button>
+<p id="roadmap-status" role="status" hidden></p></form></div></section>}
 {i===11&&<>
 <p>{t('These stages describe proposed work. Purchases and installation dates remain unconfirmed.','Estas etapas son propuestas. Las compras y fechas de instalación siguen sin confirmar.')}</p>
-<div class="tracks areas">{areas.map((a,n)=><a lang="en" href={link(12+n)}><small>0{n+1}</small><h2>{a.title} ↗</h2><p>{a.summary}</p></a>)}</div>
-<h2>{t('Milestones','Hitos')}</h2>
+<div class="tracks areas">{areas.map((a,n)=><a class="m3-card" lang="en" href={link(12+n)}><h2>{a.title} ↗</h2><p>{a.summary}</p></a>)}</div>
+<SectionTitle>{t('Milestones','Hitos')}</SectionTitle>
 {phases.map(phase=><details lang="en"><summary>{phase.name}</summary>{milestones.filter(m=>m.phase===phase.id).map(m=><article><small>{infrastructureStatusLabel[m.status]}</small><h3>{m.title}</h3><p>{m.detail}</p><p>Depends on {m.dependency}</p><p>{m.cost}</p></article>)}</details>)}</>}
-{area&&<article lang="en"><p class="lead">{area.summary}</p><ul>{area.focus.map(f=><li>{f}</li>)}</ul><h2>Next verification step</h2><p>{area.next}</p></article>}
+{area&&<article class="m3-card" lang="en"><p class="lead">{area.summary}</p><ul>{area.focus.map(f=><li>{f}</li>)}</ul><SectionTitle start>Next verification step</SectionTitle><p>{area.next}</p></article>}
 </section>
 <script>
 const filter=document.querySelector<HTMLSelectElement>('#filter')
@@ -161,16 +162,22 @@ if(topic&&projectId)topic.value=document.querySelectorAll<HTMLOptionElement>('#p
 
 </script>
 <style>
-.maps{padding-bottom:6rem;overflow-wrap:anywhere}
-.maps nav{margin:2rem 0;flex-wrap:wrap}
-.maps nav a[aria-current],strong,.row small{color:var(--lime)}
-.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));gap:1rem;margin:3rem 0}
-.tracks a,article,#follow{background:var(--panel);padding:clamp(1.25rem,4vw,4rem);border-top:2px solid var(--rule)}
-.tracks a:hover,article,.row:hover{border-color:var(--blue)}
-.maps h2{font-size:clamp(2rem,4vw,4rem);margin:2rem 0}
-.maps h3{font-size:clamp(1.35rem,2vw,2rem)}
-.maps label{max-width:26rem}
-#follow{margin-top:3rem}
-li{margin-block:1rem}
-.maps .areas h2,.maps .row h2{font-size:1.7rem;margin:0}
+.maps{padding-bottom:3rem;overflow-wrap:anywhere}
+.row small{color:var(--lime)}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.1rem;margin:1.75rem 0 2.5rem}
+.tracks.areas{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){.tracks.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.tracks.areas{grid-template-columns:minmax(0,1fr)}}
+.tracks a,article{padding:clamp(1.25rem,2.4vw,2.5rem)}
+.tracks a:is(:hover,:focus-visible),.row:hover{background:rgb(var(--ink-panel))}
+.tracks h2{font-size:clamp(1.35rem,2vw,1.9rem)}
+.tracks p{margin:.8rem 0 0}
+.tracks strong{display:block;margin-top:1rem;color:var(--lime)}
+article ul{padding-left:1.2rem}
+article .buttons{margin-top:1rem}
+li{margin-block:.6rem}
+section:not(.maps){margin-top:2.75rem;scroll-margin-top:7rem}
+details article{margin-bottom:1rem;padding:0 0 1rem}
+label{max-width:26rem}
+#follow>div{padding:clamp(1.5rem,4vw,3.5rem)}
 </style>

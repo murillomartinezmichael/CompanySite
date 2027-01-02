@@ -1,4 +1,6 @@
 ---
+import OrbitPlate from '@/components/OrbitPlate.astro';
+import SectionTitle from '@/components/SectionTitle.astro';
 import Layout from '@/layouts/Layout.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
@@ -15,31 +17,21 @@ import Footer from '@/components/Footer.astro';
 >
   <Header slot="header" minimal={true} path="/policies" />
 
-  <section class="page-intro relative isolate overflow-hidden py-hq-section">
+  <section class="page-intro container-page m3-hero orbit-intro">
+    <div>
+      <p class="tag">Policy library</p>
+      <h1>Company policies,<br/>written in plain English.</h1>
+      <p class="m3-lede">Find out what to include in a project request, how to ask for email updates and how to report a problem using the site. Workplace policies are listed below.</p>
+    </div>
+    <OrbitPlate shape="lens" />
+  </section>
 
+  <section class="m3-section">
     <div class="container-page">
-      <div class="flex items-center gap-4">
-        <span class="grid h-12 w-12 flex-none place-items-center overflow-hidden bg-ink-soft ring-1 ring-ink-line" style="border-radius: 2px;">
-          <img src="/official-logo-192.png" alt="" width="38" height="38" class="h-9 w-9 object-contain" decoding="async" />
-        </span>
-        <div>
-          <p class="kicker mono">M3MM · Policy library</p>
-          <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.17em] text-bone-muted">Modernize. Mobilize. Multiply.</p>
-        </div>
-      </div>
-
-      <h1 class="mt-10 max-w-4xl text-hq-hero">
-        Company policies,<br />
-        <span class="text-bone-dim">written in plain English.</span>
-      </h1>
 <nav class="m3-doc-nav" aria-label="On this page"><a href="#inquiries" data-cta="policies-inquiries" data-intent="product:company-policies" data-section="policies">Inquiries and email</a><a href="#covid-policy-heading" data-cta="policies-section" data-section="policies">COVID-19 vaccination</a><a href="#accessibility-policy-heading" data-cta="policies-section" data-section="policies">Accessibility</a><a href="#updates-heading" data-cta="policies-section" data-section="policies">Updates and scope</a></nav>
-      <p class="mt-7 max-w-2xl text-lg leading-relaxed text-bone-dim">
-        Find out what to include in a project request, how to ask for email updates and how to report a problem using the site. Workplace policies are listed below.
-      </p>
-
-      <div class="mt-14 grid gap-10 lg:grid-cols-[240px,minmax(0,1fr)] lg:gap-16">
+      <div class="mt-8 grid gap-10 lg:grid-cols-[240px,minmax(0,1fr)] lg:gap-16">
         <aside class="lg:sticky lg:top-24 lg:h-fit" aria-label="Policy index">
-          <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-bone-muted">Policy index</p>
+          <p class="text-sm font-medium text-bone-muted">Policy index</p>
           <nav class="mt-4 border-l border-ink-line" aria-label="Company policies">
             <a href="#covid-vaccination" data-cta="policies-jump-vaccination" data-section="policies" data-intent="product:company-policies" class="block border-l border-clay py-2 pl-4 text-sm text-bone transition-colors hover:text-clay">COVID-19 vaccination</a>
             <a href="#accessibility" data-cta="policies-jump-accessibility" data-section="policies" data-intent="product:company-policies" class="block py-2 pl-4 text-sm text-bone-dim transition-colors hover:text-bone">Accessibility</a>
@@ -49,19 +41,18 @@ import Footer from '@/components/Footer.astro';
 
         <div class="space-y-10">
           <article id="inquiries" class="panel p-6 sm:p-9" aria-labelledby="inquiry-heading">
-            <h2 id="inquiry-heading">Project inquiries and email updates</h2>
+            <SectionTitle id="inquiry-heading" start>Project inquiries and email updates</SectionTitle>
             <p class="mt-5 text-bone-dim">The inquiry form sends the business details, contact information and project description to M3MM so Michael can respond. A page address and an example of what went wrong are helpful. Keep passwords, payment details and confidential records out of forms and chat.</p>
             <p class="mt-5 text-bone-dim">Project updates are optional. To request them, enter an email address on the <a class="m3-link" href="/roadmap/#signup-heading" data-cta="policy-updates" data-intent="book:roadmap-subscribe" data-section="policies">project roadmap</a> and list the projects of interest. To change or stop updates, contact Michael through the <a class="m3-link" href="/contact/#intake" data-cta="policy-contact" data-intent="product:company-policies" data-section="policies">contact form</a>.</p>
             <p class="mt-5 text-bone-dim">M3MM responds to general questions as soon as possible. Free website reviews have a separate 24-hour turnaround.</p>
           </article>
           <article id="covid-vaccination" class="panel relative overflow-hidden p-6 sm:p-9" aria-labelledby="covid-policy-heading">
-            <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-clay to-transparent"></div>
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink-line pb-5">
-              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-clay">Adopted policy</span>
-              <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-bone-muted">Effective · August 18, 2026</span>
+              <span class="text-sm font-medium text-clay">Adopted policy</span>
+              <span class="text-sm font-medium text-bone-muted">Effective · August 18, 2026</span>
             </div>
 
-            <h2 id="covid-policy-heading" class="mt-7 font-display text-3xl text-bone sm:text-4xl">COVID-19 vaccination</h2>
+            <div class="mt-5"><SectionTitle id="covid-policy-heading" start>COVID-19 vaccination</SectionTitle></div>
             <p class="mt-5 text-lg leading-relaxed text-bone-dim">
               M3MM does not require COVID-19 vaccination as a condition of employment,
               contract work, or participation in company activities. Vaccination is a personal
@@ -70,7 +61,7 @@ import Footer from '@/components/Footer.astro';
             </p>
 
             <div class="mt-7 border-l-2 border-clay bg-ink-soft/50 px-5 py-4">
-              <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-bone-muted">Definition</p>
+              <p class="text-sm font-medium text-bone-muted">Definition</p>
               <p class="mt-2 text-sm leading-relaxed text-bone-dim">
                 For this policy, “vaccination” refers to full vaccination against COVID-19, the
                 disease caused by the SARS-CoV-2 coronavirus.
@@ -122,8 +113,8 @@ import Footer from '@/components/Footer.astro';
           </article>
 
           <section id="accessibility" class="panel p-6 sm:p-9" aria-labelledby="accessibility-policy-heading">
-            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-clay">Public commitment</p>
-            <h2 id="accessibility-policy-heading" class="mt-4 font-display text-3xl text-bone">Accessibility</h2>
+            <p class="text-sm font-medium text-clay">Public commitment</p>
+            <div class="mt-5"><SectionTitle id="accessibility-policy-heading" start>Accessibility</SectionTitle></div>
             <p class="mt-4 max-w-2xl leading-relaxed text-bone-dim">
               M3MM aims to make its website usable by as many people as possible, including
               people with disabilities. The full statement documents the current standard,
@@ -133,13 +124,13 @@ import Footer from '@/components/Footer.astro';
           </section>
 
           <section id="updates" class="border-t border-ink-line pt-8" aria-labelledby="updates-heading">
-            <h2 id="updates-heading" class="font-display text-2xl text-bone">Updates and scope</h2>
+            <SectionTitle id="updates-heading" start>Updates and scope</SectionTitle>
             <p class="mt-4 max-w-2xl text-sm leading-relaxed text-bone-dim">
               M3MM will add policies here as the company grows and new requirements are formally
               adopted. The effective date shown on each policy controls. Applicable law and valid
               contractual requirements take priority where they conflict with a published policy.
             </p>
-            <p class="mt-6 font-mono text-[10px] uppercase tracking-[0.16em] text-bone-muted">Page last updated · August 18, 2026</p>
+            <p class="mt-6 text-sm font-medium text-bone-muted">Page last updated · August 18, 2026</p>
           </section>
         </div>
       </div>
