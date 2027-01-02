@@ -72,10 +72,29 @@ const NAV_ONLY_CTAS: ReadonlySet<string> = new Set([
   'policies-section', // Redesign: route/section navigation, not a form submission.
   'resume-section', // Redesign: route/section navigation, not a form submission.
   'contact-services', // Redesign: route/section navigation, not a form submission.
+  // English homepage navigation, information links and display controls.
+  'home-logo',
+  'home-theme-toggle',
+  'home-language',
+  'home-footer-home',
+  'home-footer-services',
+  'home-footer-projects',
+  'home-footer-process',
+  'home-footer-roadmaps',
+  'home-footer-about',
+  'footer-faq',
+  'footer-social',
+  'footer-privacy',
+  'footer-terms',
+  'footer-accessibility',
+  'home-all-services',
+  'home-about',
+  'home-service-1',
+  'home-service-2',
+  'home-service-3',
+  'home-service-4',
   'home-start', // Redesign: route/section navigation, not a form submission.
-  'home-services', // Redesign: route/section navigation, not a form submission.
   'home-all-projects', // Redesign: route/section navigation, not a form submission.
-  'home-infrastructure', // Redesign: route/section navigation, not a form submission.
   'infra-project-track', // Redesign: route/section navigation, not a form submission.
   'infra-back-roadmaps', // Redesign: route/section navigation, not a form submission.
   'projects-roadmap', // Redesign: route/section navigation, not a form submission.
@@ -97,7 +116,6 @@ const NAV_ONLY_CTAS: ReadonlySet<string> = new Set([
   'thanks-roadmaps', // Redesign: route/section navigation, not a form submission.
   'audit-proof', // Redesign: route/section navigation, not a form submission.
   'hq-released', // Home navigation to the public project directory.
-  'hq-roadmap-full', // Home navigation to Project Roadmap.
   'logo',              // Header: brand mark → /
   'breadcrumb',        // Page hierarchy navigation, not a conversion.
   'roadmap-motion-toggle', // Roadmap decorative motion preference.

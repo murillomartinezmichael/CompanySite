@@ -19,7 +19,7 @@ const silentReelVerified = createHash('sha256')
   .update(await readFile(join(DIST, 'videos/aries-scroll-v2.mp4'))).digest('hex')
   === '0f42c469c7cb916dc956075ea299b251b70b2825fad5dcfc831fb853adc8ad2c';
 
-const ROUTES = ['/', '/process/', '/roadmap/', '/websites/', '/compare/website-options/',
+const ROUTES = ['/', '/process/', '/roadmap/', '/services/web/', '/compare/website-options/',
   '/audit/', '/start/', '/start/thanks/', '/thanks/', '/resume/', '/policies/',
   '/accessibility/', '/roadmap/thanks/', '/for/construction/', '/for/home-services/', '/for/outdoor-living/', '/for/roofing/', '/for/landscaping/', '/for/hvac/', '/services/', '/projects/', '/roadmaps/', '/about/', '/contact/', '/ai-solutions/', '/es/soluciones-ia/', '/roadmaps/infrastructure/', '/roadmaps/infrastructure/hardware/'];
 const VIEWPORTS = [
@@ -132,7 +132,7 @@ try {
       const isHome = route === '/';
       const isRoadmap = route === '/roadmap/';
       const isComparison = route === '/compare/website-options/';
-      const isSales = route === '/websites/';
+      const isSales = route === '/services/web/';
       const prefix = isHome ? '' : isComparison ? 'comparison-' : route.slice(1).replaceAll('/', '-');
       const heading = isHome ? '#home-title' : isRoadmap ? 'main h1' : isComparison ? '#comparison-heading' : 'main h1';
       const consoleErrors = [];
@@ -154,7 +154,7 @@ try {
       if (!(await page.$(heading))) throw new Error(`Expected ${route}, not a fallback`);
       await checkReadingContent(page, route);
       const emailLinksWork = await page.evaluate(() => {
-        const footerEmail = document.querySelector('[data-cta="footer-email"]');
+        const footerEmail = document.querySelector('[data-cta="footer-email"],[data-cta="home-footer-email"]');
         const urgentEmail = document.querySelector('[data-cta="thanks-urgent-email"]');
         return footerEmail?.getAttribute('href')?.startsWith('mailto:')
           && (!urgentEmail || (urgentEmail.textContent.trim() === 'email me directly'
@@ -255,19 +255,19 @@ try {
           unclipped: m.top >= v.top && m.bottom <= v.bottom && m.left >= v.left && m.right <= v.right };
       });
       const unreviewedChat = chat.incomplete.filter(finding => !(finding.id === 'color-contrast'
-        && finding.nodes.every(node => node.target.length === 1 && node.target[0] === '.chat-msg')
+        && finding.nodes.every(node => node.target.length === 1 && ['.chat-msg','#chat-review-link'].includes(node.target[0]))
         && greetingReview.textRatio >= 4.5 && greetingReview.linkRatio >= 4.5 && greetingReview.unclipped));
       if (chat.violations.length || unreviewedChat.length) {
         failures += 1;
         console.error('FAIL chat open', viewport.name, JSON.stringify([...chat.violations, ...chat.incomplete].map(v => ({ id: v.id, nodes: v.nodes.map(n => ({ target: n.target, summary: n.failureSummary })) }))));
       } else console.log(`PASS chat open @ ${viewport.name} — 0 violations; greeting review ${greetingReview.textRatio.toFixed(2)}:1 text, ${greetingReview.linkRatio.toFixed(2)}:1 link`);
       await page.click('#chat-close');
-      const releaseSelector = isHome ? '#principles' : isRoadmap ? '#quarter-0' : isComparison ? '#options-heading' : isSales ? '#services' : 'main h1';
+      const releaseSelector = isHome ? '#philosophy' : isRoadmap ? '#quarter-0' : isComparison ? '#options-heading' : isSales ? '#products' : 'main h1';
       // Avoid the global smooth-scroll transition in the screenshot.
       await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
       await page.evaluate(selector => document.querySelector(selector).scrollIntoView({ behavior: 'instant' }), releaseSelector);
       await page.screenshot({ path: join(artifacts, `${prefix}${viewport.name}-releases.png`) });
-      for (const section of (isHome ? ['.experience', '.experience-grid', '.closing', 'footer'] : isRoadmap ? ['.roadmap-filters', '#quarter-2', '.signup', 'footer'] : isComparison ? ['#quote-heading', '.next-step', 'footer'] : isSales ? ['.section-nav', '#proof', '#intake', 'footer'] : ['footer'])) {
+      for (const section of (isHome ? ['#home-services', '#released', '#why', '#about', '#intake', 'footer'] : isRoadmap ? ['.roadmap-filters', '#quarter-2', '.signup', 'footer'] : isComparison ? ['#quote-heading', '.next-step', 'footer'] : isSales ? ['#products', '#packages', 'footer'] : ['footer'])) {
         await page.evaluate(selector => document.querySelector(selector).scrollIntoView({ behavior: 'instant' }), section);
         await page.screenshot({ path: join(artifacts, `${prefix}${viewport.name}-${section.replace(/[.#]/g, '')}.png`) });
       }

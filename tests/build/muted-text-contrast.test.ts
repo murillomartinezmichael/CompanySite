@@ -46,6 +46,28 @@ const mutedOf = (file: string, variable: string) => {
   return m![1];
 };
 
+// The chat panel stays dark in both themes, but studio.css colors its questions with the page's
+// --blue (hover) and --lime (open). Inherited from light mode those were 3:1 on the panel.
+describe('chat panel keeps its own dark colors in light mode', () => {
+  const css = read('studio/studio.css');
+  const tokens = (selector: string) => {
+    const start = css.indexOf(selector + '{');
+    expect(start, `${selector} is missing from studio.css`).toBeGreaterThanOrEqual(0);
+    const body = css.slice(start + selector.length + 1, css.indexOf('}', start));
+    return Object.fromEntries([...body.matchAll(/--([\w-]+):([^;]+)/g)].map(([, name, value]) => [name, value.trim()]));
+  };
+  const chat = tokens('#chat-widget');
+  const light = tokens(':root[data-theme=light]');
+
+  it.each(['blue', 'lime', 'fg', 'dim'])('--%s is readable on the chat panel', (name) => {
+    expect(chat[name], `#chat-widget must set --${name}, not inherit it`).toMatch(/^#[0-9a-f]{6}$/i);
+    expect(contrast(chat[name], chat.panel)).toBeGreaterThanOrEqual(AA_BODY);
+  });
+  it('the inherited light-mode colors are what fails', () => {
+    for (const name of ['blue', 'lime']) expect(contrast(light[name], chat.panel)).toBeLessThan(AA_BODY);
+  });
+});
+
 describe('muted greys clear the AA body-copy floor', () => {
   it.each(THEMES)('every %s-mode text and control pairing meets its contrast threshold', (_name, { ink, bone, clay, electric }) => {
     for (const bg of [ink.DEFAULT, ink.soft, ink.panel]) {

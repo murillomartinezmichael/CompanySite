@@ -5,7 +5,7 @@ import { join } from 'node:path';
 export async function checkIntakeDelivery(browser, origin, artifacts) {
   const evidence = [];
   const forms = [
-    { route: '/websites/', form: '#intake-form', status: '#intake-status', receipt: '/thanks',
+    { route: '/', form: '#intake-form', status: '#intake-status', receipt: '/thanks',
       fields: { name: 'Synthetic Buyer', email: 'buyer@example.invalid', businessType: 'Synthetic business', frustration: 'Synthetic inquiry that must survive a delivery failure.' } },
     { route: '/roadmap/', form: '#roadmap-signup', status: '#roadmap-status', receipt: '/roadmap/thanks',
       fields: { email: 'reader@example.invalid', topics: 'Synthetic preview updates' } },
