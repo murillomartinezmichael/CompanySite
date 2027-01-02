@@ -28,13 +28,13 @@ const EMAIL_BODY = 'Hi Michael, my project idea is…';
       </div>
       <div><h3 class="m3-eyebrow">Explore</h3>
         <a href="/services/" data-cta="footer-services" data-section="footer">Services</a>
-        <a href="/#questions" data-cta="footer-faq" data-section="footer">FAQs</a>
+        <a href="#questions" data-cta="footer-faq" data-section="footer">FAQs</a>
         <a href="/roadmaps/" data-cta="footer-roadmaps" data-section="footer">Resources</a>
       </div>
       <div><h3 class="m3-eyebrow">Get in Touch</h3>
         <a href="/contact/" data-cta="footer-inquiries" data-section="footer">Business Inquiries</a>
         <a href="/contact/#intake" data-cta="footer-email" data-section="footer" data-intent="book:project" data-em-u={emailUser} data-em-h={emailHost} data-em-sub={EMAIL_SUBJECT} data-em-body={EMAIL_BODY}>Official Email</a>
-        <a href="https://www.instagram.com/m3mm.dev/" data-cta="footer-social" data-section="footer">Instagram ↗</a>
+        <a href="https://www.instagram.com/m3mm.dev/" data-cta="footer-social" title="Instagram" data-section="footer">Social Media</a>
       </div>
     </nav>
     <div class="legal">
@@ -79,7 +79,7 @@ const EMAIL_BODY = 'Hi Michael, my project idea is…';
       ? '?subject=' + encodeURIComponent(sub) + '&body=' + encodeURIComponent(body)
       : '';
     a.href = 'mailto:' + addr + q;
-    a.textContent = addr;
+    a.title = addr;
   })();
 </script>
 <style>
