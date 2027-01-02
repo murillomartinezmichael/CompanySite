@@ -8,9 +8,8 @@ it('defers the below-fold footer logo', () => {
   const logo = footer?.match(/<img\b[^>]*>/)?.[0];
   expect(logo).toMatch(/\bloading="lazy"/);
 });
-
-it('treats the logo beside the policy library brand text as decorative', () => {
-  const intro = policies.match(/<section\b[^>]*class="page-intro\b[^"]*"[^>]*>([\s\S]*?)<h1\b/)?.[1];
-  expect(intro).toContain('M3MM · Policy library');
-  expect(intro?.match(/<img\b[^>]*>/)?.[0]).toMatch(/\balt=""/);
+it('treats the logo beside the brand name as decorative', () => {
+  const brand = policies.match(/<a\b[^>]*class="m3-brand[^"]*"[^>]*>([\s\S]*?)<\/a>/)?.[1];
+  expect(brand).toContain('M3MM');
+  expect(brand?.match(/<img\b[^>]*>/)?.[0]).toMatch(/\balt(?:=""|(?=[\s>]))/);
 });

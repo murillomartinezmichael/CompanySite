@@ -1,4 +1,5 @@
 ---
+import SectionTitle from '@/components/SectionTitle.astro';
 
 const steps = [
   {
@@ -32,69 +33,31 @@ const steps = [
 ];
 ---
 
-<section class="website-process-section py-hq-section" aria-labelledby="website-process-title">
+<section class="website-process-section m3-section" aria-labelledby="website-process-title">
   <div class="container-page">
-    <div class="reveal max-w-2xl">
-      <div class="mb-6 flex items-center gap-3">
-        <span class="hairline"></span>
-        <p class="kicker mono">How a custom site gets built</p>
-      </div>
-      <h2 id="website-process-title" class="text-display-lg">
-        <span class="highlight-yellow"><span class="fg">Four phases.</span></span> <span class="text-bone-dim">Zero surprises.</span>
-      </h2>
-      <p class="mt-6 text-lg text-bone-dim">
-        From free review to launch day—clear milestones, no hidden costs, and you own the code.
-      </p>
+    <div class="group-block">
+      <SectionTitle id="website-process-title">Four phases. Zero surprises.</SectionTitle>
+      <p class="section-subtitle">From free review to launch day—clear milestones, no hidden costs, and you own the code.</p>
     </div>
 
-    <div class="mt-14">
-      <div class="process-timeline">
-        {steps.map((step) => (
-          <div class="timeline-step reveal">
-            <div class="timeline-number mono text-clay">{step.number}</div>
-            <div class="timeline-content">
-              <h3 class="font-display text-2xl font-medium text-bone sm:text-3xl">{step.title}</h3>
-              <p class="mt-2 text-bone-dim">{step.description}</p>
-              <div class="mt-4 flex flex-wrap gap-4 text-sm">
-                <div class="timeline-meta">
-                  <span class="mono text-bone-muted">Timeframe</span>
-                  <span class="text-bone">{step.timeframe}</span>
-                </div>
-                <div class="timeline-meta">
-                  <span class="mono text-bone-muted">Deliverable</span>
-                  <span class="text-bone">{step.deliverable}</span>
-                </div>
-              </div>
-            </div>
+    <div class="mt-7">
+      {steps.map((step) => (
+        <div class="phase-card">
+          <span class="number">{Number(step.number)}</span>
+          <div>
+            <h3>{step.title}</h3>
+            <p class="mt-3 text-bone-dim">{step.description}</p>
+            <dl>
+              <div><dt>Timeframe</dt><dd>{step.timeframe}</dd></div>
+              <div><dt>Deliverable</dt><dd>{step.deliverable}</dd></div>
+            </dl>
           </div>
-        ))}
-      </div>
+        </div>
+      ))}
     </div>
 
-    <div class="mt-12 text-center">
+    <div class="mt-8 text-center">
       <a href="#intake" class="m3-button primary" data-cta="website-process-start" data-intent="book:free-review" data-section="process">Start with a free review →</a>
     </div>
   </div>
 </section>
-
-<style>
-  .timeline-step {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: clamp(.75rem, 2vw, 1.5rem);
-    align-items: start;
-  }
-  .timeline-step + .timeline-step { margin-top: 1.25rem; }
-  .timeline-number {
-    font-size: .875rem;
-    font-weight: 600;
-    padding-top: clamp(1rem, 3vw, 2rem);
-  }
-  .timeline-content {
-    background: theme('colors.ink.soft');
-    border: 1px solid theme('colors.ink.line');
-    border-radius: var(--m3-radius);
-    padding: clamp(1rem, 3vw, 2rem);
-  }
-  .timeline-meta { display: grid; gap: .25rem; }
-</style>

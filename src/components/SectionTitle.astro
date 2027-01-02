@@ -1,0 +1,6 @@
+---
+/** A section title in the blue-to-lime frame. `start` lines it up with the text beside it. */
+interface Props { id?: string; start?: boolean }
+const { id, start = false } = Astro.props;
+---
+<h2 class:list={['section-title', { start }]} id={id}><span class="frame"><span><slot /></span></span></h2>

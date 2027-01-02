@@ -7,6 +7,29 @@ Adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed — homepage and site feedback (2027-01-02)
+- Every public page shares one menu, with a dropdown for each item, and one footer.
+  The footer is links plus the legal line; contact links open the contact page.
+  Resources lists the roadmaps: all, projects and infrastructure.
+- The homepage follows the new page drawings: framed section titles, pictures in
+  "Why Choose M³MM?", How It Works, and a link under every service and project card.
+- Every public page, in English and Spanish, has the homepage look: framed section
+  titles, blue and green bordered cards, rounded buttons and the same closing panel.
+- Every page opens in dark mode until the visitor picks light. One choice now covers
+  the whole site; before, two groups of pages each kept their own.
+- The Spanish homepage has the same sections as the English one.
+- Our Approach uses the same four step names as the homepage: Discover, Plan,
+  Develop, Deliver.
+- AI Solutions moved into the services page. `/ai-solutions/` and
+  `/es/soluciones-ia/` redirect to its AI section.
+- Projects are described in everyday words, with technical details underneath, and
+  each has its own address on `/projects/`.
+- FAQs, Privacy Policy and Terms of Service have their own places on the contact
+  and policies pages.
+
+### Removed
+- The homepage inquiry form. Start buttons open the contact page.
+
 ### Fixed — delivery redirect boundary (2026-09-19)
 - Reject email/Cockpit/n8n redirects without forwarding inquiry data or credentials
   to the redirect destination. A redirect ending at a 200 login page no longer

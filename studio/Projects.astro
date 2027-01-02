@@ -1,16 +1,31 @@
 ---
 import {Image} from 'astro:assets'
 import big7 from '../src/assets/big7-live-site.jpg'
+import Experience from './Experience.astro'
+import SectionTitle from '../src/components/SectionTitle.astro'
 const {es}=Astro.props
 const t=(a:string,b:string)=>es?b:a
 ---
-<section class="work" id="work"><div class="shell section">
-<p class="kicker">{t('Selected work','Proyectos destacados')}</p>
-<div class="split introWork"><h2><a href="https://ariesoutdoorliving.com/">Aries Outdoor Living ↗</a></h2><p>{t('A homeowner can compare deck designs, see a finished pergola and request an estimate in one visit. Watch the 18-second walkthrough.','En una sola visita se pueden comparar diseños de terrazas, ver una pérgola terminada y pedir un presupuesto. Recorrido de 18 segundos.')}</p></div>
+<section class="shell section" id="work">
+<SectionTitle>{t('Client Websites','Sitios de clientes')}</SectionTitle>
+<div class="sites">
+<article class="m3-card" id="aries"><div class="introWork"><h3><a href="https://ariesoutdoorliving.com/">Aries Outdoor Living ↗</a></h3><p>{t('A homeowner can compare deck designs, see a finished pergola and request an estimate in one visit. Watch the 18-second walkthrough.','En una sola visita se pueden comparar diseños de terrazas, ver una pérgola terminada y pedir un presupuesto. Recorrido de 18 segundos.')}</p></div>
 <video controls playsinline preload="none" poster="/videos/aries-design-studio.webp" width="1440" height="900" aria-label={t('Aries website tour','Recorrido por el sitio de Aries')} src="/videos/aries-design-tour.mp4">
 <track default kind="captions" srclang={es?'es':'en'} label={es?'Español':'English'} src={es?'/aries-es.vtt':'/videos/aries-design-tour.en.vtt'}/></video>
-<div class="base"><span>{t('Client website · Released','Sitio de cliente · Publicado')}</span><a href="https://ariesoutdoorliving.com/">{t('Visit Aries','Visitar Aries')} ↗</a></div>
-<div class="split introWork"><h2><a href="https://big7construction.com/">Big 7 Construction ↗</a></h2><p>{t('Building a home and fixing a roof start with different questions. Big 7 gives each visitor a separate path and sends both kinds of requests to one team.','Construir una casa y reparar un techo requieren preguntas distintas. Big 7 ofrece un recorrido para cada caso y envía ambas solicitudes al mismo equipo.')}</p></div>
-<a href="https://big7construction.com/"><Image style="width:100%;height:auto" src={big7} alt={t('Big 7 Construction homepage','Página de inicio de Big 7 Construction')}/></a>
-<div class="base"><a href={es?'/es/servicios/web/':'/services/web/'}>{t('Website packages','Paquetes web')} →</a><a href={es?'/es/contacto/?review=1':'/contact/?review=1'}>{t('Free website review','Revisión web gratuita')} ↗</a></div>
+<div class="base"><span>{t('Client website · Released','Sitio de cliente · Publicado')}</span><a href="https://ariesoutdoorliving.com/">{t('Visit Aries','Visitar Aries')} ↗</a></div></article>
+<article class="m3-card" id="big7"><div class="introWork"><h3><a href="https://big7construction.com/">Big 7 Construction ↗</a></h3><p>{t('Building a home and fixing a roof start with different questions. Big 7 gives each visitor a separate path and sends both kinds of requests to one team.','Construir una casa y reparar un techo requieren preguntas distintas. Big 7 ofrece un recorrido para cada caso y envía ambas solicitudes al mismo equipo.')}</p></div>
+<a href="https://big7construction.com/"><Image class="shot" src={big7} alt={t('Big 7 Construction homepage','Página de inicio de Big 7 Construction')}/></a>
+<div class="base"><a href={es?'/es/servicios/web/':'/services/web/'}>{t('Website packages','Paquetes web')} →</a><a href={es?'/es/contacto/?review=1':'/contact/?review=1'}>{t('Free website review','Revisión web gratuita')} ↗</a></div></article>
 </div></section>
+<Experience es={es}/>
+<style>
+.sites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin-top:1.75rem}
+.sites article{scroll-margin-top:7rem;padding:clamp(1.1rem,1.6vw,1.9rem)}
+.introWork{flex:1;margin-bottom:1.25rem}
+.introWork p{margin:.7rem 0 0}
+.sites h3 a{display:inline-flex;align-items:center;min-height:44px}
+.sites :is(video,:global(.shot)){display:block;width:100%;height:auto;aspect-ratio:1440/900;object-fit:cover;object-position:top;border:1px solid var(--rule);border-radius:8px}
+.sites .base{padding-block:.6rem 0}
+.sites .base a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;color:var(--blue);text-decoration:underline;text-underline-offset:.3em}
+@media(max-width:900px){.sites{grid-template-columns:minmax(0,1fr)}}
+</style>

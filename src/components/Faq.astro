@@ -1,4 +1,5 @@
 ---
+import SectionTitle from '@/components/SectionTitle.astro';
 import { servedHref } from '@/lib/servedUrl';
 import { BASIC_SITE, HOSTING_PLAN } from '@/config/offers';
 interface FaqItem {
@@ -42,18 +43,12 @@ const faqs: readonly FaqItem[] = [
 ];
 ---
 
-<section id="faq" class="relative py-hq-section" aria-labelledby="faq-heading">
+<section id="faq" class="m3-section" aria-labelledby="faq-heading">
   <div class="container-page">
     <div class="grid gap-12 lg:grid-cols-[0.8fr,1.2fr] lg:gap-20">
       <div class="reveal max-w-xl">
-        <div class="mb-6 flex items-center gap-3">
-          <span class="hairline"></span>
-          <p class="kicker mono">Before the quote</p>
-        </div>
-        <h2 id="faq-heading" class="text-display-lg">
-          Straight answers. <span class="text-bone-dim">No agency fog.</span>
-        </h2>
-        <p class="mt-6 text-lg text-bone-dim">
+        <SectionTitle id="faq-heading" start>Straight answers</SectionTitle>
+        <p class="mt-5 text-lg text-bone-dim">
           The scope stays clear before money changes hands. If the free review shows
           that a smaller option fits, that is the recommendation.
         </p>

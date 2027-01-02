@@ -21,7 +21,7 @@ const silentReelVerified = createHash('sha256')
 
 const ROUTES = ['/', '/process/', '/roadmap/', '/services/web/', '/compare/website-options/',
   '/audit/', '/start/', '/start/thanks/', '/thanks/', '/resume/', '/policies/',
-  '/accessibility/', '/roadmap/thanks/', '/for/construction/', '/for/home-services/', '/for/outdoor-living/', '/for/roofing/', '/for/landscaping/', '/for/hvac/', '/services/', '/projects/', '/roadmaps/', '/about/', '/contact/', '/ai-solutions/', '/es/soluciones-ia/', '/roadmaps/infrastructure/', '/roadmaps/infrastructure/hardware/'];
+  '/accessibility/', '/roadmap/thanks/', '/for/construction/', '/for/home-services/', '/for/outdoor-living/', '/for/roofing/', '/for/landscaping/', '/for/hvac/', '/services/', '/projects/', '/roadmaps/', '/about/', '/contact/', '/es/servicios/', '/roadmaps/infrastructure/', '/roadmaps/infrastructure/hardware/'];
 const VIEWPORTS = [
   { name: 'narrow', width: 320, height: 812, deviceScaleFactor: 1, isMobile: true },
   { name: 'tablet', width: 768, height: 1024, deviceScaleFactor: 1, isMobile: true },
@@ -123,6 +123,46 @@ async function checkReadingContent(page, route) {
   if (hidden.length) throw new Error(`${route}: hidden reading content: ${hidden.join(', ')}`);
 }
 
+/** Dropdowns on a page from each build: mouse, keyboard, Escape with focus return, and the phone menu. */
+async function checkMenus(browser, origin) {
+  for (const route of ['/', '/services/']) {
+    const page = await browser.newPage();
+    await page.setRequestInterception(true);
+    page.on('request', req => req.url().startsWith(origin + '/api/') ? req.respond({ status: 204 }) : req.continue());
+    const open = () => page.$$eval('[data-nav-item]', items => items.filter(item => item.querySelector('.nav-menu').checkVisibility()).map(item => item.querySelector('.nav-top').textContent.trim()));
+    const expectOpen = async (names, step) => {
+      const actual = await open();
+      if (JSON.stringify(actual) !== JSON.stringify(names)) throw new Error(`${route} menu, ${step}: open ${JSON.stringify(actual)}, expected ${JSON.stringify(names)}`);
+    };
+    await page.setViewport({ width: 1440, height: 900 });
+    await page.goto(origin + route, { waitUntil: 'networkidle0' });
+    await expectOpen([], 'on load');
+    await page.hover('[data-nav-item]:nth-child(2) .nav-top');
+    await expectOpen(['Services'], 'mouse over Services');
+    await page.click('[data-nav-item]:nth-child(2) .nav-toggle');
+    await expectOpen(['Services'], 'click while hovering');
+    await page.mouse.move(5, 700);
+    await expectOpen([], 'mouse away');
+    await page.focus('[data-nav-item]:nth-child(3) .nav-toggle');
+    await page.keyboard.press('Enter');
+    await expectOpen(['Projects'], 'Enter on the arrow');
+    await page.keyboard.press('Tab');
+    await expectOpen(['Projects'], 'Tab into the list');
+    await page.keyboard.press('Escape');
+    await expectOpen([], 'Escape');
+    if (!await page.evaluate(() => document.activeElement.matches('[data-nav-item]:nth-child(3) .nav-toggle'))) throw new Error(`${route} menu: Escape must return focus to the arrow`);
+    await page.setViewport({ width: 375, height: 812 });
+    await page.reload({ waitUntil: 'networkidle0' });
+    await page.click('.m3-menu');
+    await page.click('[data-nav-item]:nth-child(5) .nav-toggle');
+    await expectOpen(['Contact'], 'phone menu');
+    const small = await page.$$eval('#company-navigation :is(a,button)', els => els.filter(el => el.checkVisibility() && el.getBoundingClientRect().height < 44).map(el => el.textContent.trim()));
+    if (small.length) throw new Error(`${route} phone menu: targets under 44px: ${small.join(', ')}`);
+    await page.close();
+  }
+  console.log('PASS dropdown menus: mouse, keyboard, Escape and phone');
+}
+
 const artifacts = join(ROOT, 'output', 'design-qa');
 await mkdir(artifacts, { recursive: true });
 try {
@@ -154,13 +194,14 @@ try {
       if (!(await page.$(heading))) throw new Error(`Expected ${route}, not a fallback`);
       await checkReadingContent(page, route);
       const emailLinksWork = await page.evaluate(() => {
-        const footerEmail = document.querySelector('[data-cta="footer-email"],[data-cta="home-footer-email"]');
+        const footerContact = document.querySelector('footer [data-cta="footer-contact"],footer [data-cta="home-footer-contact"]');
         const urgentEmail = document.querySelector('[data-cta="thanks-urgent-email"]');
-        return footerEmail?.getAttribute('href')?.startsWith('mailto:')
+        // The footer opens the contact page; it must never open a mail app.
+        return ['/contact/', '/es/contacto/'].includes(footerContact?.getAttribute('href')) && !document.querySelector('footer a[href^="mailto:"]')
           && (!urgentEmail || (urgentEmail.textContent.trim() === 'email me directly'
             && new URL(urgentEmail.href).searchParams.get('subject')?.startsWith('Urgent')));
       });
-      if (!emailLinksWork) throw new Error(`${route}: email hydration must preserve each link's label and destination`);
+      if (!emailLinksWork) throw new Error(`${route}: footer contact or email links lost their label or destination`);
       const firstCta = await page.evaluate(() => document.querySelector('main a[href], main button:not([disabled])')?.getAttribute('data-cta'));
       if (!firstCta) throw new Error(`${route}: first main-content action has no tracking marker`);
       // Search/filter inputs may precede the first conversion CTA. The skip
@@ -235,46 +276,55 @@ try {
       const chat = await page.evaluate((tags) => window.axe.run(document.getElementById('chat-widget'), {
         runOnly: { type: 'tag', values: tags }
       }), TAGS);
-      // Reviewed in the screenshots: axe treats the greeting's wrapped inline
-      // link as a partial overlap. Keep the raw finding, and independently
-      // measure that specific message; never suppress violations or other nodes.
-      const greetingReview = await page.evaluate(() => {
-        const message = document.querySelector('.chat-msg-assistant');
-        const viewport = document.querySelector('.chat-messages');
-        const css = getComputedStyle(message);
-        const link = getComputedStyle(message.querySelector('a'));
-        const luminance = (color) => {
-          const rgb = color.match(/[\d.]+/g).map(Number);
-          if (rgb.length === 4 && rgb[3] !== 1) return NaN;
-          return rgb.slice(0, 3).map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
-            .reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
-        };
-        const ratio = (fg, bg) => (Math.max(luminance(fg), luminance(bg)) + .05) / (Math.min(luminance(fg), luminance(bg)) + .05);
-        const m = message.getBoundingClientRect(), v = viewport.getBoundingClientRect();
-        return { textRatio: ratio(css.color, css.backgroundColor), linkRatio: ratio(link.color, css.backgroundColor),
-          unclipped: m.top >= v.top && m.bottom <= v.bottom && m.left >= v.left && m.right <= v.right };
-      });
-      const unreviewedChat = chat.incomplete.filter(finding => !(finding.id === 'color-contrast'
-        && finding.nodes.every(node => node.target.length === 1 && ['.chat-msg','#chat-review-link'].includes(node.target[0]))
-        && greetingReview.textRatio >= 4.5 && greetingReview.linkRatio >= 4.5 && greetingReview.unclipped));
+      // The panel is opaque, but axe also looks at the page behind it: when a line of wrapped text has
+      // different page content behind it than the next line, axe reports "partially overlaps" instead of
+      // a ratio. Measure exactly those elements here: solid background, nothing on top, inside the panel.
+      const overlapped = chat.incomplete.filter(finding => finding.id === 'color-contrast').flatMap(finding => finding.nodes)
+        .filter(node => node.target.length === 1 && node.any.every(check => check.data?.messageKey === 'elmPartiallyObscuring'));
+      const measured = await page.evaluate((targets) => {
+        const channels = (color) => color.match(/[\d.]+/g).map(Number);
+        const opaque = (color) => { const c = channels(color); return c.length === 3 || c[3] === 1; };
+        const luminance = (color) => channels(color).slice(0, 3).map(v => v / 255)
+          .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
+          .reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
+        const ratio = (a, b) => (Math.max(luminance(a), luminance(b)) + .05) / (Math.min(luminance(a), luminance(b)) + .05);
+        const view = document.querySelector('.chat-messages').getBoundingClientRect();
+        return targets.map(target => {
+          const element = document.querySelector(target);
+          let solid = element, painted = false;
+          while (solid && !opaque(getComputedStyle(solid).backgroundColor)) {
+            painted ||= getComputedStyle(solid).backgroundImage !== 'none';
+            solid = solid.parentElement;
+          }
+          const text = document.createRange();
+          text.selectNodeContents(element);
+          const visible = [...text.getClientRects()].every(r => r.top >= view.top && r.bottom <= view.bottom && r.left >= view.left && r.right <= view.right
+            && element.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)));
+          const color = getComputedStyle(element).color;
+          const contrast = solid && !painted && opaque(color) ? ratio(color, getComputedStyle(solid).backgroundColor) : 0;
+          return { target, contrast: Number(contrast.toFixed(2)), visible };
+        });
+      }, overlapped.map(node => node.target[0]));
+      const proven = new Set(measured.filter(item => item.visible && item.contrast >= 4.5).map(item => item.target));
+      const unreviewedChat = chat.incomplete.filter(finding => !(finding.id === 'color-contrast' && finding.nodes.every(node => proven.has(node.target[0]))));
       if (chat.violations.length || unreviewedChat.length) {
         failures += 1;
-        console.error('FAIL chat open', viewport.name, JSON.stringify([...chat.violations, ...chat.incomplete].map(v => ({ id: v.id, nodes: v.nodes.map(n => ({ target: n.target, summary: n.failureSummary })) }))));
-      } else console.log(`PASS chat open @ ${viewport.name} — 0 violations; greeting review ${greetingReview.textRatio.toFixed(2)}:1 text, ${greetingReview.linkRatio.toFixed(2)}:1 link`);
+        console.error('FAIL chat open', label, JSON.stringify([...chat.violations, ...unreviewedChat].map(v => ({ id: v.id, nodes: v.nodes.map(n => ({ target: n.target, summary: n.failureSummary })) }))), JSON.stringify(measured));
+      } else console.log(`PASS chat open ${label} — 0 violations${measured.length ? '; measured ' + measured.map(item => `${item.target} ${item.contrast}:1`).join(', ') : ''}`);
       await page.click('#chat-close');
       const releaseSelector = isHome ? '#philosophy' : isRoadmap ? '#quarter-0' : isComparison ? '#options-heading' : isSales ? '#products' : 'main h1';
       // Avoid the global smooth-scroll transition in the screenshot.
       await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
       await page.evaluate(selector => document.querySelector(selector).scrollIntoView({ behavior: 'instant' }), releaseSelector);
       await page.screenshot({ path: join(artifacts, `${prefix}${viewport.name}-releases.png`) });
-      for (const section of (isHome ? ['#home-services', '#released', '#why', '#about', '#intake', 'footer'] : isRoadmap ? ['.roadmap-filters', '#quarter-2', '.signup', 'footer'] : isComparison ? ['#quote-heading', '.next-step', 'footer'] : isSales ? ['#products', '#packages', 'footer'] : ['footer'])) {
+      for (const section of (isHome ? ['#home-services', '#released', '#why', '#how-it-works', '#about', '#start', 'footer'] : isRoadmap ? ['.roadmap-filters', '#quarter-2', '.signup', 'footer'] : isComparison ? ['#quote-heading', '.next-step', 'footer'] : isSales ? ['#products', '#packages', 'footer'] : ['footer'])) {
         await page.evaluate(selector => document.querySelector(selector).scrollIntoView({ behavior: 'instant' }), section);
         await page.screenshot({ path: join(artifacts, `${prefix}${viewport.name}-${section.replace(/[.#]/g, '')}.png`) });
       }
       evidence.push({ route, viewport, axeVersion: await page.evaluate(() => window.axe.version),
         violations: results.violations, incomplete: results.incomplete, reviewedIncomplete: reviewedIncomplete.map(v => v.id), silentVideoReview, overflow,
         skipVisible, skipWorks, focusVisible, reducedMotion, emailLinksWork,
-        consoleErrors, failedRequests, chatViolations: chat.violations, chatIncomplete: chat.incomplete, greetingReview });
+        consoleErrors, failedRequests, chatViolations: chat.violations, chatIncomplete: chat.incomplete, chatMeasured: measured });
       await page.close();
     }
   }
@@ -298,6 +348,7 @@ try {
   }
   console.log('PASS keyboard skip, focus outline, reduced motion, and mobile navigation without JavaScript');
   await noScript.close();
+  await checkMenus(browser, origin);
   evidence.push(...await checkIntakeDelivery(browser, origin, artifacts));
 } finally {
   await browser.close();

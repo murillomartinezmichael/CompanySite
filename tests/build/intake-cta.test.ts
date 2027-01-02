@@ -6,7 +6,7 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const read = (p: string) => readFileSync(root + p, 'utf8');
 
 // CONVERSION_STANDARDS.md § 1 — no dead-end CTAs.
-// Only `/` and `/audit` render <Intake>. If Header or Footer emit a bare
+// The homepage links to the contact page; `/audit` and the landing pages render <Intake>. If Header or Footer emit a bare
 // `#intake` href on any other page, the click scrolls to the top and the
 // promise ("Free review") silently breaks. Header + Footer now accept a
 // `path` prop and cross-navigate to `/audit#intake` on pages without the
@@ -19,7 +19,7 @@ describe('Header + Footer thread `path` so intake CTAs never dead-end', () => {
     expect(src).toMatch(/<section id="intake" class="[^"]*\boverflow-hidden\b/);
   });
 
-  it('Header uses a real Contact destination rather than a missing intake fragment',()=>{expect(read('src/components/Header.astro')).toContain("['/contact','Contact']");expect(read('src/pages/contact.astro')).toContain('<Intake');});
+  it('Header uses a real Contact destination rather than a missing intake fragment',()=>{const nav=read('dist/thanks/index.html').match(/<nav[^>]*id="company-navigation"[\s\S]*?<\/nav>/)?.[0];expect(nav).toContain('href="/contact/"');expect(nav).not.toMatch(/href="#/);expect(read('src/pages/contact.astro')).toContain('<Intake');});
 
   it('Footer derives an intakeHref from the current path', () => {
     for (const [page, href] of [['compare/website-options', '#intake'], ['thanks', '/audit/#intake']]) {
@@ -88,10 +88,12 @@ describe('Header + Footer thread `path` so intake CTAs never dead-end', () => {
     // visitor directly in the form.
     const src = read('src/layouts/Layout.astro');
     const pages = src.match(/const\s+hasIntakeOnPage\s*=([^;]+);/)?.[1] ?? '';
-    for (const p of ['/', '/contact', '/compare/website-options', '/audit', '/start']) {
+    for (const p of ['/contact', '/compare/website-options', '/audit', '/start']) {
       expect(pages, p).toMatch(new RegExp(`path\\s*===\\s*['"]${p.replace('/', '\\/')}['"]`));
     }
     expect(pages).toMatch(/path\.startsWith\(['"]\/for\/['"]\)/);
+    // The homepage has no form, so its floating button must leave for one.
+    expect(pages).not.toMatch(/path\s*===\s*['"]\/['"]/);
     expect(src).toMatch(/const\s+stickyIntakeHref\s*=\s*hasIntakeOnPage\s*\?\s*['"]#intake['"]\s*:\s*['"]\/audit\/#intake['"]/);
     // The sticky anchor now uses the derived href — the literal bare
     // `/audit` fallback shape must be gone.
@@ -129,18 +131,17 @@ describe('Studio routes visitors to one inquiry form per language', () => {
     const dest='/'+prefix+contact+'/'
     const review='/'+prefix+audit+'/'
     if (!prefix) {
-      it('offers one English home inquiry form and links to full contact', () => {
-        expect(home.match(/<form[^>]*action="\/api\/lead"/g)).toHaveLength(1)
-        expect(home).toContain('id="intake"')
-        for (const [cta, href] of [['home-start','#intake'],['home-footer-contact','#intake'],['home-contact',dest]]) {
+      it('keeps the form off the English home and sends each start link to the contact page', () => {
+        expect(home).not.toContain('action="/api/lead"')
+        for (const [cta, href] of [['home-start',dest],['home-contact',dest],['home-footer-contact',dest],['sticky-mobile','/audit/#intake']]) {
           const anchor = home.match(new RegExp('<a[^>]*data-cta="'+cta+'"[^>]*>'))?.[0]
-          expect(anchor).toContain('href="'+href+'"')
+          expect(anchor, cta).toContain('href="'+href+'"')
         }
       })
     } else it('keeps forms and prices off '+prefix+'home and links directly to contact',()=>{
       expect(home).not.toContain('action="/api/lead"')
       expect(home.split('<main')[1].split('</main>')[0]).not.toContain('$500')
-      for(const cta of ['home-contact','footer-intake']){
+      for(const cta of ['home-start','home-contact']){
         expect(home.match(new RegExp('<a[^>]*data-cta="'+cta+'"[^>]*>'))?.[0]).toContain('href="'+dest+'"')
       }
     })
@@ -165,11 +166,11 @@ describe('Studio routes visitors to one inquiry form per language', () => {
 describe('chat widget review link follows the page', () => {
   const link = (page: string) => read(page).match(/<a[^>]*data-cta="chat-widget-review-link"[^>]*>/)?.[0] ?? '';
   it('jumps to the on-page form where there is one', () => {
-    for (const page of ['dist/index.html', 'dist/audit/index.html', 'dist/start/index.html', 'dist/for/roofing/index.html'])
+    for (const page of ['dist/audit/index.html', 'dist/start/index.html', 'dist/for/roofing/index.html'])
       expect(link(page), page).toContain('href="#intake"');
   });
   it('goes to /audit#intake elsewhere', () => {
-    for (const page of ['dist/contact/index.html','dist/services/index.html', 'dist/about/index.html'])
+    for (const page of ['dist/index.html', 'dist/contact/index.html','dist/services/index.html', 'dist/about/index.html'])
       expect(link(page), page).toContain('href="/audit/#intake"');
   });
 });

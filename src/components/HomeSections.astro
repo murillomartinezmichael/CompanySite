@@ -1,0 +1,255 @@
+---
+import KineticTrack from '@/components/KineticTrack.astro';
+import HomeArt from '@/components/HomeArt.astro';
+import SectionTitle from '@/components/SectionTitle.astro';
+import { EXPERIENCE } from '@/config/experience';
+
+/** The homepage, in English on / and in Spanish on /es/. Shared looks live in src/styles/house.css. */
+interface Props { es?: boolean }
+const { es = false } = Astro.props;
+const j = es ? 1 : 0;
+const t = (en: string, sp: string) => (es ? sp : en);
+const to = es
+  ? { services: '/es/servicios/', projects: '/es/proyectos/', about: '/es/nosotros/', contact: '/es/contacto/' }
+  : { services: '/services/', projects: '/projects/', about: '/about/', contact: '/contact/' };
+
+const philosophy = [
+  { art: 'modernize', name: ['Modernize', 'Modernizar'], text: ['Transform outdated processes into modern digital solutions.', 'Transforma procesos anticuados en soluciones digitales modernas.'] },
+  { art: 'mobilize', name: ['Mobilize', 'Movilizar'], text: ['Connect people, technology, and information more effectively.', 'Conecta mejor a las personas, la tecnología y la información.'] },
+  { art: 'multiply', name: ['Multiply', 'Multiplicar'], text: ['Create room for productivity, efficiency, and growth.', 'Abre espacio para la productividad, la eficiencia y el crecimiento.'] },
+];
+const services = [
+  { art: 'web', name: ['Website Development', 'Desarrollo web'], text: ['Modern, responsive websites built for your business.', 'Sitios web modernos y adaptables, creados para tu negocio.'], hash: '#service-3' },
+  { art: 'software', name: ['Custom Software Development', 'Software a medida'], text: ['Tailored software solutions designed around your needs.', 'Soluciones de software diseñadas según tus necesidades.'], hash: '#service-0' },
+  { art: 'ai', name: ['AI & Business Automation', 'IA y automatización'], text: ['We set up assistants, skills, hooks, resources and agents in the tools you already use.', 'Configuramos asistentes, habilidades, hooks, recursos y agentes en las herramientas que ya usas.'], hash: '#ai' },
+  { art: 'systems', name: ['Engineering & Infrastructure', 'Ingeniería e infraestructura'], text: ['Reliable systems, testing, and technical solutions.', 'Sistemas fiables, pruebas y soluciones técnicas.'], hash: '#service-4' },
+];
+const why = [
+  { art: 'practical', name: ['Practical Solutions', 'Soluciones prácticas'], text: ['Solutions focused on real business challenges.', 'Soluciones centradas en los retos reales de tu negocio.'] },
+  { art: 'engineering', name: ['Engineering Experience', 'Experiencia en ingeniería'], text: ['Technical knowledge built around reliable systems.', 'Conocimiento técnico basado en sistemas fiables.'] },
+  { art: 'connected', name: ['Connected Technology', 'Tecnología conectada'], text: ['Integrated tools and systems that work together.', 'Herramientas y sistemas integrados que trabajan juntos.'] },
+  { art: 'human', name: ['Human-Centered', 'Centrado en las personas'], text: ['Technology designed around people and their needs.', 'Tecnología diseñada para las personas y sus necesidades.'] },
+];
+const steps = [
+  { name: ['Discover', 'Descubrir'], text: ['Understand your needs', 'Entender tus necesidades'] },
+  { name: ['Plan', 'Planificar'], text: ['Define the right solution', 'Definir la solución adecuada'] },
+  { name: ['Develop', 'Desarrollar'], text: ['Build and test', 'Crear y probar'] },
+  { name: ['Deliver', 'Entregar'], text: ['Launch and improve', 'Lanzar y mejorar'] },
+];
+const featured = EXPERIENCE.filter(item => item.art);
+---
+<div class="home">
+<div class="stage">
+<section class="m3-hero home-hero container-page" aria-labelledby="home-title">
+  <div class="hero-content">
+    <p class="tag">{t('Technology & Engineering', 'Tecnología e ingeniería')}</p>
+    <h1 id="home-title">{t('What if it', '¿Y si fuera')}<br/><span>{t('could be built?', 'posible crearlo?')}</span></h1>
+    <p class="m3-lede">{t('M³MM develops websites, custom software, AI-powered systems, and automation solutions that help businesses modernize, improve operations, and grow.', 'M³MM desarrolla sitios web, software a medida, sistemas con IA y automatizaciones que ayudan a las empresas a modernizarse, mejorar sus operaciones y crecer.')}</p>
+    <div class="m3-actions">
+      <a class="m3-button primary" href={to.contact} data-cta="home-start" data-intent="book:project" data-section="hero">{t('Start a Project', 'Inicia un proyecto')} <HomeArt name="arrow" /></a>
+      <a class="m3-button" href={to.projects} data-cta="hq-released" data-section="hero">{t('Explore our Work', 'Explora nuestro trabajo')} <span class="target" aria-hidden="true"></span></a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <KineticTrack />
+  </div>
+</section>
+</div>
+
+<section class="m3-section container-page group-block" id="philosophy" aria-labelledby="philosophy-title">
+  <SectionTitle id="philosophy-title">{t('Our Philosophy', 'Nuestra filosofía')}</SectionTitle>
+  <p class="motto">{t('Modernize. Mobilize. Multiply.', 'Modernizar. Movilizar. Multiplicar.')}</p>
+  <div class="tiles three">
+    {philosophy.map(item => <article class="m3-card"><HomeArt name={item.art} /><h3>{item.name[j]}</h3><p>{item.text[j]}</p></article>)}
+  </div>
+</section>
+
+<section class="m3-section container-page group-block" id="home-services" aria-labelledby="services-title">
+  <SectionTitle id="services-title">{t('Our Services', 'Nuestros servicios')}</SectionTitle>
+  <p class="section-subtitle">{t('Technology solutions designed around your business.', 'Soluciones tecnológicas diseñadas para tu negocio.')}</p>
+  <div class="tiles">
+    {services.map((item, n) => (
+      <article class="m3-card"><HomeArt name={item.art} /><h3>{item.name[j]}</h3><p>{item.text[j]}</p>
+        <a class="m3-link" href={to.services + item.hash} aria-label={`${t('Learn more about', 'Más información sobre')} ${item.name[j]}`} data-cta={`home-service-${n + 1}`} data-section="services">{t('Learn more', 'Más información')} →</a>
+      </article>
+    ))}
+  </div>
+  <a class="m3-button more" href={to.services} data-cta="home-all-services" data-section="services">{t('See All Services', 'Ver todos los servicios')} <HomeArt name="arrow" /></a>
+</section>
+
+<section class="m3-section container-page group-block" id="released" aria-labelledby="projects-title">
+  <SectionTitle id="projects-title">{t('Featured Projects', 'Proyectos destacados')}</SectionTitle>
+  <p class="section-subtitle">{t('Everyday problems, and the work that solved them.', 'Problemas cotidianos y el trabajo que los resolvió.')}</p>
+  <div class="tiles three projects">
+    <article class="m3-card">
+      <img class="picture" src="/videos/aries-design-small.webp" width="960" height="600" alt={t('Aries Outdoor Living homepage', 'Página de inicio de Aries Outdoor Living')} loading="lazy" decoding="async" />
+      <div class="project-copy">
+        <h3>Aries Outdoor Living</h3>
+        <p class="kind">{t('Client website', 'Sitio de cliente')}</p>
+        <p class="question">{t('Can customers see your work online?', '¿Tus clientes pueden ver tu trabajo en línea?')}</p>
+        <p>{t('Homeowners can compare deck designs, see a finished pergola and ask for an estimate in one visit.', 'En una sola visita se pueden comparar diseños de terrazas, ver una pérgola terminada y pedir un presupuesto.')}</p>
+        <details><summary>{t('Technical details', 'Detalles técnicos')}<span class="sr-only"> · Aries Outdoor Living</span></summary><p>{t('Rebuilt on Astro and Cloudflare and released in December 2026, with gallery, reviews, design studio, service-area and contact pages.', 'Reconstruido con Astro y Cloudflare y publicado en diciembre de 2026, con galería, reseñas, estudio de diseño, zonas de servicio y contacto.')}</p></details>
+        <div class="links">
+          <a class="m3-link" href={to.projects + '#aries'} aria-label={t('See this project: Aries Outdoor Living', 'Ver este proyecto: Aries Outdoor Living')} data-cta="home-project-aries" data-section="projects">{t('See this project', 'Ver este proyecto')} →</a>
+          <a class="m3-link" href="https://ariesoutdoorliving.com/" target="_blank" rel="noopener" aria-label={t('Visit website: Aries Outdoor Living', 'Visitar el sitio: Aries Outdoor Living')} data-cta="home-visit-aries" data-section="projects">{t('Visit website', 'Visitar el sitio')} ↗</a>
+        </div>
+      </div>
+    </article>
+    {featured.map(item => (
+      <article class="m3-card">
+        <div class="picture"><HomeArt name={item.art!} /></div>
+        <div class="project-copy">
+          <h3>{item.name[j]}</h3>
+          <p class="kind">{t('Engineering experience', 'Experiencia en ingeniería')}</p>
+          <p class="question">{item.question[j]}</p>
+          <p>{item.plain[j]}</p>
+          <details><summary>{t('Technical details', 'Detalles técnicos')}<span class="sr-only"> · {item.name[j]}</span></summary><p>{item.detail[j]}</p></details>
+          <div class="links"><a class="m3-link" href={`${to.projects}#${item.id}`} aria-label={`${t('See this project', 'Ver este proyecto')}: ${item.name[j]}`} data-cta={`home-project-${item.id}`} data-section="projects">{t('See this project', 'Ver este proyecto')} →</a></div>
+        </div>
+      </article>
+    ))}
+  </div>
+  <a class="m3-button more" href={to.projects} data-cta="home-all-projects" data-section="projects">{t('View All Projects', 'Ver todos los proyectos')} <HomeArt name="arrow" /></a>
+</section>
+
+<section class="container-page group-block frame panel-frame" id="why" aria-labelledby="why-title">
+  <div class="why">
+  <SectionTitle id="why-title">{t('Why Choose M³MM?', '¿Por qué elegir M³MM?')}</SectionTitle>
+  <p class="section-subtitle">{t('More than technology. A better way to work.', 'Más que tecnología. Una mejor forma de trabajar.')}</p>
+  <div class="tiles plain">
+    {why.map(item => <article><HomeArt name={item.art} /><h3>{item.name[j]}</h3><p>{item.text[j]}</p></article>)}
+  </div>
+  </div>
+</section>
+
+<section class="m3-section container-page group-block" id="how-it-works" aria-labelledby="how-title">
+  <SectionTitle id="how-title">{t('How It Works', 'Cómo funciona')}</SectionTitle>
+  <p class="motto">{t('From your idea to a working solution', 'De tu idea a una solución que funciona')}</p>
+  <ol class="steps" role="list">
+    {steps.map((step, n) => <li><span class="number">{n + 1}</span><h3>{step.name[j]}</h3><p>{step.text[j]}</p></li>)}
+  </ol>
+  <a class="m3-button more" href="/process/" data-cta="home-process" data-section="process">{t('See Our Approach', 'Cómo trabajamos (EN)')} <HomeArt name="arrow" /></a>
+</section>
+
+<section class="container-page frame panel-frame" id="about" aria-labelledby="about-title">
+  <div class="about">
+  <div class="about-copy">
+    <SectionTitle id="about-title" start>{t('About M³MM', 'Sobre M³MM')}</SectionTitle>
+    <p class="lead">{t('Independent thinking. Engineering-driven solutions.', 'Pensamiento independiente. Soluciones de ingeniería.')}</p>
+    <p>{t('M³MM is an independent engineering studio focused on building practical digital solutions for businesses and individuals.', 'M³MM es un estudio de ingeniería independiente que crea soluciones digitales prácticas para empresas y particulares.')}</p>
+    <p>{t('By combining software engineering, modern technology, and problem-solving, M³MM aims to help turn ideas into useful solutions.', 'M³MM combina ingeniería de software, tecnología moderna y resolución de problemas para convertir ideas en soluciones útiles.')}</p>
+    <a class="m3-button" href={to.about} aria-label={t('Learn more about M³MM', 'Más información sobre M³MM')} data-cta="home-about" data-section="about">{t('Learn More', 'Más información')} <HomeArt name="arrow" /></a>
+  </div>
+  <div class="about-art"><KineticTrack gradientId="about-ink" /></div>
+  </div>
+</section>
+
+<section class="container-page frame panel-frame" id="start" aria-labelledby="start-title">
+  <div class="call start-project">
+  <div>
+    <h2 id="start-title">{t('Have an idea? Let’s make it work.', '¿Tienes una idea? Hagámosla realidad.')}</h2>
+    <p>{t('Whether you need a professional website, custom software, or a smarter way to manage your business, let’s talk.', 'Si necesitas un sitio web profesional, software a medida o una forma más inteligente de gestionar tu negocio, hablemos.')}</p>
+  </div>
+  <a class="m3-button primary" href={to.contact} data-cta="home-contact" data-intent="book:project" data-section="closing">{t('Start Your Project', 'Inicia tu proyecto')} <HomeArt name="arrow" /></a>
+  </div>
+</section>
+</div>
+
+<style>
+  /* Hero */
+  .stage { position: relative; isolation: isolate; overflow: clip; background: var(--stage); }
+  .stage .home-hero { padding-block: 0; gap: 1.5vw; }
+  .hero-content { position: relative; z-index: 1; padding-block: clamp(2rem, 3vw, 4rem); }
+  .home-hero h1 { margin-block: 1.5rem 0; font-size: clamp(2.65rem, 5.9vw, 6.75rem); font-weight: 600; letter-spacing: -.07em; line-height: .97; text-wrap: initial; }
+  .home-hero h1 span { color: rgb(var(--clay)); }
+  .home-hero .m3-lede { max-width: 50ch; font-size: 1.125rem; }
+  .hero-visual { position: relative; width: min(100%, 43rem); justify-self: center; }
+  .hero-visual::before { content: ""; position: absolute; inset: -6% -15%; z-index: -1; background: radial-gradient(ellipse at 58% 40%, rgb(var(--electric) / .32), transparent 56%), radial-gradient(ellipse at 38% 70%, rgb(var(--clay) / .16), transparent 46%); }
+
+  .target { width: .9rem; height: .9rem; border: 2px solid currentColor; border-radius: 50%; background: radial-gradient(currentColor 0 .17rem, transparent .2rem); }
+
+  /* Cards */
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; margin-block: 1.75rem 0; text-align: left; }
+  .tiles.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tiles article { display: flex; flex-direction: column; gap: .9rem; min-width: 0; }
+  .tiles article :is(h3, p) { margin: 0; }
+  .tiles h3 { font-size: clamp(1.25rem, 1.6vw, 1.55rem); letter-spacing: -.035em; overflow-wrap: anywhere; }
+  .tiles > article.m3-card { padding: clamp(1.1rem, 1.6vw, 1.9rem); }
+  #philosophy .tiles > article:nth-child(2) { border-color: var(--orchid); }
+  #philosophy .tiles > article:nth-child(3) { border-color: rgb(var(--clay)); }
+  .tiles article > :global(.icon) { color: rgb(var(--electric)); }
+  .tiles article:nth-child(even) > :global(.icon), #philosophy article:nth-child(3) > :global(.icon) { color: rgb(var(--clay)); }
+  #philosophy article:nth-child(2) > :global(.icon) { color: rgb(var(--bone)); }
+  .tiles .m3-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; }
+  .more { margin: 2rem auto 0; }
+
+  /* Featured projects: picture on top, plain words first, technical notes folded away */
+  .projects > article.m3-card { padding: 0; gap: 0; overflow: hidden; }
+  .picture { flex: none; width: 100%; min-height: 0; aspect-ratio: 2 / 1; overflow: hidden; object-fit: cover; object-position: top; border-bottom: 2px solid rgb(var(--ink-outline) / .6); background: rgb(var(--ink)); }
+  div.picture { display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; padding: 1rem; }
+  div.picture > :global(svg) { height: 100%; }
+  .project-copy { display: flex; flex: 1; flex-direction: column; gap: .7rem; padding: clamp(1.1rem, 1.5vw, 1.75rem); }
+  .kind { font-size: .9rem; color: rgb(var(--bone-muted)); }
+  .question { font-weight: 600; font-size: 1.08rem; line-height: 1.35; color: rgb(var(--bone)); }
+  .projects details { border-block: 1px solid rgb(var(--ink-outline) / .45); }
+  .projects summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-weight: 500; font-size: .95rem; color: rgb(var(--electric)); cursor: pointer; list-style: none; }
+  .projects summary::-webkit-details-marker { display: none; }
+  .projects summary::after { content: "+"; font-size: 1.25rem; }
+  .projects details[open] summary::after { content: "−"; }
+  .projects summary:hover { text-decoration: underline; text-underline-offset: .25em; }
+  .projects details p { padding-bottom: .9rem; font-size: .95rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: auto; }
+
+  /* Why choose: one large outlined panel, pictures instead of numbers */
+  #why { --line: 3px; margin-block: .5rem 0; }
+  .why { padding: clamp(1.75rem, 4vw, 4rem) clamp(1.25rem, 4vw, 4.5rem); }
+  .tiles.plain { gap: 2rem clamp(1.25rem, 3vw, 3rem); text-align: center; }
+  .tiles.plain article { align-items: center; }
+  .tiles.plain h3 { overflow-wrap: normal; }
+  .tiles.plain p { color: rgb(var(--bone-dim)); }
+
+  /* How it works: numbered because the order matters */
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 2.25rem 0 0; padding: 0; list-style: none; }
+  .steps li { position: relative; padding-inline: 1rem; }
+  .steps h3 { font-size: clamp(1.3rem, 1.7vw, 1.7rem); letter-spacing: -.03em; }
+  .steps p { margin-top: .4rem; color: rgb(var(--bone-dim)); }
+  .steps li:not(:last-child)::before { content: ""; position: absolute; top: 2.6rem; left: calc(50% + 3.5rem); width: calc(100% - 7rem); height: 2px; background: rgb(var(--bone)); }
+  .steps li:not(:last-child)::after { content: ""; position: absolute; top: calc(2.6rem - .3rem); left: calc(150% - 3.5rem - .65rem); width: .65rem; height: .65rem; border: solid rgb(var(--bone)); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+
+  /* About and the closing call */
+  .about { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 2rem; overflow: hidden; padding: clamp(1.75rem, 4vw, 4rem); }
+  .about-copy { display: grid; justify-items: start; gap: 1.1rem; max-width: 42rem; }
+  .about-copy .section-title { width: 100%; margin: 0; }
+  .about-copy p { margin: 0; color: rgb(var(--bone-dim)); }
+  .about-copy .lead { font-weight: 600; font-size: 1.15rem; color: rgb(var(--bone)); }
+  .about-copy .m3-button { margin-top: .6rem; }
+  .about-art { width: min(100%, 30rem); justify-self: center; }
+  .start-project { flex-wrap: nowrap; }
+  #start { margin-top: 1.75rem; }
+  .start-project p { max-width: 44rem; margin-top: .9rem; color: rgb(var(--bone-dim)); }
+  .start-project .m3-button { flex: none; min-height: 3.5rem; font-size: 1.1rem; }
+
+  @media (min-width: 761px) { .stage .home-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  @media (max-width: 1100px) { .tiles, .tiles.three.projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .stage .home-hero { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .hero-content { padding: 2rem 0 0; }
+    .hero-visual { width: min(90%, 22rem); }
+    .home-hero h1 { font-size: clamp(2.3rem, 11.6vw, 4.6rem); }
+    .home-hero .m3-lede { margin-top: 1rem; font-size: 1rem; }
+    .home-hero .m3-actions { display: flex; flex-wrap: wrap; margin-top: 1.5rem; }
+    .home-hero .m3-actions a { width: auto; }
+    .tiles, .tiles.three, .tiles.three.projects { grid-template-columns: minmax(0, 1fr); }
+    .why .section-title::before, .why .section-title::after { content: none; }
+    .about { grid-template-columns: minmax(0, 1fr); }
+    .about-art { width: min(85%, 18rem); }
+    .start-project { flex-direction: column; align-items: flex-start; }
+    .steps { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; max-width: 22rem; margin-inline: auto; text-align: left; }
+    .steps li { display: grid; grid-template-columns: 4rem 1fr; column-gap: 1.1rem; padding: 0; }
+    .steps .number { grid-row: span 2; width: 4rem; height: 4rem; margin: 0; font-size: 1.9rem; }
+    .steps h3 { align-self: end; }
+    .steps p { margin-top: .1rem; }
+    .steps li:not(:last-child)::before { top: 4.3rem; left: 2rem; width: 2px; height: calc(100% - 3.1rem); }
+    .steps li:not(:last-child)::after { content: none; }
+  }
+</style>

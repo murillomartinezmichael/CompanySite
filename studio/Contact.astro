@@ -1,4 +1,5 @@
 ---
+import SectionTitle from '../src/components/SectionTitle.astro'
 import {plans,terms} from './pricing'
 import {capabilities,questions} from './data'
 const {es,review}=Astro.props
@@ -22,21 +23,26 @@ const t=(a:string,b:string)=>es?b:a
 <input type="hidden" name="source" value="contact-page"/>
 <input type="text" name="company_website" tabindex="-1" hidden autocomplete="off"/>
 <p>{t('Please leave out passwords, payment details and confidential information.','No incluyas contraseñas, datos de pago ni información confidencial.')}</p>
-<button type="submit" class="solid" disabled>{t('Send inquiry','Enviar consulta')} ↗</button>
+<button type="submit" class="m3-button primary" disabled>{t('Send inquiry','Enviar consulta')} ↗</button>
 <p role="status"></p>
 </form>
 <div class="faq">
-<p class="kicker">{t('Budget','Presupuesto')}</p>
-<h2>{t('Packages & pricing','Paquetes y precios')}</h2>
+<SectionTitle start>{t('Packages & pricing','Paquetes y precios')}</SectionTitle>
 <p>{terms(es)}</p>
 {capabilities.map((service,n)=><details name="price-guide"><summary>{service[es?1:0]}</summary>
 {plans(n,es).map((plan,k)=><button class="pick" type="button" data-plan={k} data-area={n}><strong>{plan.name}</strong><small>{plan.price} ↗</small><span>{plan.scope}</span></button>)}
 </details>)}
-<p class="kicker more">{t('FAQ','Preguntas y respuestas')}</p><h2>{t('Common questions','Preguntas frecuentes')}</h2>
-{questions.slice(1).map(q=><details><summary>{q[es?1:0]}</summary><p>{q[es?3:2]}</p></details>)}</div>
+</div>
+</section>
+<section class="shell section questions" id="faq" aria-labelledby="faq-title">
+<SectionTitle id="faq-title">{t('FAQs','Preguntas frecuentes')}</SectionTitle>
+<div class="faq">
+{questions.map(q=><details><summary>{q[es?1:0]}</summary><p>{q[es?3:2]}</p></details>)}</div>
 </section>
 <style>
-.more{margin-top:3rem}
+.questions{padding-top:0}
+.questions .faq{max-width:62rem;margin:1.5rem auto 0}
+.questions .faq details:first-child{border-top:0}
 .pick{display:grid;text-align:left;width:100%;gap:.4rem;padding:1rem;border-left:2px solid var(--rule);margin-bottom:.65rem;background:var(--bg)}
 .pick:hover,.pick:focus-visible{border-color:var(--lime)}
 .pick span{color:var(--dim);line-height:1.5}
