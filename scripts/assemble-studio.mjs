@@ -16,6 +16,8 @@ await cp(join(studio,'_astro'),join(base,'_astro'),{recursive:true})
 const urls=[...(await read('studio-dist/sitemap.xml')).matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 for(const url of urls){
  const {pathname}=new URL(url)
+ // Keep the English homepage from src/pages/index.astro.
+ if(pathname==='/') continue
  if(/^\/(workspace|investors|api|_astro|functions)(\/|$)/.test(pathname))throw Error('Reserved route '+pathname)
  const path=join(pathname,'index.html')
  let html=await read(join(studio,path))

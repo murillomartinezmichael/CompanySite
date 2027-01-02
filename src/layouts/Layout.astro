@@ -56,7 +56,7 @@ const stickyIntakeHref = hasIntakeOnPage ? '#intake' : '/audit/#intake';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme={path === '/' ? 'dark' : undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -65,7 +65,7 @@ const stickyIntakeHref = hasIntakeOnPage ? '#intake' : '/audit/#intake';
     <meta name="color-scheme" content="dark light" />
     <script is:inline>
       // Before first paint: apply a saved light/dark choice so the page never
-      // flashes the other theme. No saved choice = follow the OS setting.
+      // flashes the other theme. Without a saved choice, home starts dark and other pages follow the OS.
       try {
         var saved = localStorage.getItem('m3mm-theme');
         if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;

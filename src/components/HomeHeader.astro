@@ -1,0 +1,62 @@
+---
+import { servedHref } from '@/lib/servedUrl';
+interface Props {minimal?:boolean;path?:string;}
+const {path='/'}=Astro.props;
+const links=[['/','Home'],['/services','Services'],['/ai-solutions','AI Solutions'],['/projects','Projects'],['/about','About'],['/contact','Contact']];
+const active=(href:string)=>href==='/'?path==='/':href==='/services'?['/compare/website-options','/start'].includes(path)||path.startsWith('/for/')||path.startsWith('/services'):href==='/roadmaps'?path.startsWith('/roadmap'):path.startsWith(href);
+---
+<header class="hub-header m3-header"><div class="container-page m3-header-inner">
+<a class="m3-brand" href="/" aria-label="M3MM Modernize. Mobilize. Multiply. Home" data-cta="logo" data-section="header"><img src="/official-logo-192.png" width="44" height="44" alt="" decoding="async"/><span>M3MM <small>Modernize. Mobilize. Multiply.</small></span></a>
+<nav id="company-navigation" aria-label="Primary">{links.map(([href,label])=><a href={servedHref(href)} aria-current={path===href?'page':undefined} data-active-section={active(href)?'':undefined} data-intent={href==='/audit'?'book:free-review':undefined} data-cta={'nav-'+label.toLowerCase().replace(' ','-')} data-section="header">{label}</a>)}</nav>
+<div class="m3-header-controls"><a class="language" href="/es/?lang=es" lang="es" hreflang="es" aria-label="Cambiar a español" title="Español" data-cta="home-language" data-section="header">ES</a><button class="theme-toggle" type="button" data-theme-toggle data-cta="header-theme-toggle" data-section="header" aria-label="Switch to light mode"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
+</div></header>
+<script>
+  // Light/dark toggle. The saved choice is applied before paint in Layout.astro;
+  // this only flips it and keeps the label honest about what a click will do.
+  const root = document.documentElement;
+  const osLight = matchMedia('(prefers-color-scheme: light)');
+  const current = () => root.dataset.theme ?? (osLight.matches ? 'light' : 'dark');
+  const sync = () => {
+    const next = current() === 'light' ? 'dark' : 'light';
+    for (const button of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
+      button.setAttribute('aria-label', `Switch to ${next} mode`);
+      button.title = `Switch to ${next} mode`;
+    }
+  };
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
+    button.addEventListener('click', () => {
+      const next = current() === 'light' ? 'dark' : 'light';
+      root.dataset.theme = next;
+      try { localStorage.setItem('m3mm-theme', next); } catch {}
+      sync();
+      window.dispatchEvent(new CustomEvent('m3mm:themechange'));
+    });
+  }
+  osLight.addEventListener('change', () => { sync(); window.dispatchEvent(new CustomEvent('m3mm:themechange')); });
+  // A bfcache-restored page or another open tab must pick up a choice saved
+  // elsewhere, or it shows the old theme and a toggle label that lies.
+  const applySaved = () => {
+    let saved: string | null = null;
+    try { saved = localStorage.getItem('m3mm-theme'); } catch {}
+    if ((saved !== 'light' && saved !== 'dark') || root.dataset.theme === saved) return;
+    root.dataset.theme = saved;
+    sync();
+    window.dispatchEvent(new CustomEvent('m3mm:themechange'));
+  };
+  window.addEventListener('pageshow', (e) => { if ((e as PageTransitionEvent).persisted) applySaved(); });
+  window.addEventListener('storage', (e) => { if ((e as StorageEvent).key === 'm3mm-theme') applySaved(); });
+  sync();
+
+</script>
+<style>
+.m3-header{position:sticky;top:0;z-index:40;background:rgb(var(--ink)/.97);border-bottom:1px solid rgb(var(--ink-line))}.m3-header-inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:80px;padding-block:.8rem}.m3-brand{display:flex;gap:.7rem;align-items:center;flex-shrink:0}.m3-brand img{width:44px;height:44px;object-fit:contain}.m3-brand span{font:600 1.3rem/1.2 'Space Grotesk',sans-serif}.m3-brand small{display:block;font:400 .625rem/1.5 Inter,sans-serif;color:rgb(var(--bone-muted));margin-top:.3rem;letter-spacing:.01em}nav{display:flex;align-items:center;gap:1.5rem}nav a{display:flex;min-height:44px;align-items:center;font-size:.875rem;color:rgb(var(--bone-dim));border-bottom:2px solid transparent}nav a[data-active-section]{color:rgb(var(--bone));border-color:rgb(var(--electric))}nav a:hover{color:rgb(var(--electric))}.m3-header-controls{display:flex;gap:.6rem}.theme-toggle{height:44px;min-width:44px;display:grid;place-items:center;border:1px solid rgb(var(--ink-outline));border-radius:8px;color:rgb(var(--bone))}
+@media(max-width:1000px){
+ .m3-header-inner{flex-wrap:wrap;gap:.4rem;padding-block:.5rem}
+ nav{order:3;width:100%;display:flex;justify-content:space-between;gap:.25rem;flex-wrap:wrap}
+ nav a{font-size:clamp(.75rem,3.45vw,.96rem);padding:.65rem 0}
+}
+@media(max-width:400px){.m3-brand small{display:none}}
+@media(max-width:480px){nav{display:grid;grid-template-columns:repeat(3,1fr)}nav a{justify-content:center;white-space:nowrap}}
+.language{display:grid;place-items:center;min-width:44px;min-height:44px;font-weight:600;color:rgb(var(--bone));border:1px solid rgb(var(--ink-outline));border-radius:8px}
+.language:hover{color:rgb(var(--electric))}
+</style>
