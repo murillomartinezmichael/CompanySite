@@ -182,7 +182,7 @@ footer .base{border-top:1px solid var(--rule)}
 .featured span{color:var(--blue)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 #theme svg{display:block;margin:auto}
-#chat-widget{--ink:8 11 14;--ink-soft:18 23 29;--ink-panel:34 43 52;--ink-line:53 66 76;--ink-outline:140 151 160;--bone:241 244 246;--bone-dim:210 221 232;--bone-muted:170 181 192;--electric:72 184 255;--clay:182 245 66;--clay-bright:202 250 96;color:rgb(var(--bone));color-scheme:dark}
+#chat-widget{--bg:#080b0e;--panel:#12171d;--rule:#35424c;--fg:#f1f4f6;--dim:#aab5c0;--blue:#48b8ff;--lime:#b6f542;--ink:8 11 14;--ink-soft:18 23 29;--ink-panel:34 43 52;--ink-line:53 66 76;--ink-outline:140 151 160;--bone:241 244 246;--bone-dim:210 221 232;--bone-muted:170 181 192;--electric:72 184 255;--clay:182 245 66;--clay-bright:202 250 96;color:rgb(var(--bone));color-scheme:dark}
 #chat-widget .sr-only{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 #chat-widget summary,#chat-widget p,#chat-widget label{font-size:.85rem;line-height:1.4;margin:0}
 #chat-widget textarea{margin:0;width:auto;flex:1}

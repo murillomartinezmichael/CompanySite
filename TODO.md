@@ -11,6 +11,13 @@
 - [ ] Release only after exact-source checks and actual-environment private-boundary and rollback acceptance.
 <!-- /ACTIVATION-WORK-CURRENT -->
 
+## 2027-01-02 — homepage CI repair (PR #108)
+
+- [x] Browser checks follow the current homepage, routes and tracked links.
+- [x] Chat panel keeps its own dark colors: in light mode, hovered and open questions were below AA contrast. Unit test added.
+- [x] The homepage ES link's accessible name now contains its visible text.
+- [ ] Merge PR #108 once CI is green. Merging to main deploys m3mm.net, so Michael decides.
+
 <!-- PRIVATE-CONTINUATION-20261020 -->
 ## 2026-10-20 — private workspace continuation (isolated candidate)
 
