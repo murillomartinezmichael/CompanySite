@@ -146,19 +146,19 @@ import KineticTrack from '@/components/KineticTrack.astro';
   }
   .home-hero h1 span { color: rgb(var(--clay)); }
   .home-hero .m3-lede { max-width: 50ch; font-size: 1.125rem; }
-  .home-hero .m3-eyebrow { display:flex; align-items:center; gap:.9rem; margin-bottom:1.75rem; }
-  .home-hero .m3-eyebrow::before {
+  .home-hero .m3-eyebrow { display:flex; align-items:center; gap:clamp(.4rem,1vw,.9rem); margin-bottom:1.5rem; font:700 clamp(.875rem,1.1vw,1.2rem)/1.4 Inter,sans-serif; letter-spacing:.08em; color:rgb(var(--bone)); text-transform:uppercase; }
+  .home-hero .m3-eyebrow::before, .home-hero .m3-eyebrow::after {
     content: "";
-    width: 2.5rem;
+    width: clamp(1rem,3vw,3rem);
     height: 2px;
-    background: currentColor;
+    background: rgb(var(--ink-outline)/.65);
   }
   .m3-eyebrow { font: 600 .74rem/1.5 ui-monospace, Consolas, monospace; letter-spacing:.12em; }
   .hero-visual { position: relative; width:min(100%,43rem); justify-self:center; }
   .m3-section + .m3-section { border-top:1px solid rgb(var(--ink-line)); }
   @media (max-width: 760px) {
-    .home-hero .m3-eyebrow {font-size:.68rem;letter-spacing:.08em;margin-bottom:1.25rem}
-    .home-hero .m3-eyebrow::before{width:1.3rem}
+    .home-hero .m3-eyebrow {font-size:clamp(.75rem,3.3vw,.95rem);letter-spacing:.055em;margin-bottom:1.25rem}
+    .home-hero .m3-eyebrow::before,.home-hero .m3-eyebrow::after{width:1.1rem}
     .home-hero .m3-actions{margin-top:1.5rem}
     .home-hero .m3-actions a{width:auto}
   }
