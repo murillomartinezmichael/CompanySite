@@ -68,12 +68,16 @@ describe('§ 1 — page anchors resolve to sections on the same page', () => {
 
   it('keeps About in the footer alongside policies and accessibility', () => {
     const home = read('dist/index.html');
-    const top = home.match(/<nav[^>]*id="menu"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
-    expect(top).toContain('href="/contact/"');
-      expect(top).toContain('href="/roadmaps/"');
-    expect(top).toContain('href="/about/"');
-    const bottom = home.match(/<nav[^>]*aria-label="Company information"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
-    for (const path of ['about', 'policies', 'accessibility']) expect(bottom).toContain('href="/'+path+'/"');
+    const top = home.match(/<nav[^>]*id="company-navigation"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
+    for (const path of ['contact','services','projects','ai-solutions','about'])
+      expect(top).toContain('href="/'+path+'/"');
+    const bottom = home.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
+    for (const path of ['about','roadmaps','accessibility'])
+      expect(bottom).toContain('href="/'+path+'/"');
+    for (const id of ['privacy-policy','terms-of-service']) {
+      expect(bottom).toContain('href="#'+id+'"');
+      expect(bottom).toContain('id="'+id+'"');
+    }
   });
 
   it('Hero.astro default ctaHref stays a same-page anchor (invariant this test relies on)', () => {

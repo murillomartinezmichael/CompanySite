@@ -3,7 +3,9 @@ import {randomUUID} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {resolve} from 'node:path';
 import bridge from '../../services/operations-refresh/worker';
-import {createServer} from '../../../LaunchPad/server.js';
+import {existsSync} from 'node:fs';
+import {createServer as httpServer} from 'node:http';
+import {pathToFileURL} from 'node:url';
 
 it('reloads the confirmed publication by ID after the Windows listener closes',async()=>{
   const id=randomUUID();
@@ -48,11 +50,30 @@ it('returns a publication receipt only for the requested run',async()=>{
   expect(methods).toEqual(['GET','GET','GET']);
 });
 
-it('reaches LaunchPad HTTP, verifies a local projection once and reads the result again',async()=>{
+// The real integration needs the sibling checkout and fleet projection script.
+const launchPad = resolve('../LaunchPad/server.js');
+const hasFleet = existsSync(launchPad) && existsSync(resolve('../scripts/operations_snapshot_pilot.py'));
+for (const target of ['loopback', 'fleet']) {
+it.skipIf(target === 'fleet' && !hasFleet)(target+' refresh accepts a single job and replays the receipt',async()=>{
   const token=randomUUID(), id=randomUUID();
   const receipts=new Map<string,string>();
   let starts=0;
-  const server=createServer({token,jobs:[],root:process.cwd(),controller:{},refreshPilot:{
+  async function listener() {
+    if (target === 'loopback') {
+      return httpServer((req,res)=>{
+        if (req.headers.authorization !== 'Bearer '+token || req.url !== '/refresh/'+id) {
+          res.writeHead(403).end(); return;
+        }
+        if (req.method === 'POST' && !receipts.has(id)) {
+          starts++;
+          receipts.set(id,'VERIFIED');
+        }
+        res.writeHead(req.method === 'POST' ? 202 : 200, {'Content-Type':'application/json'});
+        res.end(JSON.stringify({id,state:receipts.get(id)}));
+      });
+    }
+    const {createServer} = await import(/* @vite-ignore */ pathToFileURL(launchPad).href);
+    return createServer({token,jobs:[],root:process.cwd(),controller:{},refreshPilot:{
     submit(key:string){
       if(!receipts.has(key)){
         starts++;
@@ -63,6 +84,8 @@ it('reaches LaunchPad HTTP, verifies a local projection once and reads the resul
     },
     receipt(key:string){return receipts.get(key);}
   }});
+  }
+  const server=await listener();
   await new Promise<void>(r=>server.listen(0,'127.0.0.1',r));
   try {
     const env={OPERATIONS_REFRESH_REQUEST_ID:id,REFRESH_PILOT_TOKEN:token,REFRESH_ORIGIN:{fetch:(req:Request)=>fetch(
@@ -79,3 +102,4 @@ it('reaches LaunchPad HTTP, verifies a local projection once and reads the resul
     expect(starts).toBe(1);
   } finally {server.closeAllConnections();await new Promise<void>(r=>server.close(r));}
 },100000);
+}

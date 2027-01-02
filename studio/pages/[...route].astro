@@ -136,7 +136,7 @@ try {
 {[[t('Find the bottleneck','Identificar el problema'),t('Measure the time, cost and common errors in the existing workflow.','Mide el tiempo, el coste y los errores frecuentes del proceso actual.')],[t('Choose where it runs','Elegir el entorno'),t('Compare local models and cloud services against privacy needs, hardware and recurring costs.','Compara los modelos locales y la nube según la privacidad, el equipo y los costes mensuales.')],[t('Test before rollout','Probar antes de ampliar'),t('Check answers against known examples. Decide when the assistant should stop and ask a person to review.','Compara las respuestas con ejemplos conocidos. Define cuándo debe intervenir una persona.')]].map(([a,b],n)=><article class="principle"><small>0{n+1}</small><div><h3>{a}</h3><p>{b}</p></div></article>)}
 <a class="solid" href={link(5)+'?service=1'}>{t('Discuss an AI pilot','Consultar un piloto de IA')} ↗</a></div></section>}
 {i>=serviceStart&&<ServicePage n={i-serviceStart} es={es}/>}
-{i>=9&&i<serviceStart&&<Roadmaps i={i} es={es}/>}
+{i >= 9 && i < serviceStart && <Roadmaps i={i} es={es}/>}
 {i===3&&<Projects es={es}/>}
 {i===4&&<section class="shell section split founder">
 <div><p class="kicker">Atlanta · {t('Worldwide','Todo el mundo')}</p><h2>{t('Independent engineering studio','Estudio independiente de ingeniería')}</h2></div>

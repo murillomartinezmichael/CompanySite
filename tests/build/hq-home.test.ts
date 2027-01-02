@@ -10,7 +10,14 @@ describe('m3mm.net is the umbrella hub', () => {
   const home = read('src/pages/index.astro');
   const websites = read('src/pages/compare/website-options.astro');
 
-  it('keeps addressable work and roadmap sections while moving the full directory off Home',()=>{expect(home).toContain('id="released"');expect(home).toContain('id="roadmap"');expect(home).toContain('<RedesignProjectSelection/>');expect(home).toContain('href="/projects/"');expect(home).toContain('href="/roadmap/"');expect(home).toContain('href="/roadmaps/infrastructure/"');expect(home).not.toContain('<RoadmapStage');});
+  it('keeps featured work, service information and roadmap destinations reachable', () => {
+    const page = read('dist/index.html');
+    for (const id of ['philosophy','home-services','released','why','about','intake'])
+      expect(page).toContain('id="' + id + '"');
+    for (const url of ['/projects/', '/roadmaps/', '/roadmaps/infrastructure/', '/roadmap/#signup-heading'])
+      expect(page).toContain('href="' + url + '"');
+    expect(home).not.toContain('<RoadmapStage');
+  });
   it('keeps one authoritative public release registry for the directory and roadmap',()=>{expect(read('src/config/public-projects.ts')).toContain('PUBLIC_PROJECTS=DROPS.map');expect(read('src/pages/projects/index.astro')).toContain('PUBLIC_PROJECTS.map');expect(DROPS).toHaveLength(19);expect(LAUNCH_STATS.released).toBe(3);expect(LAUNCH_STATS.next).toBe(1);expect(LAUNCH_STATS.testing).toBe(2);});
 
   it('pins the public launch truth Michael chose', () => {

@@ -182,17 +182,19 @@ import KineticTrack from '@/components/KineticTrack.astro';
   #why article,#philosophy article{box-shadow:none}
   @media(max-width:1050px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:720px){.tiles,#philosophy .tiles{grid-template-columns:1fr}.tiles article{padding:1rem}}
-  :global(html[data-theme="dark"] body.m3-redesign a.m3-button.primary:is([data-cta="home-start"],[data-cta="footer-contact"],[data-cta="home-contact"])) {
+  :global(html[data-theme="dark"] body.m3-redesign a.m3-button.primary:is([data-cta="home-start"],[data-cta="home-footer-contact"],[data-cta="home-contact"])) {
     color: black;
   }
-  :global(html[data-theme="light"] body.m3-redesign a.m3-button.primary:is([data-cta="home-start"],[data-cta="footer-contact"],[data-cta="home-contact"])) {
+  :global(html[data-theme="light"] body.m3-redesign a.m3-button.primary:is([data-cta="home-start"],[data-cta="home-footer-contact"],[data-cta="home-contact"])) {
     color: white;
   }
   :global(#main[data-page="/"] #intake form) {
-    border: 3px solid transparent;
-    background:
-      linear-gradient(rgb(var(--ink)), rgb(var(--ink))) padding-box,
-      linear-gradient(125deg, rgb(var(--electric)) 12%, var(--orchid) 50%, rgb(var(--clay)) 88%) border-box;
+    border:3px solid rgb(var(--ink-outline));
+    background:rgb(var(--ink));
+  }
+  :global(#main[data-page="/"] #intake form) {
+    border-image:linear-gradient(125deg,rgb(var(--electric)) 12%,var(--orchid) 50%,rgb(var(--clay)) 88%) 1;
+    border-radius:0;
   }
   :global(html:has(#main[data-page="/"])) {
     font-size:clamp(100%, .7rem + .32vw, 125%);

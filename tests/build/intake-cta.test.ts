@@ -128,7 +128,16 @@ describe('Studio routes visitors to one inquiry form per language', () => {
     const home=read('dist/'+prefix+'index.html')
     const dest='/'+prefix+contact+'/'
     const review='/'+prefix+audit+'/'
-    it('keeps forms and prices off '+prefix+'home and links directly to contact',()=>{
+    if (!prefix) {
+      it('offers one English home inquiry form and links to full contact', () => {
+        expect(home.match(/<form[^>]*action="\/api\/lead"/g)).toHaveLength(1)
+        expect(home).toContain('id="intake"')
+        for (const [cta, href] of [['home-start','#intake'],['home-footer-contact','#intake'],['home-contact',dest]]) {
+          const anchor = home.match(new RegExp('<a[^>]*data-cta="'+cta+'"[^>]*>'))?.[0]
+          expect(anchor).toContain('href="'+href+'"')
+        }
+      })
+    } else it('keeps forms and prices off '+prefix+'home and links directly to contact',()=>{
       expect(home).not.toContain('action="/api/lead"')
       expect(home.split('<main')[1].split('</main>')[0]).not.toContain('$500')
       for(const cta of ['home-contact','footer-intake']){
@@ -156,11 +165,11 @@ describe('Studio routes visitors to one inquiry form per language', () => {
 describe('chat widget review link follows the page', () => {
   const link = (page: string) => read(page).match(/<a[^>]*data-cta="chat-widget-review-link"[^>]*>/)?.[0] ?? '';
   it('jumps to the on-page form where there is one', () => {
-    for (const page of ['dist/audit/index.html', 'dist/start/index.html', 'dist/for/roofing/index.html'])
+    for (const page of ['dist/index.html', 'dist/audit/index.html', 'dist/start/index.html', 'dist/for/roofing/index.html'])
       expect(link(page), page).toContain('href="#intake"');
   });
   it('goes to /audit#intake elsewhere', () => {
-    for (const page of ['dist/index.html','dist/contact/index.html','dist/services/index.html', 'dist/about/index.html'])
+    for (const page of ['dist/contact/index.html','dist/services/index.html', 'dist/about/index.html'])
       expect(link(page), page).toContain('href="/audit/#intake"');
   });
 });
