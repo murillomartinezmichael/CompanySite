@@ -193,4 +193,10 @@ import KineticTrack from '@/components/KineticTrack.astro';
   :global(html[data-theme="light"] body.m3-redesign a.m3-button.primary:is([data-cta="home-start"],[data-cta="footer-contact"])) {
     color: white;
   }
+  :global(#main[data-page="/"] #intake form) {
+    border: 3px solid transparent;
+    background:
+      linear-gradient(rgb(var(--ink)), rgb(var(--ink))) padding-box,
+      linear-gradient(125deg, rgb(var(--electric)) 12%, var(--orchid) 50%, rgb(var(--clay)) 88%) border-box;
+  }
 </style>
