@@ -1,4 +1,5 @@
 ---
+import SectionTitle from '@/components/SectionTitle.astro';
 import Layout from '@/layouts/Layout.astro';
 import { tradeServiceJsonLd } from '@/lib/tradeServiceJsonLd';
 import Header from '@/components/Header.astro';
@@ -36,15 +37,15 @@ import Intake from '@/components/Intake.astro';
     ]}
   />
 
-  <section class="container-page py-16" aria-labelledby="atlanta-homeowners">
-    <h2 id="atlanta-homeowners" class="text-3xl font-display">What Atlanta homeowners check first</h2>
-    <ul class="mt-6 space-y-4">
+  <section class="m3-section container-page" aria-labelledby="atlanta-homeowners">
+    <SectionTitle id="atlanta-homeowners">What Atlanta homeowners check first</SectionTitle>
+    <ul class="reading mt-7 space-y-4">
       <li><strong>Roofing services:</strong> Show whether you handle inspections, repairs, replacements, and the roofing materials you work with.</li>
       <li><strong>Project photos:</strong> Share clear photos of completed roofing work so homeowners can see what you do.</li>
       <li><strong>Service area:</strong> List the metro counties you actually serve, such as Fulton, DeKalb, Cobb, or Gwinnett.</li>
       <li><strong>Contact options:</strong> Make your phone number and inspection or quote request options easy to find on a mobile device.</li>
     </ul>
-    <p class="mt-6">Georgia has no roofing-specific state license. Residential and general contractors are licensed by the State Licensing Board for Residential and General Contractors under the Georgia Secretary of State. Cities and counties commonly require a local business license or occupational tax certificate. Show your license number so customers can <a class="m3-link" href="https://verify.sos.ga.gov" target="_blank" rel="noopener" data-cta="roofing-verify-license" data-section="for-roofing">verify a Georgia license</a>.</p>
+    <p class="reading mt-6">Georgia has no roofing-specific state license. Residential and general contractors are licensed by the State Licensing Board for Residential and General Contractors under the Georgia Secretary of State. Cities and counties commonly require a local business license or occupational tax certificate. Show your license number so customers can <a class="m3-link" href="https://verify.sos.ga.gov" target="_blank" rel="noopener" data-cta="roofing-verify-license" data-section="for-roofing">verify a Georgia license</a>.</p>
   </section>
 
   <Intake

@@ -1,4 +1,5 @@
 ---
+import SectionTitle from '@/components/SectionTitle.astro';
 import { BASIC_SITE } from '@/config/offers';
 const services = [
   {
@@ -93,17 +94,11 @@ const accentClasses: Record<string, { line: string; text: string; hover: string 
 };
 ---
 
-<section id="services" class="relative overflow-hidden py-hq-section">
+<section id="services" class="m3-section">
   <div class="container-page">
-    <div class="reveal max-w-2xl">
-      <div class="mb-6 flex items-center gap-3">
-        <span class="hairline"></span>
-        <p class="kicker mono">Services</p>
-      </div>
-      <h2 class="text-display-lg">
-        <span class="highlight-yellow"><span class="fg">Pick the lane</span></span>. <span class="text-bone-dim">No mystery pricing.</span>
-      </h2>
-      <p class="mt-6 text-lg text-bone-dim">
+    <div class="group-block">
+      <SectionTitle>Pick the lane. No mystery pricing.</SectionTitle>
+      <p class="section-subtitle">
         SiteGuide covers the starter-template lane. M3MM builds the custom business sites: ${BASIC_SITE.priceUsd} for simple, $1k-$2k for bounded company sites, quote-only when the scope is Aries or Big7 sized.
       </p>
     </div>
@@ -115,29 +110,19 @@ const accentClasses: Record<string, { line: string; text: string; hover: string 
         return (
           <a
             href={s.href}
-            class="service-option group relative block py-10 transition-colors duration-500 hover:bg-ink-soft/40 sm:py-14"
+            class="service-option group"
             data-cta={`service-${s.key}`}
             data-section="services"
             data-intent={s.intent}
           >
-            <!-- Accent stripe on left — always visible at 35%, brightens on hover -->
-            <span class={`pointer-events-none absolute inset-y-0 left-0 w-px bg-gradient-to-b from-transparent ${a.line} to-transparent opacity-35 transition-opacity duration-500 group-hover:opacity-100`}></span>
-
-            <div class="grid gap-8 lg:grid-cols-[auto,1fr,auto] lg:items-start lg:gap-12">
-              <!-- Big number -->
-              <div class={`mono text-sm ${a.text} transition-transform duration-500 group-hover:translate-x-1 sm:text-base`}>
-                <span>{s.number}</span>
-                <span class="ml-2">/</span>
-                <span class="ml-2">{services.length.toString().padStart(2, '0')}</span>
-              </div>
-
+            <div class="grid gap-8 lg:grid-cols-[1fr,auto] lg:items-start lg:gap-12">
               <!-- Content -->
               <div>
                 <div class="flex flex-wrap items-baseline gap-x-3 gap-y-2 sm:gap-x-4">
                   <h3 class="font-display text-2xl font-medium leading-tight text-bone sm:text-4xl lg:text-5xl">
                     {s.title}
                   </h3>
-                  <span class={`mono inline-flex items-center rounded-sm border border-current/40 px-2 py-0.5 text-xs font-semibold uppercase tracking-[0.14em] ${a.text} sm:text-sm`}>
+                  <span class={`inline-flex items-center rounded-full border-2 border-current px-3 py-0.5 text-sm font-semibold ${a.text}`}>
                     {s.from.toLowerCase().startsWith('quote') ? s.from : `from ${s.from}`}
                   </span>
                 </div>
@@ -155,8 +140,8 @@ const accentClasses: Record<string, { line: string; text: string; hover: string 
 
                 <!-- Payment-policy badge — mirrors the price-chip styling -->
                 {s.paymentPolicy && (
-                  <p class={`mono mt-5 inline-flex items-center gap-2 rounded-sm border border-current/40 px-2 py-0.5 text-xs font-semibold uppercase tracking-[0.14em] ${a.text}`}>
-                    <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <p class={`mt-5 flex items-start gap-2 text-sm font-medium ${a.text}`}>
+                    <svg class="mt-0.5 h-4 w-4 flex-none" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                       <path d="M8 1.5l5 2v4c0 3.2-2.1 5.6-5 7-2.9-1.4-5-3.8-5-7v-4l5-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
                       <path d="M5.75 8l1.5 1.5 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
@@ -167,7 +152,7 @@ const accentClasses: Record<string, { line: string; text: string; hover: string 
 
               <!-- CTA arrow -->
               <div class="flex items-center">
-                <span class={`mono text-xs uppercase tracking-[0.2em] ${a.text} ${a.hover} transition-all duration-500 group-hover:translate-x-1`}>
+                <span class={`text-base font-medium ${a.text} ${a.hover} transition-all duration-500 group-hover:translate-x-1`}>
                   {s.cta}
                 </span>
                 <svg class={`ml-2 h-4 w-4 ${a.text} ${a.hover} transition-transform duration-500 group-hover:translate-x-1`} viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -187,7 +172,7 @@ const accentClasses: Record<string, { line: string; text: string; hover: string 
 
     <!-- Under-$500 template link -->
     <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-bone-muted">
-      <span class="mono text-[11px] uppercase tracking-[0.2em] text-clay">Budget under ${BASIC_SITE.priceUsd}?</span>
+      <span class="text-sm font-medium text-clay">Budget under ${BASIC_SITE.priceUsd}?</span>
       <a
         href="https://siteguide-production.up.railway.app/demos?utm_source=m3mm&utm_medium=services&utm_campaign=downshift&utm_content=services-under-500"
         class="group inline-flex items-center gap-1.5 text-bone-dim underline decoration-clay/50 decoration-1 underline-offset-[6px] transition-colors hover:text-clay"
@@ -205,7 +190,5 @@ const accentClasses: Record<string, { line: string; text: string; hover: string 
 </section>
 
 <style>
-  #services { border-top: 1px solid theme('colors.ink.line'); }
-  .service-option { padding-inline: 1.25rem; border-left: 2px solid theme('colors.clay.DEFAULT'); }
-  .service-option:nth-child(even) { border-left-color: theme('colors.electric.DEFAULT'); }
+  .service-option:is(:hover, :focus-visible) { background-color: theme('colors.ink.panel'); }
 </style>

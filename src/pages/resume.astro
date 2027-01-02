@@ -1,4 +1,5 @@
 ---
+import SectionTitle from '@/components/SectionTitle.astro';
 import { servedHref } from '@/lib/servedUrl';
 import { emailUser, emailHost } from '@/config/contact';
 import Layout from '@/layouts/Layout.astro';
@@ -31,35 +32,34 @@ import resume from '@/data/resume.json';
 >
   <Header slot="header" minimal={true} path="/resume" />
 
-  <article class="reading-page container-page max-w-3xl py-hq-section">
-    <p class="kicker">Career · Resume</p>
-
-    <div class="mt-4 flex flex-wrap items-start justify-between gap-6">
+  <article class="reading-page container-page">
+    <header class="orbit-intro">
       <div>
-        <h1 class="font-display text-4xl sm:text-5xl leading-[1.05] text-bone">{resume.name}</h1>
-<nav class="m3-doc-nav" aria-label="On this page"><a href="#document-section-0" data-cta="resume-section" data-section="resume">Experience</a><a href="#document-section-1" data-cta="resume-section" data-section="resume">Selected Deployed Work</a><a href="#document-section-2" data-cta="resume-section" data-section="resume">Education</a><a href="#document-section-3" data-cta="resume-section" data-section="resume">Skills</a><a href="#document-section-4" data-cta="resume-section" data-section="resume">Community &amp; Leadership</a><a href="#document-section-5" data-cta="resume-section" data-section="resume">Awards &amp; Credentials</a></nav>
-        <p class="mt-3 text-bone-dim">{resume.title} · {resume.location}</p>
+        <p class="tag">Resume</p>
+        <h1>{resume.name}</h1>
+        <p class="mt-4 text-lg text-bone-dim">{resume.title} · {resume.location}</p>
       </div>
       <a
         href="/resume.pdf"
         download
         data-cta="resume-download" data-section="resume" data-intent="product:career"
-        class="btn-ghost shrink-0 text-sm px-5 py-2.5"
+        class="m3-button primary download"
       >
         Download PDF
       </a>
-    </div>
+    </header>
+    <nav class="m3-doc-nav" aria-label="On this page"><a href="#document-section-0" data-cta="resume-section" data-section="resume">Experience</a><a href="#document-section-1" data-cta="resume-section" data-section="resume">Selected Deployed Work</a><a href="#document-section-2" data-cta="resume-section" data-section="resume">Education</a><a href="#document-section-3" data-cta="resume-section" data-section="resume">Skills</a><a href="#document-section-4" data-cta="resume-section" data-section="resume">Community &amp; Leadership</a><a href="#document-section-5" data-cta="resume-section" data-section="resume">Awards &amp; Credentials</a></nav>
 
     <p class="mt-8 text-lg text-bone-muted leading-relaxed">{resume.summary}</p>
 
-    <section class="mt-14">
-      <h2 id="document-section-0" class="font-display text-2xl text-bone border-b border-ink-line pb-3">Experience</h2>
-      <div class="mt-8 space-y-10">
+    <section class="mt-12">
+      <SectionTitle id="document-section-0" start>Experience</SectionTitle>
+      <div class="mt-6 space-y-10">
         {resume.experience.map((job) => (
           <div>
             <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <h3 class="font-display text-lg text-bone">{job.role} — {job.company}</h3>
-              <p class="font-mono text-sm text-bone-muted">{job.start} – {job.end}</p>
+              <p class="text-sm text-bone-muted">{job.start} – {job.end}</p>
             </div>
             <p class="text-sm text-bone-muted">{job.location}</p>
             <ul class="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-bone-dim">
@@ -70,12 +70,12 @@ import resume from '@/data/resume.json';
       </div>
     </section>
 
-    <section class="mt-14">
-      <h2 id="document-section-1" class="font-display text-2xl text-bone border-b border-ink-line pb-3">Selected Deployed Work</h2>
-      <div class="mt-8 grid gap-6 sm:grid-cols-2">
+    <section class="mt-12">
+      <SectionTitle id="document-section-1" start>Selected Deployed Work</SectionTitle>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2">
         {resume.liveWork.map((work) => (
           <article class="panel p-5">
-            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-clay">{work.label}</p>
+            <p class="text-sm font-medium text-clay">{work.label}</p>
             <h3 class="mt-2 font-display text-lg text-bone">{work.name}</h3>
             <p class="mt-2 text-sm leading-relaxed text-bone-dim">{work.detail}</p>
             <a
@@ -92,9 +92,9 @@ import resume from '@/data/resume.json';
       </div>
     </section>
 
-    <section class="mt-14">
-      <h2 id="document-section-2" class="font-display text-2xl text-bone border-b border-ink-line pb-3">Education</h2>
-      <div class="mt-8 space-y-4">
+    <section class="mt-12">
+      <SectionTitle id="document-section-2" start>Education</SectionTitle>
+      <div class="mt-6 space-y-4">
         {resume.education.map((ed) => (
           <div>
             <h3 class="font-display text-lg text-bone">{ed.school}</h3>
@@ -105,8 +105,8 @@ import resume from '@/data/resume.json';
       </div>
     </section>
 
-    <section class="mt-14">
-      <h2 id="document-section-3" class="font-display text-2xl text-bone border-b border-ink-line pb-3">Skills</h2>
+    <section class="mt-12">
+      <SectionTitle id="document-section-3" start>Skills</SectionTitle>
       <dl class="mt-8 space-y-4">
         <div>
           <dt class="field-label justify-start">Production</dt>
@@ -123,9 +123,9 @@ import resume from '@/data/resume.json';
       </dl>
     </section>
 
-    <section class="mt-14">
-      <h2 id="document-section-4" class="font-display text-2xl text-bone border-b border-ink-line pb-3">Community &amp; Leadership</h2>
-      <div class="mt-8 space-y-4">
+    <section class="mt-12">
+      <SectionTitle id="document-section-4" start>Community &amp; Leadership</SectionTitle>
+      <div class="mt-6 space-y-4">
         {resume.community.map((c) => (
           <div>
             <h3 class="font-display text-lg text-bone">{c.org}</h3>
@@ -138,8 +138,8 @@ import resume from '@/data/resume.json';
       </div>
     </section>
 
-    <section class="mt-14">
-      <h2 id="document-section-5" class="font-display text-2xl text-bone border-b border-ink-line pb-3">Awards &amp; Credentials</h2>
+    <section class="mt-12">
+      <SectionTitle id="document-section-5" start>Awards &amp; Credentials</SectionTitle>
       <ul class="mt-8 list-disc space-y-2 pl-5 leading-relaxed text-bone-dim">
         {resume.credentials.map((credential) => <li>{credential}</li>)}
       </ul>

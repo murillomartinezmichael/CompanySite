@@ -2,6 +2,8 @@ import base from '../astro.config.mjs'
 import {readFile,writeFile} from 'node:fs/promises'
 const retired = {
  '/websites/':'/services/web/',
+ '/ai-solutions/':'/services/#ai',
+ '/es/soluciones-ia/':'/es/servicios/#ai',
  '/roadmap/m3mm-websites/':'/services/web/',
  '/es/proyectos/plan/m3mm-websites/':'/es/servicios/web/'
 }

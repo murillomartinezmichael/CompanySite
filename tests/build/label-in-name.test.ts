@@ -16,7 +16,7 @@ describe.skipIf(!existsSync(projects))('links: accessible name contains the visi
   it.each(pages)('%s', (path) => {
     const html = readFileSync(join(DIST, path), 'utf8');
     const links = [...html.matchAll(/<a\s[^>]*?aria-label="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)]
-      .filter(([tag]) => /class="m3-brand|data-cta="project-open"/.test(tag));
+      .filter(([tag]) => /class="m3-brand|data-cta="(?:project-open|home-language)"/.test(tag));
     if (!html.includes('http-equiv="refresh"')) expect(links.length).toBeGreaterThan(0);
     for (const [, label, text] of links) expect(norm(label)).toContain(norm(text));
   });

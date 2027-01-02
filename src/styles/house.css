@@ -1,0 +1,117 @@
+/* The homepage look, shared by every public page in both page sets (src/pages and studio/pages).
+   Colors are the tokens from tailwind.config.mjs; nothing here sets its own.
+   The older sheets are imported here so they always load first: as separate files the build
+   put them in a different order on some pages. */
+@import './redesign.css';
+@import './interior.css';
+:root { --page-width: min(100% - clamp(2rem, 8vw, 12rem), 108rem); --m3-section: clamp(2.5rem, 4vw, 4.5rem); }
+html { font-size: clamp(100%, .7rem + .32vw, 125%); }
+.m3-redesign {
+  --orchid: color-mix(in srgb, white 60%, black);
+  --nav-surface: color-mix(in srgb, var(--orchid) 12%, rgb(var(--ink)));
+  --footer-surface: color-mix(in srgb, var(--orchid) 14%, rgb(var(--ink)));
+  --brand-rule: linear-gradient(90deg, rgb(var(--electric)), var(--orchid) 54%, rgb(var(--clay)));
+  --ground: color-mix(in srgb, rgb(var(--electric)) 4%, rgb(var(--ink)));
+  --card: color-mix(in srgb, var(--orchid) 8%, rgb(var(--ink-soft)));
+  --stage: rgb(var(--electric) / .08);
+}
+
+/* Header, page ground and footer */
+.m3-redesign .m3-header.hub-header { background: var(--nav-surface); border-image: var(--brand-rule) 1; border-bottom-width: 2px; }
+.m3-redesign #company-navigation { background: var(--nav-surface); }
+.m3-redesign #company-navigation a[data-active-section] { color: rgb(var(--clay)); border-color: currentColor; font-weight: 600; }
+.m3-redesign .m3-header :is(.m3-brand small, .theme-toggle) { color: rgb(var(--bone)); }
+.m3-redesign .m3-header :is(.m3-menu, .theme-toggle) { background: rgb(var(--ink)); border-color: rgb(var(--electric)); }
+body.m3-redesign :is(#main, .site-footer) { background-color: var(--ground); }
+#main { padding-bottom: var(--m3-section); }
+
+/* Long reading keeps a narrow column under the full-width page title. */
+.m3-redesign .reading { max-width: 62rem; margin-inline: auto; }
+
+/* Frames. The gradient shows only around a solid inner box, so text contrast stays measurable. */
+.frame { --line: 2px; --corner: .9rem; padding: var(--line); border-radius: var(--corner); background: linear-gradient(100deg, rgb(var(--electric)) 10%, rgb(var(--clay)) 90%); }
+.frame > * { border-radius: calc(var(--corner) - var(--line)); background: rgb(var(--ink)); }
+.panel-frame { --corner: clamp(1.75rem, 5vw, 5rem); }
+.panel-frame > *, .panel-frame .section-title .frame > * { background: rgb(var(--ink-soft)); }
+
+/* Section titles sit in a frame, with a rule on each side */
+.group-block { text-align: center; }
+.group-block, .panel-frame { scroll-margin-top: 7rem; }
+.m3-section + .m3-section { border-top: 1px solid rgb(var(--ink-line)); }
+.m3-redesign .section-title, .m3-redesign #intake .section-title { display: flex; align-items: center; justify-content: center; gap: clamp(.5rem, 1.6vw, 1.4rem); max-width: none; margin: 0 auto 1.1rem; font-size: clamp(1.5rem, 2.2vw, 2.25rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.18; text-align: center; color: rgb(var(--bone)); }
+.section-title::before, .section-title::after { content: ""; flex: 1; max-width: 8rem; height: 2px; background: rgb(var(--ink-outline) / .55); }
+.section-title .frame > span { display: block; padding: .45em 1em; }
+.m3-redesign .section-title.start, .m3-redesign #intake .section-title.start { justify-content: flex-start; margin-inline: 0; text-align: start; }
+.section-title.start::before { content: none; }
+.section-subtitle { max-width: 46rem; margin: 0 auto; font-size: clamp(1.05rem, 1.25vw, 1.35rem); line-height: 1.45; color: rgb(var(--bone-dim)); text-wrap: balance; }
+.motto { max-width: none; margin: 0; font: 500 clamp(1.15rem, 1.5vw, 1.6rem)/1.4 'Space Grotesk', sans-serif; color: rgb(var(--electric)); }
+
+/* Small labels read as words, not as spaced capitals. */
+.m3-redesign .m3-eyebrow { font-size: .95rem; letter-spacing: 0; text-transform: none; }
+
+/* A link inside a sentence keeps its 44px target without spreading the lines apart. */
+.m3-redesign p > .m3-link { display: inline; padding-block: .65rem; }
+
+/* The pill above a page title */
+.tag, .orbit-intro .m3-eyebrow {
+  display: inline-flex; align-items: center; gap: .7rem; width: fit-content; margin: 0 0 1.5rem; padding: .5rem 1.15rem .5rem .95rem;
+  border: 2px solid rgb(var(--ink-outline)); border-radius: 99px;
+  font: 600 .95rem/1.5 Inter, sans-serif; letter-spacing: 0; text-transform: none; color: rgb(var(--bone));
+}
+:is(.tag, .orbit-intro .m3-eyebrow)::before { content: ""; flex: none; width: .6rem; height: .6rem; border-radius: 50%; background: rgb(var(--clay)); }
+
+/* Page titles share the homepage hero's tinted band, edge to edge */
+.m3-redesign .orbit-intro {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(2.25rem, 4vw, 4rem); border-bottom: 0;
+}
+.m3-redesign :is(.orbit-intro, .page-trail) { background: var(--stage); box-shadow: 0 0 0 100vmax var(--stage); clip-path: inset(0 -100vmax); }
+.m3-redesign .page-trail { padding-block: .75rem 0; }
+.m3-redesign .orbit-intro h1 { font-size: clamp(2.3rem, 1.5rem + 3.1vw, 4.6rem); font-weight: 600; letter-spacing: -.055em; line-height: 1.02; }
+.m3-redesign .orbit-intro h1 em { font-style: normal; color: rgb(var(--clay)); }
+.orbit-intro .orbit-plate { max-width: 26rem; justify-self: center; }
+
+/* Cards: blue and lime outlines, taking turns. #intake stays out of the :is() list: one id there
+   would outrank the lime rule for every card. */
+.m3-redesign #intake form,
+.m3-redesign :is(.m3-card, .panel, .service-option, .m3-close, .comparison .option, .phase-card, .responsibility-panel, .m3-project-row) {
+  border: 3px solid rgb(var(--electric)); border-radius: var(--m3-radius); background-color: var(--card); box-shadow: none;
+}
+.m3-redesign :is(.m3-card, .panel, .service-option, .comparison .option, .phase-card, .responsibility-panel, .m3-project-row):nth-child(even) { border-color: rgb(var(--clay)); }
+
+.phase-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1rem, 2.5vw, 2rem); padding: clamp(1.25rem, 2.5vw, 2rem); }
+.phase-card + .phase-card { margin-top: 1.1rem; }
+.phase-card dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid rgb(var(--ink-outline) / .45); }
+.phase-card dt { font-size: .9rem; color: rgb(var(--bone-muted)); }
+
+.m3-redesign .m3-project-row h2 { font-size: 1.5rem; }
+.m3-project-row .m3-status { justify-self: start; }
+
+/* Steps are numbered in circles because their order matters */
+.number { display: grid; place-items: center; flex: none; width: 5.25rem; height: 5.25rem; margin: 0 auto 1.1rem; border: 3px solid rgb(var(--electric)); border-radius: 50%; font: 700 2.5rem/1 'Space Grotesk', sans-serif; color: rgb(var(--electric)); }
+:nth-child(even) > .number { border-color: rgb(var(--clay)); color: rgb(var(--clay)); }
+
+.number.small { width: 2.75rem; height: 2.75rem; margin: 0; border-width: 2px; font-size: 1.2rem; }
+
+/* Rounded buttons */
+.m3-redesign :is(.m3-button, .btn-primary, .btn-secondary, .btn-ghost) { gap: .7rem; border-radius: 99px; border-width: 2px; padding-inline: 1.6rem; }
+
+/* The closing call above the footer */
+.call { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; padding: clamp(1.75rem, 3.5vw, 3.25rem) clamp(1.75rem, 4vw, 4rem); }
+.m3-redesign .call h2 { font-size: clamp(1.7rem, 2.9vw, 3rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.12; }
+
+@media (max-width: 800px) {
+  .m3-redesign .orbit-intro { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-block: 1.75rem 2.25rem; }
+  .orbit-intro .orbit-plate { max-width: 17rem; }
+  #main[data-page^="/projects/"] .orbit-intro h1 { font-size: clamp(1.7rem, 1.15rem + 3vw, 3.6rem); }
+}
+@media (max-width: 480px) {
+  .section-title:not(.start)::before, .section-title::after { max-width: 2.5rem; }
+  .phase-card .number { width: 3.25rem; height: 3.25rem; font-size: 1.5rem; }
+}
+@media print {
+  .frame { padding: 0; background: none; }
+  .section-title .frame > span { padding: 0; }
+  .section-title::before, .section-title::after { content: none; }
+  .m3-redesign .orbit-intro { display: block; }
+}

@@ -11,6 +11,28 @@
 - [ ] Release only after exact-source checks and actual-environment private-boundary and rollback acceptance.
 <!-- /ACTIVATION-WORK-CURRENT -->
 
+## 2027-01-02 — homepage and site feedback (local branch `feat/homepage-feedback-2027-01-02`)
+
+Source: the "Feedback" page in Michael's Confluence (SD space) and the two page drawings.
+
+- [x] One menu with a dropdown per page, and one footer, on every public page in both languages (`src/config/navigation.ts`).
+- [x] Homepage follows the drawings; theme colors unchanged. The form moved off the homepage: both start buttons open `/contact/`.
+- [x] AI Solutions is part of Services (`/services/#ai`); the old addresses redirect.
+- [x] Featured projects: plain words first, technical details after (`src/config/experience.ts`). Full list on `/projects/`.
+- [x] `/process/` uses the homepage's step names: Discover, Plan, Develop, Deliver.
+- [x] FAQs on the contact page; Privacy Policy and Terms on `/policies/`. Footer links never open a mail app.
+- [x] The homepage look is on every public page, both languages (`src/styles/house.css`). Private workspace and sample pages are unchanged.
+- [x] The Spanish homepage uses the same sections as the English one (`src/components/HomeSections.astro`).
+- [x] `npm run test:a11y` measures wrapped chat text at 320px itself; axe could not, because of the page behind the panel.
+- [ ] Michael decides on the PR for this branch. Merging to main deploys m3mm.net.
+
+## 2027-01-02 — homepage CI repair (PR #108)
+
+- [x] Browser checks follow the current homepage, routes and tracked links.
+- [x] Chat panel keeps its own dark colors: in light mode, hovered and open questions were below AA contrast. Unit test added.
+- [x] The homepage ES link's accessible name now contains its visible text.
+- [ ] Merge PR #108 once CI is green. Merging to main deploys m3mm.net, so Michael decides.
+
 <!-- PRIVATE-CONTINUATION-20261020 -->
 ## 2026-10-20 — private workspace continuation (isolated candidate)
 

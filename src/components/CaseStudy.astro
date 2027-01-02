@@ -38,7 +38,7 @@ if (d.liveUrl) {
 }
 ---
 
-<article class="project-story" aria-labelledby={`case-study-${entry.id}-title`}>
+<article class="project-story m3-card" aria-labelledby={`case-study-${entry.id}-title`}>
   <!-- Media -->
   <div class="project-media">
     {d.video ? (
@@ -79,7 +79,7 @@ if (d.liveUrl) {
   <!-- Existing proof copy stays alongside the media, independent of the viewer. -->
   <div id={`case-study-${entry.id}-details`} class="project-copy">
     <div class="mb-4 flex flex-wrap items-baseline gap-3">
-      <span class="kicker">{String(index + 1).padStart(2, '0')} · {d.year}</span>
+      <span class="kicker">{d.year}</span>
       {d.location && <span class="text-xs text-bone-muted">{d.location}</span>}
     </div>
 
@@ -101,7 +101,7 @@ if (d.liveUrl) {
       <dl class="mt-6 grid grid-cols-1 gap-3 border-t border-ink-line pt-6 sm:grid-cols-3">
         {d.metrics.map((m) => (
           <div>
-            <dt class="text-xs uppercase tracking-wider text-bone-muted">{m.label}</dt>
+            <dt class="text-sm text-bone-muted">{m.label}</dt>
             <dd class="mt-1 font-display text-lg text-bone">{m.value}</dd>
           </div>
         ))}
@@ -157,7 +157,9 @@ if (d.liveUrl) {
   document.addEventListener('visibilitychange', () => { if (document.hidden) videos.forEach(video => video.pause()); });
 </script>
 <style>
-  .project-story { border-top: 1px solid theme('colors.ink.line'); padding-top: 1.5rem; }
+  .project-story { padding: clamp(1.1rem, 2.5vw, 2.25rem); }
+  .project-story p { margin-top: 0; }
+  .project-story .project-copy { padding-bottom: 0; }
   .project-media { aspect-ratio: 16 / 9; overflow: hidden; background: theme('colors.ink.panel'); border: 1px solid theme('colors.ink.line'); border-radius: theme('borderRadius.hq-panel'); }
   .project-media :global(img), .project-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
   .project-media:has(video) { aspect-ratio: 8 / 5; max-height: 70svh; }

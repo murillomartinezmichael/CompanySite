@@ -38,13 +38,37 @@ const BACKGROUNDS = THEMES.flatMap(([, p]) => [p.ink.DEFAULT, p.ink.soft, p.ink.
 const mutedOf = (file: string, variable: string) => {
   if (file === 'src/pages/index.astro' || file === 'src/pages/roadmap.astro') {
     expect(read('src/styles/redesign.css')).toContain('rgb(var(--bone-muted))');
-    expect(read('src/layouts/Layout.astro')).toContain("import '@/styles/redesign.css'");
+    expect(read('src/styles/house.css')).toContain("@import './redesign.css'");
+    expect(read('src/layouts/Layout.astro')).toContain("import '@/styles/house.css'");
     return null; // token-backed: covered per theme by the pairing test
   }
   const m = read(file).match(new RegExp(`--${variable}:\\s*(#[0-9a-fA-F]{6})`));
   expect(m, `${file} no longer declares --${variable}`).toBeTruthy();
   return m![1];
 };
+
+// The chat panel stays dark in both themes. Its questions use the page's --blue (hover) and --lime
+// (open), so both names must be set again on the panel: inherited from light mode they were 3:1.
+describe('chat panel keeps its own dark colors in light mode', () => {
+  it('sets the dark palette and the color names on the panel itself', () => {
+    expect(read('studio/pages/[...route].astro')).toContain(':root,#chat-widget{${tokens(palettes.dark)}');
+    const names = read('studio/studio.css').match(/^:root,#chat-widget\{([^}]+)\}/m)?.[1];
+    for (const name of ['blue', 'lime', 'fg', 'dim', 'panel']) expect(names, `--${name}`).toContain(`--${name}:rgb(var(--`);
+  });
+  it('the inherited light-mode colors are what fails', () => {
+    for (const group of ['electric', 'clay'] as const) {
+      expect(contrast(palettes.dark[group].DEFAULT, palettes.dark.ink.soft)).toBeGreaterThanOrEqual(AA_BODY);
+      expect(contrast(palettes.light[group].DEFAULT, palettes.dark.ink.soft)).toBeLessThan(AA_BODY);
+    }
+  });
+});
+
+describe('studio pages take their colors from the shared palette', () => {
+  it('declares no color values of its own', () => {
+    expect(read('studio/studio.css')).not.toMatch(/#[0-9a-f]{3,8}\b(?![\w-]*[{,. >:[])/i);
+    expect(read('src/styles/house.css')).not.toMatch(/#[0-9a-f]{6}\b/i);
+  });
+});
 
 describe('muted greys clear the AA body-copy floor', () => {
   it.each(THEMES)('every %s-mode text and control pairing meets its contrast threshold', (_name, { ink, bone, clay, electric }) => {

@@ -1,4 +1,5 @@
 ---
+import SectionTitle from '@/components/SectionTitle.astro';
 import { BASIC_SITE } from '@/config/offers';
 // Two-door chooser — competitor research 2026-07-19 (medium/M flow):
 // GoLive splits traffic at the top ('Shop Templates' vs 'Hire Our Team')
@@ -10,32 +11,26 @@ import { BASIC_SITE } from '@/config/offers';
 // live demo storefront instead, on its own UTM lane.
 ---
 
-<section class="two-door relative py-hq-section" aria-label="Two ways to get a site">
+<section class="two-door m3-section" aria-label="Two ways to get a site">
   <div class="container-page">
-    <div class="reveal mb-6 flex items-center gap-3">
-      <span class="hairline"></span>
-      <p class="kicker mono">Two ways in</p>
-    </div>
+    <SectionTitle>Two ways in</SectionTitle>
 
-    <div class="reveal grid gap-4 sm:grid-cols-2">
+    <div class="mt-7 grid gap-5 sm:grid-cols-2">
       <!-- Door 1 — custom build; anchors to the on-page intake -->
       <a
         href="#intake"
-        class="group panel flex flex-col gap-2 p-6 transition-colors hover:bg-ink-soft/60"
+        class="panel flex flex-col gap-2"
         data-cta="door-custom"
         data-section="two-door"
         data-intent="book:free-review"
       >
-        <div class="flex items-center gap-2">
-          <span class="mono text-[10px] uppercase tracking-[0.22em] text-clay">01</span>
-          <span class="mono text-[10px] uppercase tracking-[0.22em] text-clay">Built for you</span>
-        </div>
+        <span class="text-sm font-medium text-clay">Built for you</span>
         <p class="font-medium text-bone">Custom site, one engineer, from ${BASIC_SITE.priceUsd}</p>
         <p class="text-sm text-bone-dim">
           Scoped, shipped, and handed off — no agency middlemen. Starts with the
           free video teardown below.
         </p>
-        <div class="mt-2 flex items-center gap-1.5 text-xs text-clay">
+        <div class="mt-2 flex items-center gap-1.5 text-sm font-medium text-electric">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg>
           <span>Free review</span>
         </div>
@@ -46,21 +41,18 @@ import { BASIC_SITE } from '@/config/offers';
         href="https://siteguide-production.up.railway.app/demos?utm_source=m3mm&utm_medium=two-door&utm_campaign=downshift&utm_content=hero-two-door"
         target="_blank"
         rel="noopener"
-        class="group panel flex flex-col gap-2 p-6 transition-colors hover:bg-ink-soft/60"
+        class="panel flex flex-col gap-2"
         data-cta="door-siteguide"
         data-section="two-door"
         data-intent="product:siteguide"
       >
-        <div class="flex items-center gap-2">
-          <span class="mono text-[10px] uppercase tracking-[0.22em] text-clay">02</span>
-          <span class="mono text-[10px] uppercase tracking-[0.22em] text-clay">Fast and cheap</span>
-        </div>
+        <span class="text-sm font-medium text-clay">Fast and cheap</span>
         <p class="font-medium text-bone">Off-the-shelf template, under ${BASIC_SITE.priceUsd}</p>
         <p class="text-sm text-bone-dim">
           Twelve one-page SiteGuide templates in a working test storefront, with
           a clean upgrade path into a custom M3MM site later.
         </p>
-        <div class="mt-2 flex items-center gap-1.5 text-xs text-clay">
+        <div class="mt-2 flex items-center gap-1.5 text-sm font-medium text-electric">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg>
           <span>Browse templates</span>
         </div>
@@ -70,16 +62,7 @@ import { BASIC_SITE } from '@/config/offers';
 </section>
 
 <style>
-  .two-door a {
-    transition-duration: var(--m3-card-time);
-    padding: 2rem;
-    border-top: 3px solid theme('colors.clay.DEFAULT');
-    background: theme('colors.ink.soft');
-  }
-  .two-door a:nth-child(2) { border-top-color: theme('colors.electric.DEFAULT'); }
-  .two-door a > p:first-of-type { font: 500 1.5rem/1.3 theme('fontFamily.display'); max-width: 24ch; margin-block: .5rem; }
-  .two-door a:hover {
-    border-color: theme('colors.electric.DEFAULT');
-  }
-
+  .two-door a { padding: clamp(1.25rem, 2.5vw, 2rem); }
+  .two-door a:is(:hover, :focus-visible) { background-color: theme('colors.ink.panel'); }
+  .two-door a > p:first-of-type { font: 500 1.5rem/1.3 theme('fontFamily.display'); max-width: 24ch; }
 </style>

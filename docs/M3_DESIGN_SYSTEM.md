@@ -10,6 +10,11 @@ for the initial plan and findings. `ORBIT_DESIGN_2026-09-09.md` records the late
 owner-directed professional/galaxy refinement and roadmap redesign; D-CS-012
 is its decision receipt.
 
+**2027-01-02:** the homepage look now applies to every public page (D-CS-017).
+Frames, cards, buttons, step circles, header and footer are in `src/styles/house.css`.
+Where this document differs on borders, corners or title alignment, that file wins.
+Colors, type families, logo and accessibility rules below still apply.
+
 ## Identity and content
 
 The written brand is **M3MM**. **Modernize. Mobilize. Multiply.** keeps its order.

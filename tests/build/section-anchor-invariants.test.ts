@@ -64,16 +64,23 @@ describe('§ 1 — page anchors resolve to sections on the same page', () => {
     ).toEqual([]);
   });
 
-  it('the global header links to six real pages rather than absent in-page anchors',()=>{const header=read('src/components/Header.astro');for(const href of ['/','/services','/projects','/roadmaps','/audit','/contact'])expect(header).toContain("['"+href+"',");expect(header).not.toMatch(/href=["']#(?:proof|services|intake)/);});
+  it('the global menu links to real pages rather than absent in-page anchors', () => {
+    const top = read('dist/index.html').match(/<nav[^>]*id="company-navigation"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
+    for (const path of ['/', '/services/', '/projects/', '/about/', '/contact/', '/roadmaps/', '/audit/', '/process/'])
+      expect(top, path).toContain('href="' + path + '"');
+    expect(top).not.toMatch(/href="#/);
+  });
 
-  it('keeps About in the footer alongside policies and accessibility', () => {
-    const home = read('dist/index.html');
-    const top = home.match(/<nav[^>]*id="menu"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
-    expect(top).toContain('href="/contact/"');
-      expect(top).toContain('href="/roadmaps/"');
-    expect(top).toContain('href="/about/"');
-    const bottom = home.match(/<nav[^>]*aria-label="Company information"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
-    for (const path of ['about', 'policies', 'accessibility']) expect(bottom).toContain('href="/'+path+'/"');
+  it('keeps About in the footer, with the legal pages on the last line', () => {
+    const bottom = read('dist/index.html').match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
+    for (const path of ['about', 'roadmaps', 'accessibility']) expect(bottom).toContain('href="/' + path + '/"');
+    for (const [dir, route] of [['policies', '/policies/'], ['es/politicas', '/es/politicas/']]) {
+      const page = read('dist/' + dir + '/index.html');
+      for (const id of ['privacy-policy', 'terms-of-service']) {
+        expect(page).toContain('id="' + id + '"');
+        expect(page).toContain('href="' + route + '#' + id + '"');
+      }
+    }
   });
 
   it('Hero.astro default ctaHref stays a same-page anchor (invariant this test relies on)', () => {

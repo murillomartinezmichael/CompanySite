@@ -1,0 +1,68 @@
+---
+/**
+ * Line drawings for the homepage: small icons, project pictures and the four
+ * "Why choose" pictures. Decorative, so hidden from screen readers. Colors come
+ * from the theme: .l text, .b blue, .g lime.
+ */
+interface Props { name: string }
+const { name } = Astro.props;
+
+const gear = (cx: number, cy: number, outer: number, inner: number, teeth = 8) => {
+  const point = (radius: number, turn: number) => {
+    const angle = (turn / teeth) * Math.PI * 2;
+    return `${(cx + radius * Math.cos(angle)).toFixed(1)} ${(cy + radius * Math.sin(angle)).toFixed(1)}`;
+  };
+  return 'M' + Array.from({ length: teeth }, (_, i) => [point(inner, i - .3), point(outer, i - .17), point(outer, i + .17), point(inner, i + .3)].join('L')).join('L') + 'Z';
+};
+
+const icons: Record<string, string> = {
+  modernize: '<path d="M5 26 13 17l5 4 9-13"/><path d="M20 8h7v7"/>',
+  mobilize: '<circle cx="16" cy="7" r="3.5"/><circle cx="6.5" cy="24" r="3.5"/><circle cx="25.5" cy="24" r="3.5"/><path d="M14.3 10.2 8.2 20.8M17.7 10.2l6.1 10.6M10 24h12"/>',
+  multiply: '<rect x="4" y="18" width="10" height="10" rx="2"/><rect x="18" y="18" width="10" height="10" rx="2"/><rect x="18" y="4" width="10" height="10" rx="2"/><path d="M9 5v8M5 9h8"/>',
+  web: '<rect x="3" y="5" width="26" height="22" rx="3"/><path d="M3 12h26M7.5 8.5h.01M11.5 8.5h.01"/>',
+  software: '<path d="M11 9 4 16l7 7M21 9l7 7-7 7M18 6l-4 20"/>',
+  ai: '<path d="M16 4l2.8 8.2L27 15l-8.2 2.8L16 26l-2.8-8.2L5 15l8.2-2.8z"/><path d="M26 23v6M23 26h6"/>',
+  systems: '<rect x="4" y="5" width="24" height="9" rx="2"/><rect x="4" y="18" width="24" height="9" rx="2"/><path d="M9 9.5h.01M9 22.5h.01M15 9.5h8M15 22.5h8"/>',
+};
+
+const projects: Record<string, string> = {
+  portals: '<rect class="l" x="40" y="8" width="200" height="126" rx="8"/><path class="l" d="M40 30h200M92 30v104"/><path class="l dot" d="M52 19h.01M62 19h.01M72 19h.01"/><path class="b" d="M54 48h24M54 62h24M54 76h16"/><rect class="b" x="108" y="46" width="52" height="34" rx="4"/><rect class="g" x="172" y="46" width="52" height="34" rx="4"/><path class="l" d="M108 98h116M108 112h80"/>',
+  devops: '<path class="l" d="M140 71c-24-40-84-40-84 0s60 40 84 0 84-40 84 0-60 40-84 0z"/><circle class="b" cx="98" cy="71" r="11"/><circle class="g" cx="182" cy="71" r="11"/>',
+  defects: '<path class="l" d="M66 42V20h22M214 42V20h-22M66 100v22h22M214 100v22h-22"/><rect class="l" x="88" y="40" width="104" height="62" rx="6"/><path class="b" d="m99 90 18-16 15 10 11-13M165 66l17 15"/><circle class="g" cx="154" cy="58" r="12"/><path class="g dot" d="M154 58h.01"/>',
+  testing: [[12, 'g', 84], [52, 'b', 62], [92, 'g', 74]].map(([y, c, w]) => `<rect class="l" x="62" y="${y}" width="156" height="30" rx="6"/><path class="${c} thick" d="m76 ${+y + 15} 6 6 10-12"/><path class="l" d="M108 ${+y + 15}h${w}"/>`).join(''),
+  assistant: '<path class="l" d="M140 46v44M50 90V68h180v22M95 68v22M185 68v22"/><rect class="b" x="52" y="12" width="176" height="34" rx="17"/><circle class="b" cx="73" cy="28" r="6"/><path class="b" d="m77.500 32.500 5 5M94 29h72"/><path class="g" d="m204 19 2.600 7.400 7.400 2.600-7.400 2.600-2.600 7.400-2.600-7.400-7.400-2.600 7.400-2.600z"/>'
+    + [50, 95, 140, 185, 230].map((x, i) => `<rect class="${i % 2 ? 'g' : 'l'}" x="${x - 16}" y="90" width="32" height="32" rx="7"/><path class="${i % 2 ? 'g' : 'l'}" d="M${x - 7} 102h14M${x - 7} 110h9"/>`).join(''),
+};
+
+const why: Record<string, string> = {
+  // A shop with a green check: a real business problem, solved.
+  practical: '<path class="l" d="M34 54v46h88V54M24 100h108"/><path class="b wash" d="M38 22h80l10 30H28z"/><path class="b" d="M28 52a10 9 0 0 0 20 0 10 9 0 0 0 20 0 10 9 0 0 0 20 0 10 9 0 0 0 20 0 10 9 0 0 0 20 0M54 22l-6 30M70 22l-2 30M86 22l2 30M102 22l6 30"/><rect class="l" x="46" y="70" width="28" height="18" rx="2"/><path class="l" d="M84 100V70h20v30"/><circle class="g ground" cx="126" cy="84" r="19"/><path class="g thick" d="m117 84 6.500 7 12-14"/>',
+  // Code on a screen with a working gear.
+  engineering: `<rect class="l" x="22" y="14" width="116" height="74" rx="7"/><path class="l" d="M66 88v14M94 88v14M52 102h56"/><path class="b wash" d="${gear(80, 51, 24, 18)}"/><circle class="b" cx="80" cy="51" r="8"/><path class="g thick" d="M46 39 34 51l12 12M114 39l12 12-12 12"/>`,
+  // A laptop, a phone and the cloud on one line.
+  connected: '<path class="g" d="M66 48v12H42v10M94 48v12h28v8"/><path class="b wash" d="M54 48a15 15 0 0 1 1-30 24 24 0 0 1 45-3 17 17 0 0 1 5 33z"/><rect class="l" x="20" y="70" width="44" height="28" rx="4"/><path class="l" d="M12 104h60"/><rect class="l" x="108" y="68" width="28" height="40" rx="5"/><path class="l" d="M119 101h6"/><path class="g dot" d="M66 48h.01M94 48h.01"/>',
+  // Three people with a heart above them.
+  human: '<circle class="l" cx="36" cy="62" r="10"/><path class="l" d="M16 104c0-15 8-24 20-24 5 0 9 1 12 4"/><circle class="l" cx="124" cy="62" r="10"/><path class="l" d="M144 104c0-15-8-24-20-24-5 0-9 1-12 4"/><circle class="b wash" cx="80" cy="54" r="14"/><path class="b wash" d="M50 106c0-20 12-31 30-31s30 11 30 31z"/><path class="g thick" d="M80 31c-9-6-13-11-13-16a7 7 0 0 1 13-4 7 7 0 0 1 13 4c0 5-4 10-13 16z"/>',
+};
+
+const icon = icons[name], project = projects[name], picture = why[name];
+if (name !== 'arrow' && !icon && !project && !picture) throw new Error(`HomeArt: no drawing named "${name}"`);
+---
+{name === 'arrow' && <svg class="arrow" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5" /></svg>}
+{icon && <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" set:html={icon} />}
+{project && <svg class="project-art" viewBox="0 0 280 142" aria-hidden="true" set:html={project} />}
+{picture && <svg class="why-art" viewBox="0 0 160 116" aria-hidden="true" set:html={picture} />}
+<style>
+  svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .arrow { flex: none; width: 1.15rem; height: .7rem; }
+  .icon { width: 2.5rem; height: 2.5rem; }
+  .project-art { width: 100%; }
+  .why-art { width: min(100%, 11.5rem); }
+  svg :global(.l) { stroke: rgb(var(--bone)); }
+  svg :global(.b) { stroke: rgb(var(--electric)); }
+  svg :global(.g) { stroke: rgb(var(--clay)); }
+  svg :global(.thick) { stroke-width: 3; }
+  svg :global(.dot) { stroke-width: 5; }
+  svg :global(.wash) { fill: rgb(var(--electric) / .14); }
+  svg :global(.ground) { fill: rgb(var(--ink-soft)); }
+</style>

@@ -8,35 +8,17 @@ import {createInquirySubmission,isInquiryAccepted,InquiryRetryError,inquiryError
 const root=document.documentElement,es=root.lang==='es'
 const text=(a:string,b:string)=>es?b:a
 const get=(id:string)=>document.getElementById(id)!
-const save=(k:string,v:string)=>{try{localStorage.setItem(k,v)}catch{}}
-const theme=get('theme')
-function themeLabel(){
- const mode=root.dataset.theme||'light'
+// The résumé site is on another address, so its links carry the theme and language.
+function passTheme(){
  document.querySelectorAll<HTMLAnchorElement>('a[data-resume],a[data-department]').forEach(a=>{
  const dest=new URL(a.href)
- if(dest.origin!==location.origin){dest.searchParams.set('theme',mode);dest.searchParams.set('lang',root.lang);a.href=dest.href}
+ if(dest.origin!==location.origin){dest.searchParams.set('theme',root.dataset.theme||'dark');dest.searchParams.set('lang',root.lang);a.href=dest.href}
  })
- theme.title=text('Theme','Tema')+' · '+(es?({light:'Claro',dark:'Oscuro'}[mode]||mode):mode)
- theme.setAttribute('aria-label',theme.title)
- theme.querySelector('path')!.setAttribute('d',mode==='dark'?'M10 2a8 8 0 1 0 8 8 7 7 0 0 1-8-8':mode==='light'?'M10 5a5 5 0 1 0 .01 0Z':'M10 2a8 8 0 0 1 0 16Z')
- window.dispatchEvent(new Event('m3mm:themechange'))
 }
-theme.onclick=()=>{
- root.dataset.theme=root.dataset.theme==='dark'?'light':'dark'
- window.dispatchEvent(new Event('studio:selected'));themeLabel()
-}
-const language=get('language') as HTMLAnchorElement
-language.onclick=()=>save('studio-language',es?'en':'es')
-const toggle=get('menuButton'),menu=get('menu')
-function open(on:boolean){toggle.setAttribute('aria-expanded',String(on));menu.classList.toggle('shown',on)}
-toggle.hidden=false
-root.classList.add('enhanced')
-toggle.onclick=()=>open(!menu.classList.contains('shown'))
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('shown')){open(false);toggle.focus()}})
-window.addEventListener('studio:restored',themeLabel)
-wireMotion();themeLabel();wireCTAs()
+window.addEventListener('m3mm:themechange',passTheme)
+document.querySelector<HTMLAnchorElement>('.language')?.addEventListener('click',()=>{try{localStorage.setItem('studio-language',es?'en':'es')}catch{}})
+wireMotion();passTheme();wireCTAs()
 document.querySelectorAll<HTMLAnchorElement>('a[data-em-u]').forEach(email=>{email.href='mailto:'+email.dataset.emU+'@'+email.dataset.emH})
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change',themeLabel)
 const motion=document.querySelector<HTMLButtonElement>('[data-motion-toggle]')!
 if(es){
  const localize=()=>{const msg=motion.disabled?'Movimiento reducido':root.dataset.motion==='full'?'Pausar animación':'Reanudar animación';if(motion.textContent!==msg)motion.textContent=msg}

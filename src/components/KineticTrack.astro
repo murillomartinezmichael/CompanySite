@@ -1,16 +1,16 @@
 ---
 import { logoContour } from '@/lib/logoField';
-interface Props { compact?: boolean; }
-const { compact = false } = Astro.props;
+interface Props { compact?: boolean; gradientId?: string; }
+const { compact = false, gradientId = "mark-ink" } = Astro.props;
 const trails = Array.from({ length: 21 }, (_, i) => logoContour(i / 20));
 ---
 <div class:list={['kinetic-track', { compact }]} data-kinetic aria-hidden="true">
   <svg class="orbit-fallback" viewBox="10 8 172 156" fill="none" focusable="false">
-    <linearGradient id="mark-ink" x1="30%" y1="0%" x2="65%" y2="100%">
+    <linearGradient id={gradientId} x1="30%" y1="0%" x2="65%" y2="100%">
       <stop offset="44%" stop-color="var(--orbit-blue)" />
       <stop offset="92%" stop-color="var(--orbit-lime)" />
     </linearGradient>
-    {trails.map(d => <path d={d} />)}
+    {trails.map(d => <path d={d} stroke={`url(#${gradientId})`} />)}
   </svg>
   <canvas class="orbit-canvas" data-orbit-canvas></canvas>
 </div>
@@ -28,7 +28,7 @@ const trails = Array.from({ length: 21 }, (_, i) => logoContour(i / 20));
   .orbit-canvas { opacity: 0; }
   [data-rendered="true"] .orbit-canvas { opacity: 1; }
   [data-rendered="true"] .orbit-fallback { visibility: hidden; }
-  .orbit-fallback path { stroke: url(#mark-ink); stroke-width: .48; opacity: .65; stroke-linejoin: round; }
+  .orbit-fallback path { stroke-width: .48; opacity: .65; stroke-linejoin: round; }
   .compact { max-width: 440px; margin-inline: auto; }
 
 </style>

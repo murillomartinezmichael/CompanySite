@@ -1,14 +1,14 @@
 ---
-import { servedHref } from '@/lib/servedUrl';
-interface Props {minimal?:boolean;path?:string;}
-const {path='/'}=Astro.props;
-const links=[['/','Home'],['/services','Services'],['/ai-solutions','AI Solutions'],['/projects','Projects'],['/roadmaps','Roadmaps'],['/audit','Free review'],['/contact','Contact']];
-const active=(href:string)=>href==='/'?path==='/':href==='/services'?['/compare/website-options','/start'].includes(path)||path.startsWith('/for/')||path.startsWith('/services'):href==='/roadmaps'?path.startsWith('/roadmap'):path.startsWith(href);
+import PrimaryNav from './PrimaryNav.astro';
+/** `languageHref` is this page in the other language; pages that have no translation leave it out. */
+interface Props {minimal?:boolean;path?:string;es?:boolean;languageHref?:string;}
+const {path='/',es=false,languageHref=path==='/'?'/es/?lang=es':undefined}=Astro.props;
+const home=path==='/';
 ---
 <header class="hub-header m3-header"><div class="container-page m3-header-inner">
-<a class="m3-brand" href="/" aria-label="M3MM Modernize. Mobilize. Multiply. Home" data-cta="logo" data-section="header"><img src="/official-logo-192.png" width="44" height="44" alt="" decoding="async"/><span>M3MM <small>Modernize. Mobilize. Multiply.</small></span></a>
-<nav id="company-navigation" aria-label="Primary">{links.map(([href,label])=><a href={servedHref(href)} aria-current={path===href?'page':undefined} data-active-section={active(href)?'':undefined} data-intent={href==='/audit'?'book:free-review':undefined} data-cta={'nav-'+label.toLowerCase().replace(' ','-')} data-section="header">{label}</a>)}</nav>
-<div class="m3-header-controls"><button class="theme-toggle" type="button" data-theme-toggle data-cta="header-theme-toggle" data-section="header" aria-label="Switch to light mode"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1" stroke="currentColor" stroke-width="1.7"/></svg></button><button class="m3-menu" type="button" aria-expanded="false" aria-controls="company-navigation" data-cta="mobile-menu" data-section="header" hidden>Menu</button></div>
+<a class="m3-brand" href={es?'/es/':'/'} aria-label={`M3MM Modernize. Mobilize. Multiply. ${es?'Inicio':'Home'}`} data-cta={home?'home-logo':'logo'} data-section="header"><img src="/official-logo-192.png" width="44" height="44" alt="" decoding="async"/><span>M3MM <small>Modernize. Mobilize. Multiply.</small></span></a>
+<nav id="company-navigation" aria-label="Primary"><PrimaryNav path={path} es={es} /></nav>
+<div class="m3-header-controls">{languageHref&&<a class="language" href={languageHref} lang={es?'en':'es'} hreflang={es?'en':'es'} aria-label={es?'EN · Switch to English':'ES · Cambiar a español'} title={es?'English':'Español'} data-cta={home?'home-language':'header-language'} data-section="header">{es?'EN':'ES'}</a>}<button class="theme-toggle" type="button" data-theme-toggle data-cta={home?'home-theme-toggle':'header-theme-toggle'} data-section="header" aria-label={es?'Cambiar a modo claro':'Switch to light mode'}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1" stroke="currentColor" stroke-width="1.7"/></svg></button><button class="m3-menu" type="button" aria-expanded="false" aria-controls="company-navigation" data-cta="mobile-menu" data-section="header" hidden>{es?'Menú':'Menu'}</button></div>
 </div></header>
 <script>
   // Light/dark toggle. The saved choice is applied before paint in Layout.astro;
@@ -19,8 +19,9 @@ const active=(href:string)=>href==='/'?path==='/':href==='/services'?['/compare/
   const sync = () => {
     const next = current() === 'light' ? 'dark' : 'light';
     for (const button of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
-      button.setAttribute('aria-label', `Switch to ${next} mode`);
-      button.title = `Switch to ${next} mode`;
+      const label = root.lang === 'es' ? `Cambiar a modo ${next === 'light' ? 'claro' : 'oscuro'}` : `Switch to ${next} mode`;
+      button.setAttribute('aria-label', label);
+      button.title = label;
     }
   };
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
@@ -54,5 +55,27 @@ if(menu&&nav){menu.hidden=false;nav.dataset.enhanced='true';const close=()=>{men
 const was=document.activeElement;close();if(wide.matches){if(was===menu)(nav.querySelector<HTMLElement>('a[aria-current]')||nav.querySelector<HTMLElement>('a'))?.focus();}else if(nav.contains(was))menu.focus();});}
 </script>
 <style>
-.m3-header{position:sticky;top:0;z-index:40;background:rgb(var(--ink)/.97);border-bottom:1px solid rgb(var(--ink-line))}.m3-header-inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:80px;padding-block:.8rem}.m3-brand{display:flex;gap:.7rem;align-items:center;flex-shrink:0}.m3-brand img{width:44px;height:44px;object-fit:contain}.m3-brand span{font:600 1.3rem/1.2 'Space Grotesk',sans-serif}.m3-brand small{display:block;font:400 .625rem/1.5 Inter,sans-serif;color:rgb(var(--bone-muted));margin-top:.3rem;letter-spacing:.01em}nav{display:flex;align-items:center;gap:1.5rem}nav a{display:flex;min-height:44px;align-items:center;font-size:.875rem;color:rgb(var(--bone-dim));border-bottom:2px solid transparent}nav a[data-active-section]{color:rgb(var(--bone));border-color:rgb(var(--electric))}nav a:hover{color:rgb(var(--electric))}.m3-header-controls{display:flex;gap:.6rem}.theme-toggle,.m3-menu{height:44px;min-width:44px;display:grid;place-items:center;border:1px solid rgb(var(--ink-outline));border-radius:8px;background:transparent;color:rgb(var(--bone));font-size:.85rem}.m3-menu{display:none;padding-inline:1rem}@media(max-width:1000px){.m3-header-inner{flex-wrap:wrap;min-height:76px;gap:.5rem}.m3-header-controls{margin-left:auto}.m3-menu:not([hidden]){display:grid}nav{order:3;width:100%;flex-wrap:wrap;gap:.25rem 1.5rem;padding-block:.5rem}nav[data-enhanced]:not([data-open]){display:none}nav[data-open]{display:grid;grid-template-columns:1fr 1fr}nav a{padding:.5rem .75rem}nav[data-open]{max-height:calc(100dvh - 6rem);overflow:auto}nav a[data-active-section]{background:rgb(var(--ink-soft));border-radius:5px}.m3-brand small{font-size:.6rem}}@media(max-width:400px){.m3-brand small{display:none}}
+.m3-header{position:sticky;top:0;z-index:40;background:rgb(var(--ink)/.97);border-bottom:1px solid rgb(var(--ink-line))}
+.m3-header-inner{display:flex;align-items:center;gap:1.5rem;min-height:80px;padding-block:.8rem}
+.m3-brand{display:flex;gap:.7rem;align-items:center;flex-shrink:0}
+.m3-brand img{width:44px;height:44px;object-fit:contain}
+.m3-brand span{font:600 1.3rem/1.2 'Space Grotesk',sans-serif}
+.m3-brand small{display:block;font:400 .625rem/1.5 Inter,sans-serif;color:rgb(var(--bone-muted));margin-top:.3rem;letter-spacing:.01em}
+nav{--menu-surface:rgb(var(--ink-soft));--menu-hover:rgb(var(--ink-panel));--menu-line:rgb(var(--ink-outline)/.6);--menu-text:rgb(var(--bone));--menu-dim:rgb(var(--bone-dim));--menu-accent:rgb(var(--electric));display:flex;align-items:center;gap:clamp(.5rem,1.4vw,1.75rem);margin-left:auto}
+.m3-header-controls{display:flex;gap:.6rem}
+.theme-toggle,.m3-menu,.language{height:44px;min-width:44px;display:grid;place-items:center;border:1px solid rgb(var(--ink-outline));border-radius:8px;background:transparent;color:rgb(var(--bone));font-size:.85rem}
+.language{font-weight:600}
+.language:hover{color:rgb(var(--electric))}
+.m3-menu{display:none;padding-inline:1rem}
+@media(max-width:1000px){
+.m3-header-inner{flex-wrap:wrap;min-height:76px;gap:.5rem}
+.m3-header-controls{margin-left:auto}
+.m3-menu:not([hidden]){display:grid}
+nav{order:3;width:100%;display:grid;gap:0;padding-block:.5rem;max-height:calc(100dvh - 6rem);overflow:auto}
+nav[data-enhanced]:not([data-open]){display:none}
+.m3-brand small{font-size:.6rem}
+}
+/* Without JavaScript the whole menu is open on phones, so it must not stay pinned over the page. */
+@media(scripting:none) and (max-width:1000px){.m3-header{position:static}nav{max-height:none}}
+@media(max-width:400px){.m3-brand small{display:none}.m3-header-controls{gap:.35rem}.m3-menu{padding-inline:.7rem}}
 </style>

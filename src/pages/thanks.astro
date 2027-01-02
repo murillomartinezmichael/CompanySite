@@ -1,4 +1,5 @@
 ---
+import OrbitPlate from '@/components/OrbitPlate.astro';
 import { emailUser, emailHost } from '@/config/contact';
 import Layout from '@/layouts/Layout.astro';
 import Header from '@/components/Header.astro';
@@ -23,41 +24,36 @@ const referral = referralOffer();
 >
   <Header slot="header" minimal={true} path="/thanks" />
 
-  <section class="page-intro receipt-page relative isolate overflow-hidden">
+  <section class="page-intro container-page m3-hero orbit-intro">
+    <div>
+      <p class="tag">Sent for personal review</p>
+      <h1>Got it. Reply within <em>24 hours.</em></h1>
+      <p class="m3-lede">
+        Real reply, not a template. I'll actually pull your site up — Lighthouse,
+        mobile, funnel, copy — and email back a 5-minute recorded video teardown
+        of what's costing you DMs and quote requests. One engineer. Same guy who
+        quotes it builds it.
+      </p>
+    </div>
+    <OrbitPlate shape="signal" />
+  </section>
 
-    <div class="container-page relative py-hq-section">
-      <div class="max-w-3xl">
-        <div class="mb-6 flex items-center gap-3">
-          <span class="hairline"></span>
-          <p class="kicker mono">// Sent · queued for personal review</p>
-        </div>
-
-        <h1 class="text-hq-hero">
-          Got it. <span class="text-bone-dim">Reply within</span>
-          <span class="highlight-yellow"><span class="fg">24 hours.</span></span>
-        </h1>
-
-        <p class="mt-6 max-w-2xl text-lg text-bone-dim">
-          Real reply, not a template. I'll actually pull your site up — Lighthouse,
-          mobile, funnel, copy — and email back a 5-minute recorded video teardown
-          of what's costing you DMs and quote requests. One engineer. Same guy who
-          quotes it builds it.
-        </p>
-
+  <section class="m3-section container-page">
+      <div>
         <!-- What happens next — three checkpoint cards -->
-        <ol class="mt-14 grid gap-5 sm:grid-cols-3">
+        <ol class="grid gap-5 sm:grid-cols-3">
           <li class="panel flex flex-col gap-2 p-6">
-            <span class="mono text-[10px] uppercase tracking-[0.22em] text-clay">Now</span>
+            <span class="text-sm font-medium text-clay">Now</span>
             <p class="font-medium text-bone">Intake landed</p>
             <p class="text-sm text-bone-dim">Sitting in my inbox. Nothing on your side.</p>
           </li>
           <li class="panel flex flex-col gap-2 p-6">
-            <span class="mono text-[10px] uppercase tracking-[0.22em] text-clay">Next 24h</span>
+            <span class="text-sm font-medium text-clay">Next 24h</span>
             <p class="font-medium text-bone">Personal review</p>
             <p class="text-sm text-bone-dim">I pull up your site or funnel and read it carefully.</p>
           </li>
           <li class="panel flex flex-col gap-2 p-6">
-            <span class="mono text-[10px] uppercase tracking-[0.22em] text-clay">Email back</span>
+            <span class="text-sm font-medium text-clay">Email back</span>
             <p class="font-medium text-bone">Video teardown</p>
             <p class="text-sm text-bone-dim">A 5-minute recorded walkthrough: what's working, what's leaking customers, rough scope if a rebuild fits.</p>
           </li>
@@ -65,8 +61,9 @@ const referral = referralOffer();
 
         <div class="m3-actions"><a href="/projects/?intent=product:case-studies#work" class="m3-link" data-cta="thanks-see-work" data-section="thanks" data-intent="product:case-studies">Explore the project directory →</a><a href="/roadmaps/" class="m3-link" data-cta="thanks-roadmaps" data-section="thanks">See both roadmaps →</a></div>
         <!-- Referral block -->
-        <div class="mt-14 rounded-2xl border border-ink-line bg-ink-soft/40 p-6 sm:p-8">
-          <p class="kicker mono mb-3">// Referrals</p>
+        <div class="mt-10 grid gap-5 lg:grid-cols-2">
+        <div class="panel p-6 sm:p-8">
+          <p class="kicker mb-3">Referrals</p>
           <p class="text-lg font-medium text-bone">{referral.headline}</p>
           <p class="mt-2 text-bone-dim">{referral.body}</p>
           <a
@@ -81,8 +78,8 @@ const referral = referralOffer();
         </div>
 
         <!-- Same-day path -->
-        <div class="panel mt-14 p-6 sm:p-8">
-          <p class="kicker mono mb-3 text-clay">// If it's actually urgent</p>
+        <div class="panel p-6 sm:p-8">
+          <p class="kicker mb-3">If it's actually urgent</p>
           <p class="text-bone-dim">
             This can't wait a day —
             <a
@@ -99,8 +96,8 @@ const referral = referralOffer();
             and put "urgent" in the subject. Reply time drops to same-day.
           </p>
         </div>
+        </div>
       </div>
-    </div>
   </section>
 
   <script is:inline>
@@ -123,18 +120,15 @@ const referral = referralOffer();
     })();
   </script>
 
-  <section class="container-page"><p class="m3-lede">Prefer to work on the site yourself?</p><a
+  <section class="container-page text-center"><p class="section-subtitle">Prefer to work on the site yourself? Preview twelve one-page templates while the storefront remains in testing.</p><a
               href="https://siteguide-production.up.railway.app/demos?utm_source=m3mm&utm_medium=thanks&utm_campaign=downshift&utm_content=thanks-storefront"
               target="_blank"
               rel="noopener"
-              class="m3-link"
+              class="m3-button mt-5"
               data-cta="thanks-siteguide"
               data-section="thanks"
               data-intent="product:siteguide"
             >
-              <span class="mono text-[10px] uppercase tracking-[0.22em] text-clay">→ Off-the-shelf templates</span>
-              <p class="font-medium text-bone">SiteGuide storefront</p>
-              <p class="text-sm text-bone-dim">Preview twelve one-page templates while the storefront remains in testing.</p>
-            </a></section>
+              SiteGuide storefront ↗</a></section>
 <Footer slot="footer" path="/thanks" />
 </Layout>

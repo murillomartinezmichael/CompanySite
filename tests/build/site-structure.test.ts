@@ -36,10 +36,10 @@ describe('rendered site structure', () => {
     expect(nav).toBeDefined();
     const links = anchors(nav!);
     const current = links.filter(tag => tag.includes('aria-current="page"'));
-    const exact = route === '/services' || route === '/about' ? [route + '/'] : [];
-    expect(current.map(hrefOf)).toEqual(exact);
-    expect(links.filter(tag => tag.includes('data-active-section')).map(hrefOf))
-      .toEqual(route === '/compare/website-options' ? ['/services/'] : exact);
+    // /audit/ is listed in the Contact menu; the comparison page is not in the menu at all.
+    expect(current.map(hrefOf)).toEqual(route === '/compare/website-options' ? [] : [route + '/']);
+    const section = { '/compare/website-options': '/services/', '/audit': '/contact/' }[route] ?? route + '/';
+    expect(links.filter(tag => tag.includes('data-active-section')).map(hrefOf)).toEqual([section]);
   });
 
   it('hides project filters and shows all project rows before JavaScript runs', () => {
